@@ -263,19 +263,24 @@
       top: calc(36 * var(--u));
       transform: translate(-50%, -50%);
       max-width: calc(100% - 210px);
-      padding: 0 8px;
+      padding: 8px 16px;
       color: var(--white);
-      font-size: clamp(11.5px, calc(16 * var(--u)), 18px);
-      font-weight: 600;
-      letter-spacing: .12em;
-      line-height: 1.15;
+      font-size: clamp(20px, calc(26 * var(--u)), 28px);
+      font-weight: 800;
+      letter-spacing: .16em;
+      line-height: 1.1;
       text-transform: uppercase;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       text-shadow: 0 2px 14px rgba(10, 10, 22, .34);
-      pointer-events: none;
+      pointer-events: auto;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: default;
     }
 
     .modal-brand-row {
@@ -1594,15 +1599,120 @@
 
     .catalog-footer {
       max-width: 1440px;
-      margin: 40px auto 0;
-      padding: 0 32px;
+      margin: 44px auto 0;
+      padding: 24px 32px 0;
+      border-top: 1px solid #e4e7ec;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-branches {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .footer-branch-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 14px 16px;
+      border: 1px solid #e4e7ec;
+      border-radius: 12px;
+      background: #f9fafb;
+    }
+
+    .footer-branch-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .footer-branch-line {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: #475467;
+    }
+
+    .footer-branch-line svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #667085;
+    }
+
+    .footer-phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    .footer-phone-link:hover {
+      color: #ea580c;
+    }
+
+    .footer-phone-link svg {
+      width: 14px;
+      height: 14px;
+      margin-top: 0;
+      color: #ea580c;
+    }
+
+    .footer-bottom-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
+      gap: 8px;
+      padding-top: 4px;
+      font-size: 12.5px;
       color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .footer-branches {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .store-meta-line {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .store-meta-line svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #ea580c;
+    }
+
+    .store-meta-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .store-meta-phone:hover {
+      color: #ea580c;
     }
 
     /* Item Detail Modal */
@@ -2855,19 +2965,9 @@
       transform: scale(1.04);
     }
 
-    .admin-portal-link {
-      background: none;
-      border: none;
-      color: #64748b;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 0;
-      transition: color 150ms ease;
-    }
-    .admin-portal-link:hover {
-      color: var(--ink);
-      text-decoration: underline;
+    #hero-top-logo {
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     body.admin-active {
@@ -2931,6 +3031,134 @@
     .hero.tall.tablet .hero-cart-btn { right: 168px; top: 21px; height: 44px; min-width: 52px; padding: 0 14px; font-size: 13.5px; }
     .hero.tall.tablet .logo { max-width: calc(100% - 340px); }
     .js .hero.pending .hero-cart-btn { opacity: 0; }
+
+    /* Non-overlapping header with dead-centered WELCOME across phones, narrow viewports & tablets */
+    .hero.tall .nav,
+    .hero.short .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 56px;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+    .hero.short .nav {
+      gap: 8px;
+      padding: 0 14px;
+    }
+    .hero.tall .menu-btn,
+    .hero.tall .hero-cart-btn,
+    .hero.tall .contact,
+    .hero.short .menu-btn,
+    .hero.short .hero-cart-btn,
+    .hero.short .contact {
+      position: static;
+      transform: none;
+    }
+    .hero.tall .menu-btn,
+    .hero.short .menu-btn {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+    }
+    .hero.tall .menu-popover,
+    .hero.short .menu-popover {
+      left: 10px;
+      top: 52px;
+    }
+    .hero.short .menu-popover {
+      left: 14px;
+    }
+    .hero.tall .logo,
+    .hero.short .logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-width: none;
+      padding: 6px 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: visible;
+      text-overflow: clip;
+      text-align: center;
+    }
+    .hero.short .logo {
+      font-size: 19px;
+      letter-spacing: 0.12em;
+    }
+    .hero.tall .hero-cart-btn,
+    .hero.short .hero-cart-btn {
+      flex: 0 0 auto;
+      margin-left: auto;
+      height: 32px;
+      min-width: 32px;
+      padding: 0 7px;
+      gap: 3px;
+      font-size: 11px;
+    }
+    .hero.tall .hero-cart-btn svg,
+    .hero.short .hero-cart-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+    .hero.tall .contact,
+    .hero.short .contact {
+      flex: 0 0 auto;
+      width: auto;
+      height: 32px;
+      padding: 0 9px;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+    .hero.tall.narrow .nav {
+      gap: 5px;
+      padding: 0 8px;
+    }
+    .hero.tall.narrow .logo {
+      font-size: 14px;
+      letter-spacing: 0.06em;
+    }
+    .hero.tall.narrow .contact {
+      padding: 0 7px;
+      font-size: 10px;
+    }
+    .hero.tall.narrow .hero-cart-btn {
+      min-width: 30px;
+      padding: 0 6px;
+    }
+    .hero.tall.tablet .nav {
+      gap: 12px;
+      height: 76px;
+      padding: 0 24px;
+    }
+    .hero.tall.tablet .menu-btn {
+      width: 44px;
+      height: 44px;
+    }
+    .hero.tall.tablet .menu-popover {
+      left: 24px;
+      top: 70px;
+    }
+    .hero.tall.tablet .logo {
+      font-size: 22px;
+      letter-spacing: 0.14em;
+    }
+    .hero.tall.tablet .hero-cart-btn {
+      height: 42px;
+      min-width: 44px;
+      padding: 0 13px;
+      font-size: 13px;
+    }
+    .hero.tall.tablet .contact {
+      height: 42px;
+      padding: 0 16px;
+      font-size: 13.5px;
+    }
 
     .catalog-toolbar-right {
       display: flex;
@@ -3812,6 +4040,971 @@
         transition: none !important;
       }
     }
+
+    /* --- Customer Reviews & Star Ratings --- */
+    .card-rating,
+    .acc-card-rating {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, transform 140ms ease;
+    }
+    .acc-card-rating {
+      align-self: flex-start;
+      margin-top: 0;
+      margin-bottom: 2px;
+    }
+    .card-rating:hover,
+    .acc-card-rating:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+    .card-rating:focus-visible,
+    .acc-card-rating:focus-visible {
+      outline: 2px solid #ea580c;
+      outline-offset: 2px;
+    }
+    .card-rating-count,
+    .acc-card-rating-count {
+      color: #78350f;
+      font-weight: 500;
+      opacity: .85;
+    }
+    .stars-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5px;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .stars-inline svg {
+      display: block;
+    }
+
+    .modal-rating-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+    .modal-rating-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: #78350f;
+    }
+    .modal-rating-left strong {
+      color: #92400e;
+      font-weight: 700;
+    }
+    .modal-rating-link {
+      background: none;
+      border: none;
+      padding: 3px 6px;
+      border-radius: 6px;
+      color: #c2410c;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease;
+    }
+    .modal-rating-link:hover {
+      background: rgba(234, 88, 12, .1);
+      text-decoration: underline;
+    }
+
+    .rev-section {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 64px 28px 52px;
+      border-top: 1px solid #e6e9ef;
+    }
+    .rev-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .rev-head-info {
+      max-width: 640px;
+    }
+    .rev-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: #ea580c;
+      margin-bottom: 8px;
+    }
+    .rev-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+    .rev-sub {
+      font-size: 14px;
+      color: #5b6472;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .rev-write-toggle {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms ease, transform 140ms ease;
+    }
+    .rev-write-toggle:hover {
+      background: #232b3a;
+    }
+    .rev-write-toggle:active {
+      transform: scale(0.98);
+    }
+    .rev-write-toggle.open {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: #cbd2dc;
+    }
+
+    /* Summary & Distribution */
+    .rev-overview {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 26px;
+      border: 1px solid #e5e8ee;
+      border-radius: 16px;
+      background: #f8fafc;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    .rev-score-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding-right: 24px;
+      border-right: 1px solid #e2e8f0;
+    }
+    .rev-big-score {
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.04em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .rev-score-meta {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 500;
+    }
+    .rev-score-branch {
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .rev-dist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rev-dist-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 74px;
+      gap: 12px;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .rev-dist-row:hover {
+      background: #eef2f6;
+    }
+    .rev-dist-row.active {
+      background: #fff7ed;
+      border-color: #fdba74;
+    }
+    .rev-dist-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .rev-dist-track {
+      height: 8px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .rev-dist-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: #f59e0b;
+      transition: width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rev-dist-row.active .rev-dist-fill {
+      background: #ea580c;
+    }
+    .rev-dist-count {
+      font-size: 12px;
+      color: #64748b;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Review Composer */
+    .rev-form-wrap {
+      border: 1px solid #d5dbe4;
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(15, 20, 32, .06);
+    }
+    .rev-form-wrap[hidden] {
+      display: none;
+    }
+    .rev-form-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .rev-form-head h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .rev-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+    .rev-form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rev-form-field.full {
+      grid-column: 1 / -1;
+    }
+    .rev-form-field label,
+    .rev-form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .rev-form-field input,
+    .rev-form-field select,
+    .rev-form-field textarea {
+      width: 100%;
+      border: 1px solid #cbd2dc;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .rev-form-field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .rev-form-field input:focus,
+    .rev-form-field select:focus,
+    .rev-form-field textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(15, 20, 32, .08);
+    }
+
+    .rev-star-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .rev-star-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .rev-star-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #cbd5e1;
+      transition: transform 120ms ease, color 120ms ease, background 120ms ease;
+    }
+    .rev-star-btn.filled {
+      color: #f59e0b;
+    }
+    .rev-star-btn:hover {
+      background: #fffbeb;
+      transform: scale(1.08);
+    }
+    .rev-star-btn:focus-visible {
+      outline: 2px solid #ea580c;
+      outline-offset: 1px;
+    }
+    .rev-star-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #92400e;
+    }
+    .rev-form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .rev-form-actions .submit-btn {
+      margin-top: 0;
+      width: auto;
+      padding: 0 24px;
+      height: 44px;
+    }
+    .rev-form-error {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .rev-form-success {
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #166534;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rev-form-success[hidden] {
+      display: none;
+    }
+
+    /* Filter Toolbar */
+    .rev-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .rev-type-tabs {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rev-tab {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 99px;
+      border: 1px solid #d5dbe4;
+      background: #ffffff;
+      color: #475569;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .rev-tab:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .rev-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .rev-selects {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rev-select {
+      height: 36px;
+      border: 1px solid #d5dbe4;
+      border-radius: 8px;
+      padding: 0 10px;
+      font: inherit;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: #ffffff;
+      cursor: pointer;
+      max-width: 240px;
+    }
+    .rev-active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 99px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rev-active-pill[hidden] {
+      display: none;
+    }
+
+    /* Reviews Grid */
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .rev-card {
+      border: 1px solid #e5e8ee;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .rev-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 22px rgba(15, 20, 32, .05);
+    }
+    .rev-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .rev-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .rev-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0f1420;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rev-author-meta {
+      min-width: 0;
+    }
+    .rev-author-name {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rev-verified-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #166534;
+      background: #dcfce7;
+      padding: 1.5px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .rev-author-sub {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+    .rev-date {
+      font-size: 11.5px;
+      color: #64748b;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rev-card-rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rev-product-chip {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .rev-product-chip:hover {
+      background: #eef2f6;
+      border-color: #94a3b8;
+      color: var(--ink);
+    }
+    .rev-card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .rev-card-body {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.55;
+      margin: 0;
+      flex: 1;
+    }
+    .rev-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .rev-helpful-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #d5dbe4;
+      background: #ffffff;
+      color: #475569;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .rev-helpful-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .rev-helpful-btn.voted {
+      background: #fff7ed;
+      border-color: #fb923c;
+      color: #c2410c;
+    }
+    .rev-admin-del-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rev-admin-del-btn {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rev-admin-del-btn:hover {
+      background: #fee2e2;
+    }
+    .rev-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rev-empty strong {
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .rev-empty p {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0;
+      max-width: 340px;
+    }
+
+    @media (max-width: 820px) {
+      .rev-overview {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .rev-score-col {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding-right: 0;
+        padding-bottom: 16px;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .rev-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .rev-section {
+        padding: 48px 18px 40px;
+      }
+      .rev-form-wrap {
+        padding: 18px;
+      }
+      .rev-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .rev-dist-row {
+        grid-template-columns: 38px minmax(0, 1fr) 64px;
+        gap: 8px;
+      }
+      .rev-select {
+        max-width: 100%;
+        flex: 1;
+      }
+    }
+    .rev-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 22px;
+    }
+    .rev-more-wrap[hidden] {
+      display: none;
+    }
+    .rev-more-btn {
+      height: 44px;
+      padding: 0 26px;
+      border-radius: 10px;
+      border: 1px solid #cbd2dc;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, transform 140ms ease;
+    }
+    .rev-more-btn:hover {
+      background: #f4f6f9;
+      border-color: var(--ink);
+    }
+    .rev-more-btn:active {
+      transform: scale(0.98);
+    }
+    .rev-more-btn:focus-visible {
+      outline: 2px solid #ea580c;
+      outline-offset: 2px;
+    }
+
+    /* --- Myanmar Phone Validation Hints & Admin Orders Modal --- */
+    .phone-hint {
+      display: block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: #64748b;
+    }
+    .phone-hint.valid {
+      color: #15803d;
+      font-weight: 600;
+    }
+    .phone-hint.warn {
+      color: #b45309;
+      font-weight: 500;
+    }
+    .phone-hint.invalid {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+    .checkout-form .field input.input-invalid {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    .checkout-form .field input.input-valid {
+      border-color: #16a34a;
+    }
+    .checkout-phone-note {
+      font-size: 11.5px;
+      color: #475569;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.4;
+    }
+
+    .admin-orders-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 5px;
+    }
+    .admin-orders-modal-card {
+      width: min(100%, 780px);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .admin-orders-body {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-right: 2px;
+      flex: 1;
+      min-height: 0;
+    }
+    .admin-orders-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .admin-stat-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 10px 12px;
+    }
+    .admin-stat-box span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #64748b;
+    }
+    .admin-stat-box strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 17px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .admin-order-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .admin-order-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-order-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-order-ref {
+      font-size: 14px;
+      font-weight: 700;
+      color: #c2410c;
+    }
+    .admin-order-time {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-left: 8px;
+    }
+    .admin-order-status {
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid #cbd2dc;
+      padding: 0 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .admin-order-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+      font-size: 12.5px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .admin-order-kv {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .admin-order-kv.full {
+      grid-column: 1 / -1;
+    }
+    .admin-order-kv span {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #64748b;
+    }
+    .admin-order-kv strong,
+    .admin-order-kv a {
+      color: var(--ink);
+      font-weight: 600;
+      word-break: break-word;
+      text-decoration: none;
+    }
+    .admin-order-kv a:hover {
+      color: #c2410c;
+      text-decoration: underline;
+    }
+    .admin-order-items {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-top: 1px dashed #e2e8f0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .admin-order-item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #334155;
+    }
+    .admin-order-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-order-total {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .admin-order-total strong {
+      color: #c2410c;
+      margin-left: 6px;
+    }
+    .admin-order-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .admin-orders-empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: #64748b;
+      font-size: 13px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    @media (max-width: 600px) {
+      .admin-orders-stats {
+        grid-template-columns: 1fr;
+      }
+      .admin-order-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3822,6 +5015,7 @@
       <span>WiNn Mobile Yangon Admin Console</span>
     </div>
     <div class="admin-bar-actions">
+      <button type="button" class="admin-bar-btn" id="admin-orders-btn">Orders <span class="admin-orders-badge" id="admin-orders-count">0</span></button>
       <button type="button" class="admin-bar-btn" id="admin-add-item-btn">+ Add New Item</button>
       <button type="button" class="admin-bar-btn danger" id="admin-logout-btn">Exit Admin Mode</button>
     </div>
@@ -3897,6 +5091,38 @@
     </div>
   </div>
 
+  <!-- Admin-Only Orders Inbox Modal -->
+  <div class="modal-backdrop" id="admin-orders-modal" hidden role="dialog" aria-modal="true" aria-labelledby="admin-orders-title">
+    <div class="modal-card admin-orders-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="admin-orders-title">Customer Orders (Admin Only)</h3>
+          <p class="modal-sub">Only visible in Manager Mode · Verified Myanmar phone numbers</p>
+        </div>
+        <button type="button" class="modal-close" data-close="admin-orders-modal" aria-label="Close orders list">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="admin-orders-body">
+        <div class="admin-orders-stats">
+          <div class="admin-stat-box"><span>Total Orders</span><strong id="adm-stat-total">0</strong></div>
+          <div class="admin-stat-box"><span>Pending</span><strong id="adm-stat-pending">0</strong></div>
+          <div class="admin-stat-box"><span>Total Value</span><strong id="adm-stat-value">0 MMK</strong></div>
+        </div>
+        <div class="admin-order-tabs" id="admin-order-tabs" role="tablist" aria-label="Filter orders by status">
+          <button type="button" class="rev-tab active" data-order-status="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="rev-tab" data-order-status="Pending" role="tab" aria-selected="false">Pending</button>
+          <button type="button" class="rev-tab" data-order-status="Confirmed" role="tab" aria-selected="false">Confirmed</button>
+          <button type="button" class="rev-tab" data-order-status="Completed" role="tab" aria-selected="false">Completed</button>
+          <button type="button" class="rev-tab" data-order-status="Cancelled" role="tab" aria-selected="false">Cancelled</button>
+        </div>
+        <div id="admin-orders-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </div>
+  </div>
+
   <main class="hero pending wide" id="hero" aria-roledescription="carousel" aria-label="Winn Mobile Yangon phone finishes">
     <div class="hero-ad-backdrop" id="hero-ad-backdrop" aria-hidden="true">
       <img class="hero-ad-layer" id="hero-ad-a" alt="" referrerpolicy="no-referrer" />
@@ -3929,9 +5155,10 @@
         <button type="button" class="menu-popover-item" id="menu-racing">Racing Mode</button>
         <button type="button" class="menu-popover-item" id="menu-specs">Phone Spec Details</button>
         <button type="button" class="menu-popover-item" id="menu-cart">Shopping Cart (<span id="menu-cart-count">0</span>)</button>
+        <button type="button" class="menu-popover-item" id="menu-reviews">Customer Reviews</button>
         <button type="button" class="menu-popover-item" id="menu-contact">Contact Winn Mobile Yangon</button>
       </div>
-      <p class="logo">WELCOME TO WINN MOBILE YANGON</p>
+      <p class="logo" id="hero-top-logo">WELCOME</p>
       <button type="button" class="hero-cart-btn" id="hero-cart-btn" aria-label="Open shopping cart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="9" cy="21" r="1" />
@@ -4178,14 +5405,16 @@
   <section class="catalog" id="catalog" aria-labelledby="catalog-title">
     <div class="catalog-head">
       <div>
-        <h2 class="catalog-title" id="catalog-title">All Smartphones</h2>
-        <p class="catalog-sub">Tap any model to view CPU, GPU, battery, display, and full specs</p>
+        <h2 class="catalog-title" id="catalog-title">All Products</h2>
+        <p class="catalog-sub">Xiaomi, Apple &amp; Samsung lineup with verified MMK pricing — tap any device for full specs</p>
       </div>
       <div class="catalog-filters" id="catalog-filters" role="tablist" aria-label="Filter catalog series">
         <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Catalog</button>
+        <button type="button" class="filter-tab" data-filter="apple" role="tab" aria-selected="false">Apple</button>
+        <button type="button" class="filter-tab" data-filter="samsung" role="tab" aria-selected="false">Samsung</button>
         <button type="button" class="filter-tab" data-filter="note" role="tab" aria-selected="false">Note Series</button>
         <button type="button" class="filter-tab" data-filter="number" role="tab" aria-selected="false">Number Series</button>
-        <button type="button" class="filter-tab" data-filter="accessories" role="tab" aria-selected="false">Official Accessories</button>
+        <button type="button" class="filter-tab" data-filter="accessories" role="tab" aria-selected="false">Audio &amp; Accessories</button>
       </div>
     </div>
     <div class="catalog-toolbar">
@@ -4198,7 +5427,7 @@
           type="text"
           id="catalog-search"
           class="catalog-search-input"
-          placeholder="Search phone models, cases, power banks, chargers, or glass..."
+          placeholder="Search iPhone, Galaxy, iPad, MacBook, Redmi, Watch, Buds, or accessories..."
           aria-label="Search phone brands, models, and accessories"
           autocomplete="off"
           spellcheck="false"
@@ -4228,12 +5457,14 @@
     <div class="acc-section" id="accessories-section" aria-labelledby="acc-section-title">
       <div class="acc-head">
         <div class="acc-head-info">
-          <span class="acc-kicker">WiNn Mobile Yangon · Official Care &amp; Essentials</span>
-          <h3 class="acc-title" id="acc-section-title">Official Xiaomi Accessories</h3>
-          <p class="acc-sub">100% Genuine Cases, 9H Screen Protectors, Fast Chargers &amp; High-Density Power Banks. Free professional screen protector installation in-store.</p>
+          <span class="acc-kicker">WiNn Mobile Yangon · Official Audio, Wearables &amp; Care</span>
+          <h3 class="acc-title" id="acc-section-title">Audio, Wearables &amp; Official Accessories</h3>
+          <p class="acc-sub">Genuine AirPods, Apple Watch, Galaxy Buds, Galaxy Watch, Cases, Screen Protectors, Chargers &amp; Power Banks with verified Myanmar MMK prices.</p>
         </div>
         <div class="acc-filters" id="acc-category-filters" role="tablist" aria-label="Filter accessory category">
-          <button type="button" class="acc-filter-tab active" data-acc-cat="all" role="tab" aria-selected="true">All Accessories</button>
+          <button type="button" class="acc-filter-tab active" data-acc-cat="all" role="tab" aria-selected="true">All Items</button>
+          <button type="button" class="acc-filter-tab" data-acc-cat="apple" role="tab" aria-selected="false">Apple Audio &amp; Watch</button>
+          <button type="button" class="acc-filter-tab" data-acc-cat="samsung" role="tab" aria-selected="false">Samsung Audio &amp; Watch</button>
           <button type="button" class="acc-filter-tab" data-acc-cat="powerbank" role="tab" aria-selected="false">Power Banks</button>
           <button type="button" class="acc-filter-tab" data-acc-cat="case" role="tab" aria-selected="false">Protective Cases</button>
           <button type="button" class="acc-filter-tab" data-acc-cat="protector" role="tab" aria-selected="false">Screen Protectors</button>
@@ -4243,11 +5474,181 @@
       <div class="acc-grid" id="acc-grid"></div>
     </div>
 
+    <!-- Dedicated Customer Reviews & Star Ratings Section -->
+    <div class="rev-section" id="reviews-section" aria-labelledby="rev-section-title">
+      <div class="rev-head">
+        <div class="rev-head-info">
+          <span class="rev-kicker">WiNn Mobile Yangon · Verified Customer Feedback</span>
+          <h3 class="rev-title" id="rev-section-title">Customer Reviews &amp; Ratings</h3>
+          <p class="rev-sub">Real feedback from Yangon shoppers on Redmi smartphones and official Xiaomi accessories purchased in-store or delivered same-day.</p>
+        </div>
+        <button type="button" class="rev-write-toggle" id="rev-write-toggle" aria-expanded="false" aria-controls="rev-form-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span id="rev-write-toggle-label">Write a Review</span>
+        </button>
+      </div>
+
+      <div class="rev-overview" id="rev-overview">
+        <div class="rev-score-col">
+          <div class="rev-big-score" id="rev-avg-score">0.0</div>
+          <div>
+            <div class="stars-inline" id="rev-avg-stars" aria-label="Average rating"></div>
+            <div class="rev-score-meta" id="rev-total-count">0 reviews</div>
+            <div class="rev-score-branch">Kyar Kwet Thit &amp; Kyi Myint Daing</div>
+          </div>
+        </div>
+        <div class="rev-dist" id="rev-dist" aria-label="Rating breakdown"></div>
+      </div>
+
+      <div class="rev-form-success" id="rev-form-success" hidden role="status" aria-live="polite">
+        <span id="rev-form-success-text">Thank you! Your review has been published.</span>
+        <button type="button" class="cart-clear-btn" id="rev-success-dismiss" aria-label="Dismiss notice">Dismiss</button>
+      </div>
+
+      <div class="rev-form-wrap" id="rev-form-wrap" hidden>
+        <div class="rev-form-head">
+          <h4>Share Your Experience</h4>
+          <button type="button" class="modal-close" id="rev-form-close" aria-label="Close review form">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <form id="rev-form" novalidate>
+          <div class="rev-form-grid">
+            <div class="rev-form-field">
+              <label for="rev-product-select">Product *</label>
+              <select id="rev-product-select" required></select>
+            </div>
+            <div class="rev-form-field">
+              <label for="rev-branch-select">Purchase Channel</label>
+              <select id="rev-branch-select">
+                <option value="Branch 1 · Kyar Kwet Thit Rd">Branch 1 · Kyar Kwet Thit Rd</option>
+                <option value="Branch 2 · Kyi Myint Daing">Branch 2 · Kyi Myint Daing</option>
+                <option value="Yangon Delivery">Yangon Delivery</option>
+                <option value="Verified Buyer">Verified Buyer</option>
+              </select>
+            </div>
+            <div class="rev-form-field full">
+              <span class="rev-form-label" id="rev-rating-label">Your Star Rating *</span>
+              <div class="rev-star-picker-row">
+                <div class="rev-star-picker" id="rev-star-picker" role="radiogroup" aria-labelledby="rev-rating-label">
+                  <button type="button" class="rev-star-btn" data-star="1" role="radio" aria-checked="false" aria-label="1 star">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                  </button>
+                  <button type="button" class="rev-star-btn" data-star="2" role="radio" aria-checked="false" aria-label="2 stars">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                  </button>
+                  <button type="button" class="rev-star-btn" data-star="3" role="radio" aria-checked="false" aria-label="3 stars">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                  </button>
+                  <button type="button" class="rev-star-btn" data-star="4" role="radio" aria-checked="false" aria-label="4 stars">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                  </button>
+                  <button type="button" class="rev-star-btn" data-star="5" role="radio" aria-checked="false" aria-label="5 stars">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                  </button>
+                </div>
+                <span class="rev-star-text" id="rev-star-text">Select a rating</span>
+              </div>
+            </div>
+            <div class="rev-form-field">
+              <label for="rev-author-input">Your Name *</label>
+              <input type="text" id="rev-author-input" maxlength="60" placeholder="e.g. Aung Kyaw" required />
+            </div>
+            <div class="rev-form-field">
+              <label for="rev-title-input">Review Headline *</label>
+              <input type="text" id="rev-title-input" maxlength="90" placeholder="e.g. Crisp 120Hz screen and fast charging" required />
+            </div>
+            <div class="rev-form-field full">
+              <label for="rev-body-input">Your Review *</label>
+              <textarea id="rev-body-input" maxlength="600" placeholder="Tell other Yangon buyers about battery life, camera quality, build, or store service..." required></textarea>
+            </div>
+          </div>
+          <div class="rev-form-error" id="rev-form-error" hidden role="alert"></div>
+          <div class="rev-form-actions">
+            <button type="button" class="btn-secondary-outline" id="rev-form-cancel">Cancel</button>
+            <button type="submit" class="submit-btn">Post Review</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="rev-toolbar">
+        <div class="rev-type-tabs" id="rev-type-tabs" role="tablist" aria-label="Filter reviews by product type">
+          <button type="button" class="rev-tab active" data-rev-type="all" role="tab" aria-selected="true">All Reviews</button>
+          <button type="button" class="rev-tab" data-rev-type="phone" role="tab" aria-selected="false">Phones</button>
+          <button type="button" class="rev-tab" data-rev-type="acc" role="tab" aria-selected="false">Accessories</button>
+        </div>
+        <div class="rev-selects">
+          <button type="button" class="rev-active-pill" id="rev-star-filter-pill" hidden aria-label="Clear star filter">
+            <span id="rev-star-filter-text">5 Stars</span> ×
+          </button>
+          <select class="rev-select" id="rev-filter-product" aria-label="Filter by product">
+            <option value="all">All products</option>
+          </select>
+          <select class="rev-select" id="rev-sort-select" aria-label="Sort reviews">
+            <option value="newest">Sort: Newest</option>
+            <option value="highest">Sort: Highest Rated</option>
+            <option value="lowest">Sort: Lowest Rated</option>
+            <option value="helpful">Sort: Most Helpful</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rev-grid" id="rev-grid"></div>
+      <div class="rev-more-wrap" id="rev-more-wrap" hidden>
+        <button type="button" class="rev-more-btn" id="rev-more-btn" aria-expanded="false">See More</button>
+      </div>
+    </div>
+
     <footer class="catalog-footer">
-      <span>WiNn Mobile Yangon: No.40, Kyar Kwet Thit Road (09 974 080444) · Branch (2): No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့</span>
-      <div style="display:flex; align-items:center; gap:16px;">
+      <div class="footer-branches">
+        <div class="footer-branch-card">
+          <div class="footer-branch-title">WiNn Mobile Yangon — Branch (1)</div>
+          <div class="footer-branch-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>No.40, Kyar Kwet Thit Road</span>
+          </div>
+          <div class="footer-branch-line">
+            <a class="footer-phone-link" href="tel:09974080444">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>09 974 080444</span>
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>Closes 8 PM</span>
+          </div>
+        </div>
+
+        <div class="footer-branch-card">
+          <div class="footer-branch-title">WiNn Mobile Yangon — Branch (2)</div>
+          <div class="footer-branch-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့</span>
+          </div>
+          <div class="footer-branch-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span>Closes 7 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
         <span>Open Daily · Official warranty &amp; delivery</span>
-        <button type="button" id="admin-portal-trigger" class="admin-portal-link">🔒 Manager Login</button>
+        <span>&copy; WiNn Mobile Yangon</span>
       </div>
     </footer>
   </section>
@@ -4258,7 +5659,7 @@
       <div class="modal-head">
         <div>
           <h3 class="modal-title" id="acc-modal-title">Official Accessory Details</h3>
-          <p class="modal-sub" id="acc-modal-sub">WiNn Mobile Yangon · 100% Genuine Xiaomi</p>
+          <p class="modal-sub" id="acc-modal-sub">WiNn Mobile Yangon · 100% Genuine</p>
         </div>
         <button type="button" class="modal-close" data-close="accessory-modal" aria-label="Close accessory details">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -4278,13 +5679,21 @@
         </div>
         <div class="acc-modal-info">
           <div>
-            <span class="acc-modal-meta-kicker" id="acc-modal-kicker">Xiaomi Official · Power Bank</span>
+            <span class="acc-modal-meta-kicker" id="acc-modal-kicker">Product Details</span>
             <h4 class="acc-modal-name" id="acc-modal-name">Xiaomi 33W Power Bank 10000mAh Pocket Pro</h4>
             <p class="acc-modal-tagline" id="acc-modal-tagline">Pocket-sized 33W two-way fast charge</p>
           </div>
           <div class="acc-modal-specs-list" id="acc-modal-specs-list"></div>
           <div class="acc-modal-inbox" id="acc-modal-inbox-wrap">
             <strong>Package Box:</strong> <span id="acc-modal-inbox"></span>
+          </div>
+          <div class="modal-rating-bar" id="acc-modal-rating-bar">
+            <div class="modal-rating-left">
+              <span class="stars-inline" id="acc-modal-stars"></span>
+              <strong id="acc-modal-rating-val">0.0</strong>
+              <span id="acc-modal-rating-count">(0 reviews)</span>
+            </div>
+            <button type="button" class="modal-rating-link" id="acc-modal-reviews-btn">Read / Write Reviews</button>
           </div>
           <div class="modal-price-row">
             <span class="modal-price-label">Price (MMK)</span>
@@ -4337,6 +5746,14 @@
               <span>Network &amp; OS</span>
               <strong id="item-meta-network"></strong>
             </div>
+          </div>
+          <div class="modal-rating-bar" id="item-modal-rating-bar">
+            <div class="modal-rating-left">
+              <span class="stars-inline" id="item-modal-stars"></span>
+              <strong id="item-modal-rating-val">0.0</strong>
+              <span id="item-modal-rating-count">(0 reviews)</span>
+            </div>
+            <button type="button" class="modal-rating-link" id="item-modal-reviews-btn">Read / Write Reviews</button>
           </div>
           <div class="modal-price-row">
             <span class="modal-price-label">Price (MMK)</span>
@@ -4465,11 +5882,32 @@
         </button>
       </div>
       <div class="store-meta">
-        <span><strong>WiNn Mobile Yangon</strong></span>
-        <span>No.40, Kyar Kwet Thit Road · 09 974 080444 (Closes 8 PM)</span>
-        <span><strong>WiNn Mobile Yangon (2) - Kyi Myint Daing</strong></span>
-        <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့ · 09 95... (Closes 7 PM)</span>
-        <span style="margin-top:2px; font-size:12px; opacity:0.8;">Open Daily · Delivery &amp; Official Service</span>
+        <span><strong>WiNn Mobile Yangon — Branch (1)</strong></span>
+        <span class="store-meta-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>No.40, Kyar Kwet Thit Road</span>
+          <span aria-hidden="true">·</span>
+          <a class="store-meta-phone" href="tel:09974080444">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>09 974 080444</span>
+          </a>
+          <span>(Closes 8 PM)</span>
+        </span>
+        <span style="margin-top:4px;"><strong>WiNn Mobile Yangon — Branch (2) Kyi Myint Daing</strong></span>
+        <span class="store-meta-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့</span>
+          <span>(Closes 7 PM)</span>
+        </span>
+        <span style="margin-top:4px; font-size:12px; opacity:0.8;">Open Daily · Delivery &amp; Official Service</span>
       </div>
       <form class="contact-form" id="contact-form">
         <div class="field">
@@ -4628,19 +6066,28 @@
           </div>
 
           <div class="checkout-section">
-            <span class="checkout-section-label">Customer Details</span>
+            <span class="checkout-section-label">Customer Details (Required)</span>
             <div class="checkout-form">
               <div class="field">
-                <label for="co-name">Full Name *</label>
+                <label for="co-name">Full Name (အမည်) *</label>
                 <input type="text" id="co-name" name="co_name" autocomplete="name" placeholder="e.g. Kyaw Min" required />
               </div>
               <div class="field">
-                <label for="co-phone">Phone Number *</label>
-                <input type="tel" id="co-phone" name="co_phone" autocomplete="tel" placeholder="e.g. 09 974 080444" required />
+                <label for="co-phone">Phone Number 1 (ဖုန်းနံပါတ် ၁) *</label>
+                <input type="tel" id="co-phone" name="co_phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 09 974 080444" maxlength="18" required />
+                <span class="phone-hint" id="co-phone-hint">MPT/ATOM/Ooredoo/Mytel · exact digits required (9, 10, or 11 by prefix)</span>
               </div>
-              <div class="field" id="co-address-wrap" hidden>
-                <label for="co-address">Delivery Address &amp; Township *</label>
-                <textarea id="co-address" name="co_address" placeholder="Street address, Ward, Township (Yangon)"></textarea>
+              <div class="field">
+                <label for="co-phone2">Phone Number 2 (ဖုန်းနံပါတ် ၂ — Optional)</label>
+                <input type="tel" id="co-phone2" name="co_phone2" inputmode="tel" autocomplete="tel" placeholder="e.g. 09 791 234567 (optional)" maxlength="18" />
+                <span class="phone-hint" id="co-phone2-hint">Optional backup phone number (exact Myanmar digit count enforced if entered)</span>
+              </div>
+              <div class="field" id="co-address-wrap">
+                <label for="co-address">Full Address &amp; Township (နေရပ်လိပ်စာအပြည့်အစုံ) *</label>
+                <textarea id="co-address" name="co_address" placeholder="House No., Street, Ward, Township, Yangon" required></textarea>
+              </div>
+              <div class="checkout-phone-note">
+                Myanmar PTD/ITU exact lengths: Ooredoo (0994–98), ATOM (0974–79), Mytel (0965–69), MPT modern (0925/26/40/42/44/45/88/89) = <strong>11 digits</strong> · older MPT/MECtel = <strong>10 digits</strong> · legacy MPT = <strong>9 digits</strong>. Orders are visible only to WiNn Mobile Admin.
               </div>
               <div class="field">
                 <label for="co-note">Order Note (Optional)</label>
@@ -6057,8 +7504,10 @@
 
       var cartDrawerEl = document.getElementById("cart-drawer");
 
+      var adminOrdersModalEl = document.getElementById("admin-orders-modal");
+
       function syncOverlayState() {
-        var anyModalOpen = !specsModal.hidden || !contactModal.hidden || !itemModal.hidden || !zoomModal.hidden || !accessoryModal.hidden || (cartDrawerEl && !cartDrawerEl.hidden);
+        var anyModalOpen = !specsModal.hidden || !contactModal.hidden || !itemModal.hidden || !zoomModal.hidden || !accessoryModal.hidden || (cartDrawerEl && !cartDrawerEl.hidden) || (adminOrdersModalEl && !adminOrdersModalEl.hidden);
         overlayOpen = anyModalOpen || !menuPopover.hidden;
         document.body.style.overflow = anyModalOpen ? "hidden" : "";
         document.body.style.overflowX = "hidden";
@@ -6159,6 +7608,10 @@
         } else if (btn.id === "menu-cart") {
           setMenuOpen(false);
           if (typeof openCartDrawer === "function") openCartDrawer("items");
+        } else if (btn.id === "menu-reviews") {
+          setMenuOpen(false);
+          var revEl = document.getElementById("reviews-section");
+          if (revEl) revEl.scrollIntoView({ behavior: "smooth", block: "start" });
         } else if (btn.id === "menu-contact") {
           openModal(contactModal);
         }
@@ -6565,6 +8018,14 @@
         if (!wasDragging) {
           var targetTap = resumeTo !== null ? resumeTo : Math.round(pos);
           if (!cancelled && !racingMode && !overlayOpen) {
+            if (isPointInHeroLogo(e.clientX, e.clientY)) {
+              pos = targetTap;
+              stopMove();
+              render();
+              scheduleAutoplay(AUTOPLAY_WAIT);
+              handleAdminLogoTap();
+              return;
+            }
             pos = targetTap;
             stopMove();
             render();
@@ -6802,7 +8263,7 @@
           series: "note",
           seriesLabel: "Xiaomi · Note Series",
           name: "Redmi Note 13 Pro+ 5G",
-          priceMmks: "1,350,000 MMK",
+          priceMmks: "1,599,000 MMK",
           finish: "Moonlight White · Official Render",
           img: "/assets/official/redmi_note13_pro_plus_5g.jpg",
           camImg: "/assets/official/cam_note13_pro_plus.jpg",
@@ -6834,7 +8295,7 @@
           series: "note",
           seriesLabel: "Xiaomi · Note Series",
           name: "Redmi Note 13 Pro 5G",
-          priceMmks: "1,090,000 MMK",
+          priceMmks: "1,100,000 MMK",
           finish: "Aurora Purple · Official Render",
           img: "/assets/official/redmi_note13_pro_5g.jpg",
           camImg: "/assets/official/cam_note13_pro_5g.jpg",
@@ -6866,7 +8327,7 @@
           series: "note",
           seriesLabel: "Xiaomi · Note Series",
           name: "Redmi Note 13 Pro",
-          priceMmks: "895,000 MMK",
+          priceMmks: "850,000 MMK",
           finish: "Forest Green · Official Render",
           img: "/assets/official/redmi_note13_pro_4g.jpg",
           camImg: "/assets/official/cam_note13_pro_4g.jpg",
@@ -6898,7 +8359,7 @@
           series: "note",
           seriesLabel: "Xiaomi · Note Series",
           name: "Redmi Note 13 5G",
-          priceMmks: "785,000 MMK",
+          priceMmks: "799,000 MMK",
           finish: "Ocean Teal · Official Render",
           img: "/assets/official/redmi_note13_5g.jpg",
           camImg: "/assets/official/cam_note13_5g.jpg",
@@ -6930,7 +8391,7 @@
           series: "number",
           seriesLabel: "Xiaomi · Number Series",
           name: "Redmi 13C 5G",
-          priceMmks: "545,000 MMK",
+          priceMmks: "420,000 MMK",
           finish: "Startrail Silver · Official Render",
           img: "/assets/official/redmi_13c_5g.jpg",
           camImg: "/assets/official/cam_redmi_13c_5g.jpg",
@@ -6962,7 +8423,7 @@
           series: "number",
           seriesLabel: "Xiaomi · Number Series",
           name: "Redmi 13",
-          priceMmks: "485,000 MMK",
+          priceMmks: "589,000 MMK",
           finish: "Ocean Blue · Official Render",
           img: "/assets/official/redmi_13.jpg",
           camImg: "/assets/official/cam_redmi_13.jpg",
@@ -6987,6 +8448,582 @@
           memoryDetail: "LPDDR4X RAM + eMMC 5.1 · microSD up to 1 TB",
           build: "IP53 · Glass Back Design",
           network: "4G LTE Dual SIM · HyperOS"
+        },
+        {
+          id: "iphone-18-pro-max",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · iPhone (mDrive Official)",
+          name: "iPhone 18 Pro Max",
+          priceMmks: "9,620,000 MMK",
+          finish: "Burgundy · 256GB · Official mDrive Render",
+          img: "/assets/official/apple/iphone_18_pro_max.jpg",
+          camImg: "/assets/official/apple/iphone_18_pro_max.jpg",
+          cpuImg: "/assets/official/apple/iphone_18_pro_max.jpg",
+          gpuImg: "/assets/official/apple/iphone_18_pro_max.jpg",
+          batteryImg: "/assets/official/apple/iphone_18_pro_max.jpg",
+          displayImg: "/assets/official/apple/iphone_18_pro_max.jpg",
+          memoryImg: "/assets/official/apple/iphone_18_pro_max.jpg",
+          chargingImg: "/assets/official/apple/iphone_18_pro_max.jpg",
+          cpu: "Apple A20 Pro",
+          cpuDetail: "Flagship Apple Silicon with next-gen Neural Engine",
+          gpu: "Apple Pro GPU",
+          gpuDetail: "Hardware-accelerated ray tracing & Apple Intelligence",
+          battery: "All-day Max Battery",
+          batteryDetail: "Massive leap in Pro Max battery endurance",
+          charging: "USB-C Fast Charge · MagSafe",
+          chargingDetail: "Fast wired USB-C and wireless MagSafe charging",
+          display: '6.9" ProMotion OLED, 120 Hz',
+          displayDetail: "6.9-inch Super Retina XDR ProMotion display",
+          camera: "48 MP Fusion Main (Variable Aperture)",
+          memory: "256 GB Storage",
+          memoryDetail: "mDrive Myanmar verified 256GB / Burgundy edition",
+          build: "Aluminum Unibody · IP68",
+          network: "5G · iOS · Official Warranty"
+        },
+        {
+          id: "iphone-18-pro",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · iPhone (mDrive Official)",
+          name: "iPhone 18 Pro",
+          priceMmks: "8,920,000 MMK",
+          finish: "Burgundy · 256GB · Official mDrive Render",
+          img: "/assets/official/apple/iphone_18_pro.jpg",
+          camImg: "/assets/official/apple/iphone_18_pro.jpg",
+          cpuImg: "/assets/official/apple/iphone_18_pro.jpg",
+          gpuImg: "/assets/official/apple/iphone_18_pro.jpg",
+          batteryImg: "/assets/official/apple/iphone_18_pro.jpg",
+          displayImg: "/assets/official/apple/iphone_18_pro.jpg",
+          memoryImg: "/assets/official/apple/iphone_18_pro.jpg",
+          chargingImg: "/assets/official/apple/iphone_18_pro.jpg",
+          cpu: "Apple A20 Pro",
+          cpuDetail: "Flagship Apple Silicon with next-gen Neural Engine",
+          gpu: "Apple Pro GPU",
+          gpuDetail: "Hardware-accelerated ray tracing & Apple Intelligence",
+          battery: "All-day Pro Battery",
+          batteryDetail: "Big leap in battery life for Pro workflows",
+          charging: "USB-C Fast Charge · MagSafe",
+          chargingDetail: "Fast wired USB-C and wireless MagSafe charging",
+          display: '6.3" ProMotion OLED, 120 Hz',
+          displayDetail: "6.3-inch Super Retina XDR ProMotion display",
+          camera: "48 MP Fusion Main (Variable Aperture)",
+          memory: "256 GB Storage",
+          memoryDetail: "mDrive Myanmar verified 256GB / Burgundy edition",
+          build: "Aluminum Unibody · IP68",
+          network: "5G · iOS · Official Warranty"
+        },
+        {
+          id: "iphone-17-pro-max",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · iPhone (mDrive Official)",
+          name: "iPhone 17 Pro Max",
+          priceMmks: "7,930,000 MMK",
+          finish: "Cosmic Orange · 256GB · Official mDrive Render",
+          img: "/assets/official/apple/iphone_17_pro_max.jpg",
+          camImg: "/assets/official/apple/iphone_17_pro_max.jpg",
+          cpuImg: "/assets/official/apple/iphone_17_pro_max.jpg",
+          gpuImg: "/assets/official/apple/iphone_17_pro_max.jpg",
+          batteryImg: "/assets/official/apple/iphone_17_pro_max.jpg",
+          displayImg: "/assets/official/apple/iphone_17_pro_max.jpg",
+          memoryImg: "/assets/official/apple/iphone_17_pro_max.jpg",
+          chargingImg: "/assets/official/apple/iphone_17_pro_max.jpg",
+          cpu: "Apple A19 Pro",
+          cpuDetail: "Pro-grade Apple Silicon inside heat-forged unibody",
+          gpu: "Apple Pro GPU",
+          gpuDetail: "Hardware ray tracing for console-grade mobile gaming",
+          battery: "All-day Max Battery",
+          batteryDetail: "Extended endurance with heat-forged thermal design",
+          charging: "USB-C Fast Charge · MagSafe",
+          chargingDetail: "Fast wired USB-C and wireless MagSafe charging",
+          display: '6.9" Super Retina XDR, 120 Hz',
+          displayDetail: "Brilliant 6.9-inch OLED with ProMotion & Always-On",
+          camera: "All 48 MP Pro Fusion Triple Camera",
+          memory: "256 GB Storage",
+          memoryDetail: "mDrive Myanmar verified 256GB / Cosmic Orange",
+          build: "Heat-forged Aluminum Unibody",
+          network: "5G · iOS · Official Warranty"
+        },
+        {
+          id: "iphone-17",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · iPhone (mDrive Official)",
+          name: "iPhone 17",
+          priceMmks: "6,310,000 MMK",
+          finish: "Lavender · 256GB · Official mDrive Render",
+          img: "/assets/official/apple/iphone_17.jpg",
+          camImg: "/assets/official/apple/iphone_17.jpg",
+          cpuImg: "/assets/official/apple/iphone_17.jpg",
+          gpuImg: "/assets/official/apple/iphone_17.jpg",
+          batteryImg: "/assets/official/apple/iphone_17.jpg",
+          displayImg: "/assets/official/apple/iphone_17.jpg",
+          memoryImg: "/assets/official/apple/iphone_17.jpg",
+          chargingImg: "/assets/official/apple/iphone_17.jpg",
+          cpu: "Apple A19",
+          cpuDetail: "6-core CPU + 16-core Neural Engine for Apple Intelligence",
+          gpu: "5-core Apple GPU",
+          gpuDetail: "Neural Accelerators with hardware-accelerated ray tracing",
+          battery: "All-day Battery",
+          batteryDetail: "Efficient A19 power architecture for daily use",
+          charging: "USB-C Fast Charge · MagSafe",
+          chargingDetail: "Fast wired USB-C and wireless MagSafe charging",
+          display: '6.3" ProMotion OLED, 120 Hz',
+          displayDetail: "Super Retina XDR, Dynamic Island, Ceramic Shield 2",
+          camera: "48 MP Dual Fusion + Center Stage Front",
+          memory: "256 GB Storage",
+          memoryDetail: "mDrive Myanmar verified 256GB / Lavender edition",
+          build: "Ceramic Shield 2 · Aluminum · IP68",
+          network: "5G · iOS · Official Warranty"
+        },
+        {
+          id: "iphone-16",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · iPhone (mDrive Official)",
+          name: "iPhone 16",
+          priceMmks: "5,640,000 MMK",
+          finish: "Ultramarine · 128GB · Official mDrive Render",
+          img: "/assets/official/apple/iphone_16.jpg",
+          camImg: "/assets/official/apple/iphone_16.jpg",
+          cpuImg: "/assets/official/apple/iphone_16.jpg",
+          gpuImg: "/assets/official/apple/iphone_16.jpg",
+          batteryImg: "/assets/official/apple/iphone_16.jpg",
+          displayImg: "/assets/official/apple/iphone_16.jpg",
+          memoryImg: "/assets/official/apple/iphone_16.jpg",
+          chargingImg: "/assets/official/apple/iphone_16.jpg",
+          cpu: "Apple A18",
+          cpuDetail: "Built for Apple Intelligence & fast efficiency",
+          gpu: "5-core Apple GPU",
+          gpuDetail: "Smooth AAA gaming and hardware ray tracing",
+          battery: "All-day Battery",
+          batteryDetail: "Up to 22 hrs video playback",
+          charging: "USB-C · 25W MagSafe",
+          chargingDetail: "Fast wired USB-C and MagSafe wireless charging",
+          display: '6.1" Super Retina XDR OLED',
+          displayDetail: "Dynamic Island with Camera Control & Action button",
+          camera: "48 MP Fusion + 12 MP Ultra Wide",
+          memory: "128 GB Storage",
+          memoryDetail: "mDrive Myanmar verified 128GB / Ultramarine",
+          build: "Color-infused Glass · IP68",
+          network: "5G · iOS · Official Warranty"
+        },
+        {
+          id: "iphone-15",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · iPhone (mDrive Official)",
+          name: "iPhone 15",
+          priceMmks: "5,000,000 MMK",
+          finish: "Pink · 128GB · Official mDrive Render",
+          img: "/assets/official/apple/iphone_15.jpg",
+          camImg: "/assets/official/apple/iphone_15.jpg",
+          cpuImg: "/assets/official/apple/iphone_15.jpg",
+          gpuImg: "/assets/official/apple/iphone_15.jpg",
+          batteryImg: "/assets/official/apple/iphone_15.jpg",
+          displayImg: "/assets/official/apple/iphone_15.jpg",
+          memoryImg: "/assets/official/apple/iphone_15.jpg",
+          chargingImg: "/assets/official/apple/iphone_15.jpg",
+          cpu: "Apple A16 Bionic",
+          cpuDetail: "6-core CPU designed for smooth performance",
+          gpu: "5-core Apple GPU",
+          gpuDetail: "Power-efficient graphics with 50% more bandwidth",
+          battery: "All-day Battery",
+          batteryDetail: "Up to 20 hrs video playback",
+          charging: "USB-C · MagSafe",
+          chargingDetail: "Universal USB-C connector with MagSafe support",
+          display: '6.1" Super Retina XDR OLED',
+          displayDetail: "Dynamic Island & bright outdoor OLED display",
+          camera: "48 MP Main + 12 MP Ultra Wide",
+          memory: "128 GB Storage",
+          memoryDetail: "mDrive Myanmar verified 128GB / Pink edition",
+          build: "Color-infused Glass · IP68",
+          network: "5G · iOS · Official Warranty"
+        },
+        {
+          id: "ipad-air-11-m4",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · iPad (mDrive Official)",
+          name: "iPad Air 11-inch (M4)",
+          priceMmks: "4,220,000 MMK",
+          finish: "Space Gray · Wi-Fi · 128GB",
+          img: "/assets/official/apple/ipad_air_11_m4.jpg",
+          camImg: "/assets/official/apple/ipad_air_11_m4.jpg",
+          cpuImg: "/assets/official/apple/ipad_air_11_m4.jpg",
+          gpuImg: "/assets/official/apple/ipad_air_11_m4.jpg",
+          batteryImg: "/assets/official/apple/ipad_air_11_m4.jpg",
+          displayImg: "/assets/official/apple/ipad_air_11_m4.jpg",
+          memoryImg: "/assets/official/apple/ipad_air_11_m4.jpg",
+          chargingImg: "/assets/official/apple/ipad_air_11_m4.jpg",
+          cpu: "Apple M4",
+          cpuDetail: "Supercharged M4 chip built for Apple Intelligence",
+          gpu: "Apple M4 GPU",
+          gpuDetail: "Smooth pro creative apps & 3D rendering",
+          battery: "All-day iPad Battery",
+          batteryDetail: "Up to 10 hrs web browsing / video on Wi-Fi",
+          charging: "USB-C Charging",
+          chargingDetail: "Fast USB-C power adapter included in box",
+          display: '11" Liquid Retina Display',
+          displayDetail: "Crisp 11-inch Liquid Retina with P3 wide color",
+          camera: "12 MP Center Stage Front + Rear",
+          memory: "128 GB · Wi-Fi 7",
+          memoryDetail: "mDrive Myanmar verified Wi-Fi / 128GB / Space Gray",
+          build: "Slim Aluminum · Apple Pencil Pro Ready",
+          network: "Wi-Fi 7 · iPadOS · Official Warranty"
+        },
+        {
+          id: "ipad-air-13-m4",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · iPad (mDrive Official)",
+          name: "iPad Air 13-inch (M4)",
+          priceMmks: "5,350,000 MMK",
+          finish: "Space Gray · Wi-Fi · 128GB",
+          img: "/assets/official/apple/ipad_air_13_m4.jpg",
+          camImg: "/assets/official/apple/ipad_air_13_m4.jpg",
+          cpuImg: "/assets/official/apple/ipad_air_13_m4.jpg",
+          gpuImg: "/assets/official/apple/ipad_air_13_m4.jpg",
+          batteryImg: "/assets/official/apple/ipad_air_13_m4.jpg",
+          displayImg: "/assets/official/apple/ipad_air_13_m4.jpg",
+          memoryImg: "/assets/official/apple/ipad_air_13_m4.jpg",
+          chargingImg: "/assets/official/apple/ipad_air_13_m4.jpg",
+          cpu: "Apple M4",
+          cpuDetail: "Supercharged M4 chip built for Apple Intelligence",
+          gpu: "Apple M4 GPU",
+          gpuDetail: "Desktop-class graphics for drawing & editing",
+          battery: "All-day iPad Battery",
+          batteryDetail: "Up to 10 hrs web browsing / video on Wi-Fi",
+          charging: "USB-C Charging",
+          chargingDetail: "Fast USB-C power adapter included in box",
+          display: '13" Liquid Retina Display',
+          displayDetail: "Expansive 13-inch Liquid Retina canvas",
+          camera: "12 MP Center Stage Front + Rear",
+          memory: "128 GB · Wi-Fi 7",
+          memoryDetail: "mDrive Myanmar verified Wi-Fi / 128GB / Space Gray",
+          build: "Slim Aluminum · Apple Pencil Pro Ready",
+          network: "Wi-Fi 7 · iPadOS · Official Warranty"
+        },
+        {
+          id: "macbook-air-13-m5",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · MacBook (mDrive Official)",
+          name: "MacBook Air (13-inch, M5)",
+          priceMmks: "7,200,000 MMK",
+          finish: "Sky Blue · 16GB / 512GB SSD",
+          img: "/assets/official/apple/macbook_air_13_m5.jpg",
+          camImg: "/assets/official/apple/macbook_air_13_m5.jpg",
+          cpuImg: "/assets/official/apple/macbook_air_13_m5.jpg",
+          gpuImg: "/assets/official/apple/macbook_air_13_m5.jpg",
+          batteryImg: "/assets/official/apple/macbook_air_13_m5.jpg",
+          displayImg: "/assets/official/apple/macbook_air_13_m5.jpg",
+          memoryImg: "/assets/official/apple/macbook_air_13_m5.jpg",
+          chargingImg: "/assets/official/apple/macbook_air_13_m5.jpg",
+          cpu: "Apple M5 (10-Core CPU)",
+          cpuDetail: "4 performance + 6 efficiency cores with AI acceleration",
+          gpu: "8-Core Apple GPU",
+          gpuDetail: "Hardware ray tracing & Neural Accelerators",
+          battery: "Up to 18 Hours",
+          batteryDetail: "All-day fanless portable battery endurance",
+          charging: "MagSafe 3 + Dual Thunderbolt",
+          chargingDetail: "Fast MagSafe 3 & USB-C charging",
+          display: '13.6" Liquid Retina (2560×1664)',
+          displayDetail: "500 nits, 1B colors, P3 wide color & True Tone",
+          camera: "Center Stage HD Camera",
+          memory: "16 GB Unified · 512 GB SSD",
+          memoryDetail: "mDrive Myanmar verified Sky Blue M5 base config",
+          build: "Ultra-thin Aluminum · Silent Fanless",
+          network: "Wi-Fi · macOS · Official Warranty"
+        },
+        {
+          id: "macbook-air-15-m5",
+          brand: "Apple",
+          series: "apple",
+          seriesLabel: "Apple · MacBook (mDrive Official)",
+          name: "MacBook Air (15-inch, M5)",
+          priceMmks: "8,340,000 MMK",
+          finish: "Sky Blue · 16GB / 512GB SSD",
+          img: "/assets/official/apple/macbook_air_15_m5.jpg",
+          camImg: "/assets/official/apple/macbook_air_15_m5.jpg",
+          cpuImg: "/assets/official/apple/macbook_air_15_m5.jpg",
+          gpuImg: "/assets/official/apple/macbook_air_15_m5.jpg",
+          batteryImg: "/assets/official/apple/macbook_air_15_m5.jpg",
+          displayImg: "/assets/official/apple/macbook_air_15_m5.jpg",
+          memoryImg: "/assets/official/apple/macbook_air_15_m5.jpg",
+          chargingImg: "/assets/official/apple/macbook_air_15_m5.jpg",
+          cpu: "Apple M5 (10-Core CPU)",
+          cpuDetail: "4 performance + 6 efficiency cores with AI acceleration",
+          gpu: "10-Core Apple GPU",
+          gpuDetail: "Full 10-core M5 GPU with ray tracing & Neural Engine",
+          battery: "Up to 18 Hours",
+          batteryDetail: "All-day fanless portable battery endurance",
+          charging: "MagSafe 3 + Dual Thunderbolt",
+          chargingDetail: "Fast MagSafe 3 & USB-C charging",
+          display: '15.3" Liquid Retina (2880×1864)',
+          displayDetail: "500 nits, 1B colors, P3 wide color & True Tone",
+          camera: "Center Stage HD Camera",
+          memory: "16 GB Unified · 512 GB SSD",
+          memoryDetail: "mDrive Myanmar verified Sky Blue M5 10-Core GPU",
+          build: "Ultra-thin Aluminum · Silent Fanless",
+          network: "Wi-Fi · macOS · Official Warranty"
+        },
+        {
+          id: "galaxy-s26-ultra",
+          brand: "Samsung",
+          series: "samsung",
+          seriesLabel: "Samsung · Galaxy S Series",
+          name: "Samsung Galaxy S26 Ultra",
+          priceMmks: "7,414,000 MMK",
+          finish: "Cobalt · Integrated S Pen · Official Render",
+          img: "/assets/official/samsung/galaxy_s26_ultra.jpg",
+          camImg: "/assets/official/samsung/galaxy_s26_ultra.jpg",
+          cpuImg: "/assets/official/samsung/galaxy_s26_ultra.jpg",
+          gpuImg: "/assets/official/samsung/galaxy_s26_ultra.jpg",
+          batteryImg: "/assets/official/samsung/galaxy_s26_ultra.jpg",
+          displayImg: "/assets/official/samsung/galaxy_s26_ultra.jpg",
+          memoryImg: "/assets/official/samsung/galaxy_s26_ultra.jpg",
+          chargingImg: "/assets/official/samsung/galaxy_s26_ultra.jpg",
+          cpu: "Snapdragon Oryon V3 Octa-core",
+          cpuDetail: "2×4.74 GHz Oryon V3 Phoenix L + 6×3.62 GHz Phoenix M",
+          gpu: "Adreno 840 GPU",
+          gpuDetail: "Flagship mobile graphics & Galaxy AI acceleration",
+          battery: "All-day Ultra Battery",
+          batteryDetail: "High-capacity battery optimized for LTPO 120Hz",
+          charging: "Fast Wired & Wireless Charging",
+          chargingDetail: "Samsung Super Fast Charging & Qi2/Wireless",
+          display: '6.9" Dynamic LTPO AMOLED 2X, 120 Hz',
+          displayDetail: "1440p QHD+, HDR10+, 2600 nits peak brightness",
+          camera: "Pro Ultra Multi-Lens Camera System",
+          memory: "Flagship RAM & Storage",
+          memoryDetail: "Verified Mobile King Myanmar retail listing",
+          build: "S Pen Integrated · IP68",
+          network: "5G · Android / One UI"
+        },
+        {
+          id: "galaxy-s26-plus",
+          brand: "Samsung",
+          series: "samsung",
+          seriesLabel: "Samsung · Galaxy S Series",
+          name: "Samsung Galaxy S26 Plus",
+          priceMmks: "5,666,000 MMK",
+          finish: "Obsidian Black · Official Render",
+          img: "/assets/official/samsung/galaxy_s26_plus.jpg",
+          camImg: "/assets/official/samsung/galaxy_s26_plus.jpg",
+          cpuImg: "/assets/official/samsung/galaxy_s26_plus.jpg",
+          gpuImg: "/assets/official/samsung/galaxy_s26_plus.jpg",
+          batteryImg: "/assets/official/samsung/galaxy_s26_plus.jpg",
+          displayImg: "/assets/official/samsung/galaxy_s26_plus.jpg",
+          memoryImg: "/assets/official/samsung/galaxy_s26_plus.jpg",
+          chargingImg: "/assets/official/samsung/galaxy_s26_plus.jpg",
+          cpu: "Oryon V3 / 10-Core Flagship",
+          cpuDetail: "Up to 4.74 GHz octa-core / 10-core flagship silicon",
+          gpu: "Adreno 840 / Xclipse 960",
+          gpuDetail: "High-frame-rate gaming & Galaxy AI processing",
+          battery: "All-day Plus Battery",
+          batteryDetail: "Long-lasting high-density battery for daily use",
+          charging: "Fast Wired & Wireless Charging",
+          chargingDetail: "Samsung Super Fast Charging & Wireless",
+          display: '6.7" Dynamic LTPO AMOLED 2X, 120 Hz',
+          displayDetail: "Vivid HDR10+ OLED display with adaptive refresh",
+          camera: "Pro Triple Camera with OIS",
+          memory: "High-speed RAM & Storage",
+          memoryDetail: "Verified Mobile King Myanmar retail listing",
+          build: "Armor Aluminum · IP68",
+          network: "5G · Android / One UI"
+        },
+        {
+          id: "galaxy-s26",
+          brand: "Samsung",
+          series: "samsung",
+          seriesLabel: "Samsung · Galaxy S Series",
+          name: "Samsung Galaxy S26",
+          priceMmks: "4,911,000 MMK",
+          finish: "Ice Blue · Official Render",
+          img: "/assets/official/samsung/galaxy_s26.jpg",
+          camImg: "/assets/official/samsung/galaxy_s26.jpg",
+          cpuImg: "/assets/official/samsung/galaxy_s26.jpg",
+          gpuImg: "/assets/official/samsung/galaxy_s26.jpg",
+          batteryImg: "/assets/official/samsung/galaxy_s26.jpg",
+          displayImg: "/assets/official/samsung/galaxy_s26.jpg",
+          memoryImg: "/assets/official/samsung/galaxy_s26.jpg",
+          chargingImg: "/assets/official/samsung/galaxy_s26.jpg",
+          cpu: "Snapdragon Oryon V3 Octa-core",
+          cpuDetail: "2×4.74 GHz Oryon V3 Phoenix L + 6×3.62 GHz Phoenix M",
+          gpu: "Adreno 840 GPU",
+          gpuDetail: "Flagship GPU with smooth ray-traced visuals",
+          battery: "All-day Compact Battery",
+          batteryDetail: "Balanced power efficiency for compact flagship",
+          charging: "Fast Wired & Wireless Charging",
+          chargingDetail: "Samsung Fast Charging & Wireless",
+          display: '6.3" Dynamic LTPO AMOLED 2X, 120 Hz',
+          displayDetail: "HDR10+, 2600 nits peak brightness, ~90% screen ratio",
+          camera: "Pro Triple Camera with Galaxy AI",
+          memory: "Fast Flagship RAM & Storage",
+          memoryDetail: "Verified Mobile King Myanmar retail listing",
+          build: "Compact Flagship · IP68",
+          network: "5G · Android / One UI"
+        },
+        {
+          id: "galaxy-z-fold-8",
+          brand: "Samsung",
+          series: "samsung",
+          seriesLabel: "Samsung · Galaxy Z Foldable",
+          name: "Samsung Galaxy Z Fold 8",
+          priceMmks: "9,125,000 MMK",
+          finish: "Pistachio · Foldable Flagship",
+          img: "/assets/official/samsung/galaxy_z_fold_8.jpg",
+          camImg: "/assets/official/samsung/galaxy_z_fold_8.jpg",
+          cpuImg: "/assets/official/samsung/galaxy_z_fold_8.jpg",
+          gpuImg: "/assets/official/samsung/galaxy_z_fold_8.jpg",
+          batteryImg: "/assets/official/samsung/galaxy_z_fold_8.jpg",
+          displayImg: "/assets/official/samsung/galaxy_z_fold_8.jpg",
+          memoryImg: "/assets/official/samsung/galaxy_z_fold_8.jpg",
+          chargingImg: "/assets/official/samsung/galaxy_z_fold_8.jpg",
+          cpu: "Snapdragon 8 Elite Gen 5 (3 nm)",
+          cpuDetail: "SM8850-1-AD Octa-core Oryon V3 up to 4.74 GHz",
+          gpu: "Adreno 840 (1.3 GHz)",
+          gpuDetail: "Desktop-class mobile GPU for multitasking & gaming",
+          battery: "Dual-cell Foldable Battery",
+          batteryDetail: "Engineered for expansive dual-screen endurance",
+          charging: "Fast Wired & Wireless Charging",
+          chargingDetail: "Samsung Fast Charging & Wireless PowerShare",
+          display: "Foldable Dynamic LTPO AMOLED 2X, 120 Hz",
+          displayDetail: "HDR10+, 3000 nits peak brightness folding canvas",
+          camera: "Flagship Multi-Lens Foldable Camera",
+          memory: "High-speed RAM & Storage",
+          memoryDetail: "Verified Mobile King Myanmar retail listing",
+          build: "Ultra-thin Precision Hinge Foldable",
+          network: "5G · Android / One UI"
+        },
+        {
+          id: "galaxy-z-flip-8",
+          brand: "Samsung",
+          series: "samsung",
+          seriesLabel: "Samsung · Galaxy Z Foldable",
+          name: "Samsung Galaxy Z Flip 8",
+          priceMmks: "6,271,000 MMK",
+          finish: "Mint · Compact Foldable",
+          img: "/assets/official/samsung/galaxy_z_flip_8.jpg",
+          camImg: "/assets/official/samsung/galaxy_z_flip_8.jpg",
+          cpuImg: "/assets/official/samsung/galaxy_z_flip_8.jpg",
+          gpuImg: "/assets/official/samsung/galaxy_z_flip_8.jpg",
+          batteryImg: "/assets/official/samsung/galaxy_z_flip_8.jpg",
+          displayImg: "/assets/official/samsung/galaxy_z_flip_8.jpg",
+          memoryImg: "/assets/official/samsung/galaxy_z_flip_8.jpg",
+          chargingImg: "/assets/official/samsung/galaxy_z_flip_8.jpg",
+          cpu: "Snapdragon 8 Elite Gen 5 / Exynos 2600",
+          cpuDetail: "3 nm / 2 nm flagship chipset with Galaxy AI",
+          gpu: "Adreno 840 / Xclipse",
+          gpuDetail: "Smooth flagship graphics in pocketable form",
+          battery: "All-day Dual Battery",
+          batteryDetail: "Optimized for FlexMode and cover screen use",
+          charging: "Fast Wired & Wireless Charging",
+          chargingDetail: "Samsung Fast Charging & Wireless",
+          display: "Foldable Dynamic AMOLED 2X, 120 Hz",
+          displayDetail: "Pocket-sized clamshell display + smart cover screen",
+          camera: "FlexCam Dual Rear System",
+          memory: "High-speed RAM & Storage",
+          memoryDetail: "Verified Mobile King Myanmar retail listing",
+          build: "Compact Clamshell Hinge · Mint",
+          network: "5G · Android / One UI"
+        },
+        {
+          id: "galaxy-a57-5g",
+          brand: "Samsung",
+          series: "samsung",
+          seriesLabel: "Samsung · Galaxy A Series",
+          name: "Samsung Galaxy A57 5G",
+          priceMmks: "3,054,000 MMK",
+          finish: "Awesome Lilac · Official Render",
+          img: "/assets/official/samsung/galaxy_a57_5g.jpg",
+          camImg: "/assets/official/samsung/galaxy_a57_5g.jpg",
+          cpuImg: "/assets/official/samsung/galaxy_a57_5g.jpg",
+          gpuImg: "/assets/official/samsung/galaxy_a57_5g.jpg",
+          batteryImg: "/assets/official/samsung/galaxy_a57_5g.jpg",
+          displayImg: "/assets/official/samsung/galaxy_a57_5g.jpg",
+          memoryImg: "/assets/official/samsung/galaxy_a57_5g.jpg",
+          chargingImg: "/assets/official/samsung/galaxy_a57_5g.jpg",
+          cpu: "Exynos 1680 (4 nm)",
+          cpuDetail: "Octa-core (1×2.9 + 4×2.6 + 3×1.95 GHz)",
+          gpu: "Xclipse 550 GPU",
+          gpuDetail: "AMD RDNA-based graphics for smooth 120Hz gaming",
+          battery: "5000 mAh",
+          batteryDetail: "All-day reliable Galaxy A battery life",
+          charging: "Super Fast Charging",
+          chargingDetail: "Official Samsung USB-C Fast Charging",
+          display: '6.7" Super AMOLED+, 120 Hz',
+          displayDetail: "HDR10+, 1200 nits (HBM), 1900 nits peak brightness",
+          camera: "Triple Rear Camera with OIS",
+          memory: "8 GB RAM · 128 / 256 GB",
+          memoryDetail: "Verified Mobile King Myanmar retail listing",
+          build: "Sleek Glass Frame · Awesome Lilac",
+          network: "5G Dual SIM · Android / One UI"
+        },
+        {
+          id: "galaxy-a37-5g",
+          brand: "Samsung",
+          series: "samsung",
+          seriesLabel: "Samsung · Galaxy A Series",
+          name: "Samsung Galaxy A37 5G",
+          priceMmks: "2,270,000 MMK",
+          finish: "Chocolate · Official Render",
+          img: "/assets/official/samsung/galaxy_a37_5g.jpg",
+          camImg: "/assets/official/samsung/galaxy_a37_5g.jpg",
+          cpuImg: "/assets/official/samsung/galaxy_a37_5g.jpg",
+          gpuImg: "/assets/official/samsung/galaxy_a37_5g.jpg",
+          batteryImg: "/assets/official/samsung/galaxy_a37_5g.jpg",
+          displayImg: "/assets/official/samsung/galaxy_a37_5g.jpg",
+          memoryImg: "/assets/official/samsung/galaxy_a37_5g.jpg",
+          chargingImg: "/assets/official/samsung/galaxy_a37_5g.jpg",
+          cpu: "Exynos 1480 (4 nm)",
+          cpuDetail: "Octa-core (4×2.75 GHz A78 + 4×2.0 GHz A55)",
+          gpu: "Xclipse 530 GPU",
+          gpuDetail: "Crisp everyday multimedia & gaming graphics",
+          battery: "5000 mAh",
+          batteryDetail: "Long-lasting daily stamina",
+          charging: "Fast Charging",
+          chargingDetail: "USB-C Samsung Fast Charging",
+          display: '6.7" Super AMOLED, 120 Hz',
+          displayDetail: "1200 nits (HBM), 1900 nits peak brightness",
+          camera: "Multi-Lens AI Rear Camera",
+          memory: "8 GB RAM · 128 / 256 GB",
+          memoryDetail: "Verified Mobile King Myanmar retail listing",
+          build: "Modern Matte Finish · Chocolate",
+          network: "5G Dual SIM · Android / One UI"
+        },
+        {
+          id: "galaxy-tab-s12-ultra",
+          brand: "Samsung",
+          series: "samsung",
+          seriesLabel: "Samsung · Galaxy Tab",
+          name: "Samsung Galaxy Tab S12 Ultra (Wi-Fi)",
+          priceMmks: "8,321,000 MMK",
+          finish: "Gray · 14.6\" AMOLED Flagship Tablet",
+          img: "/assets/official/samsung/galaxy_tab_s12_ultra.png",
+          camImg: "/assets/official/samsung/galaxy_tab_s12_ultra.png",
+          cpuImg: "/assets/official/samsung/galaxy_tab_s12_ultra.png",
+          gpuImg: "/assets/official/samsung/galaxy_tab_s12_ultra.png",
+          batteryImg: "/assets/official/samsung/galaxy_tab_s12_ultra.png",
+          displayImg: "/assets/official/samsung/galaxy_tab_s12_ultra.png",
+          memoryImg: "/assets/official/samsung/galaxy_tab_s12_ultra.png",
+          chargingImg: "/assets/official/samsung/galaxy_tab_s12_ultra.png",
+          cpu: "Dimensity 9500 (3 nm)",
+          cpuDetail: "Octa-core (1×4.21 GHz C1-Ultra + 3×3.5 + 4×2.7 GHz)",
+          gpu: "Mali-G1 Ultra MC12",
+          gpuDetail: "Pro workstation-class tablet graphics",
+          battery: "Ultra-Capacity Tablet Battery",
+          batteryDetail: "All-day productivity & creative sessions",
+          charging: "Fast USB-C Charging",
+          chargingDetail: "High-wattage USB-C fast charging support",
+          display: '14.6" Dynamic AMOLED 2X, 120 Hz',
+          displayDetail: "HDR10+, 1000 nits (HBM), 1600 nits peak brightness",
+          camera: "Dual Ultra Front & Rear Cameras",
+          memory: "Flagship Memory & Storage",
+          memoryDetail: "Verified Mobile King Myanmar retail listing",
+          build: "Ultra-slim Aluminum · Keyboard Ready",
+          network: "Wi-Fi · Android / One UI"
         }
       ];
 
@@ -7011,7 +9048,7 @@
           { key: "display", label: "Display", shortLabel: "Display", value: item.display, sub: item.displayDetail || ("Official " + item.name + " display"), img: item.displayImg || HW_IMAGES.display, hasDiagram: true },
           { key: "camera", label: "Camera", shortLabel: "Camera", value: item.camera, sub: "Official " + item.name + " rear camera module", img: item.camImg || HW_IMAGES.camera, hasDiagram: true },
           { key: "memory", label: "RAM / Storage", shortLabel: "Memory", value: item.memory, sub: item.memoryDetail || "Fast dual-channel RAM & flash storage", img: item.memoryImg || HW_IMAGES.memory, hasDiagram: true },
-          { key: "charging", label: "Charging", shortLabel: "Charge", value: item.charging, sub: item.chargingDetail || "Official Xiaomi fast charging adapter", img: item.chargingImg || HW_IMAGES.charging, hasDiagram: true },
+          { key: "charging", label: "Charging", shortLabel: "Charge", value: item.charging, sub: item.chargingDetail || "Official fast charging adapter", img: item.chargingImg || HW_IMAGES.charging, hasDiagram: true },
           { key: "phone", label: "Device", shortLabel: "Phone", value: item.name, sub: item.finish, img: item.img, hasDiagram: false }
         ];
       }
@@ -7487,6 +9524,7 @@
         itemMetaNetwork.textContent = item.network;
         var itemPriceEl = document.getElementById("item-modal-price");
         if (itemPriceEl) itemPriceEl.textContent = item.priceMmks || "1,150,000 MMK";
+        if (typeof updateModalRatingBar === "function") updateModalRatingBar("item", item.id);
 
         var gallery = buildHardwareGallery(item);
         hwGridPrimary.textContent = "";
@@ -7542,7 +9580,7 @@
           categoryLabel: "Power Bank",
           name: "Xiaomi 33W Power Bank 10000mAh Pocket Pro",
           shortName: "33W Power Bank 10000mAh Pro",
-          priceMmks: "85,000 MMK",
+          priceMmks: "65,000 MMK",
           tagline: "Pocket-sized 33W two-way fast charge with dual USB-C & USB-A ports.",
           specsHighlight: "10000 mAh · 33W Fast Charge",
           img: "/assets/official/acc/pb_33w_10000_card.jpg",
@@ -7563,7 +9601,7 @@
           categoryLabel: "Power Bank",
           name: "Xiaomi Ultra-Slim Power Bank 5000mAh",
           shortName: "Ultra-Slim Power Bank 5000mAh",
-          priceMmks: "65,000 MMK",
+          priceMmks: "45,000 MMK",
           tagline: "Ultra-thin metallic card profile, only 10 mm thick and 93 grams.",
           specsHighlight: "5000 mAh · 20W Fast Charge · 10mm Thin",
           img: "/assets/official/acc/pb_slim_5000_card.jpg",
@@ -7584,7 +9622,7 @@
           categoryLabel: "Protective Case",
           name: "Xiaomi Magnetic Protective Silicone Case",
           shortName: "Magnetic Silicone Case",
-          priceMmks: "45,000 MMK",
+          priceMmks: "15,000 MMK",
           tagline: "Official liquid silicone case with soft microfiber inner lining and magnetic lock ring.",
           specsHighlight: "Liquid Silicone · Magnetic Alignment",
           img: "/assets/official/acc/case_silicone_black.jpg",
@@ -7605,7 +9643,7 @@
           categoryLabel: "Protective Case",
           name: "Xiaomi Ergonomic Armor Shockproof Case",
           shortName: "Ergonomic Armor Case",
-          priceMmks: "38,000 MMK",
+          priceMmks: "12,000 MMK",
           tagline: "Heavy-duty drop defense with reinforced air-cushion corners and textured grip sides.",
           specsHighlight: "Dual TPU+PC · Military Drop Defense",
           img: "/assets/official/acc/case_lifestyle.jpg",
@@ -7626,7 +9664,7 @@
           categoryLabel: "Screen Protector",
           name: "Xiaomi Official 9H HD Tempered Glass",
           shortName: "9H HD Tempered Glass",
-          priceMmks: "22,000 MMK",
+          priceMmks: "10,000 MMK",
           tagline: "High-transparency 9H diamond hardness tempered glass with 2.5D curved arc edge.",
           specsHighlight: "9H Diamond Hardness · 0.33mm HD",
           img: "/assets/official/acc/screen_protector_glass.jpg",
@@ -7647,7 +9685,7 @@
           categoryLabel: "Screen Protector",
           name: "Xiaomi Silk Matte Anti-Glare Tempered Glass",
           shortName: "Silk Matte Anti-Glare Glass",
-          priceMmks: "25,000 MMK",
+          priceMmks: "15,000 MMK",
           tagline: "Ultra-smooth micro-sandblasted matte finish engineered for gaming and outdoor clarity.",
           specsHighlight: "Anti-Glare · Silk Touch · Zero Smudge",
           img: "/assets/official/acc/screen_protector_matte.jpg",
@@ -7668,7 +9706,7 @@
           categoryLabel: "Fast Charger",
           name: "Xiaomi 120W HyperCharge Power Adapter & Cable Combo",
           shortName: "120W HyperCharge Combo",
-          priceMmks: "95,000 MMK",
+          priceMmks: "55,000 MMK",
           tagline: "Official GaN 120W ultra-fast charging adapter paired with 6A heavy-duty Type-C cable.",
           specsHighlight: "120W Max · GaN Chip · 6A Cable Included",
           img: "/assets/official/acc/chg_120w_combo.jpg",
@@ -7689,7 +9727,7 @@
           categoryLabel: "Fast Charger",
           name: "Xiaomi 67W Turbo Charging Adapter Combo",
           shortName: "67W Turbo Charging Combo",
-          priceMmks: "58,000 MMK",
+          priceMmks: "45,000 MMK",
           tagline: "Official 67W fast charger combo with high-speed 6A USB-C cable for daily high-efficiency power.",
           specsHighlight: "67W Turbo · 6A Cable Included",
           img: "/assets/official/acc/chg_67w_combo.jpg",
@@ -7703,6 +9741,195 @@
           ],
           inBox: "67W Turbo Adapter, 6A USB-C Cable, User Manual",
           compatSummary: "Compatible: Redmi Note 13 Pro 5G, Note 13 Pro, Redmi 13 & all Xiaomi phones"
+        },
+        {
+          id: "apple-airpods-5",
+          category: "apple",
+          categoryLabel: "Apple Audio",
+          name: "AirPods 5",
+          shortName: "AirPods 5 (ANC)",
+          priceMmks: "785,000 MMK",
+          tagline: "Active Noise Cancellation, Personalized Spatial Audio, and richer acoustic architecture.",
+          specsHighlight: "Active Noise Cancellation · Spatial Audio",
+          img: "/assets/official/apple/airpods_5.jpg",
+          specs: [
+            { label: "Noise Control", val: "Improved Active Noise Cancellation (ANC)" },
+            { label: "Spatial Audio", val: "Personalized Spatial Audio with head tracking" },
+            { label: "Acoustic Design", val: "New acoustic architecture for richer sound" },
+            { label: "Verified Price", val: "785,000 MMK (mDrive Myanmar official listing)" }
+          ],
+          inBox: "AirPods 5, Charging Case, Documentation",
+          compatSummary: "Compatible: iPhone, iPad, Mac & Apple Watch"
+        },
+        {
+          id: "apple-airpods-4",
+          category: "apple",
+          categoryLabel: "Apple Audio",
+          name: "AirPods 4",
+          shortName: "AirPods 4",
+          priceMmks: "499,000 MMK",
+          tagline: "Transformed audio with Voice Isolation, Personalized Spatial Audio, and all-day comfort fit.",
+          specsHighlight: "Voice Isolation · mDrive Promo (was 670K)",
+          img: "/assets/official/apple/airpods_4.jpg",
+          specs: [
+            { label: "Call Clarity", val: "Voice Isolation for clearer calls" },
+            { label: "Spatial Audio", val: "Personalized Spatial Audio" },
+            { label: "Fit & Comfort", val: "Rebuilt ergonomic design for all-day wear" },
+            { label: "Verified Price", val: "499,000 MMK promo (regular 670,000 MMK at mDrive)" }
+          ],
+          inBox: "AirPods 4, USB-C Charging Case, Documentation",
+          compatSummary: "Compatible: iPhone, iPad, Mac & Apple Watch"
+        },
+        {
+          id: "apple-airpods-max-2",
+          category: "apple",
+          categoryLabel: "Apple Audio",
+          name: "AirPods Max 2 (Blue)",
+          shortName: "AirPods Max 2",
+          priceMmks: "3,000,000 MMK",
+          tagline: "Over-ear flagship Apple headphones in Blue with immersive studio-grade acoustics.",
+          specsHighlight: "Over-Ear Flagship · Blue Edition",
+          img: "/assets/official/apple/airpods_max_2.jpg",
+          specs: [
+            { label: "Design", val: "Over-ear acoustic cups with breathable canopy (Blue)" },
+            { label: "Noise Control", val: "Active Noise Cancellation & Transparency mode" },
+            { label: "Verified Price", val: "3,000,000 MMK (mDrive Myanmar official listing)" }
+          ],
+          inBox: "AirPods Max 2, Smart Case, Charging Cable",
+          compatSummary: "Compatible: iPhone, iPad, Mac & Bluetooth devices"
+        },
+        {
+          id: "apple-watch-s12",
+          category: "apple",
+          categoryLabel: "Apple Watch",
+          name: "Apple Watch Series 12 GPS (42mm)",
+          shortName: "Watch Series 12 GPS 42mm",
+          priceMmks: "2,470,000 MMK",
+          tagline: "Dark Bronze Aluminium case with Olive Sport Band, high-frequency HRV & sleep score.",
+          specsHighlight: "42mm GPS · Dark Bronze · HRV & Sleep",
+          img: "/assets/official/apple/apple_watch_s12.jpg",
+          specs: [
+            { label: "Case & Band", val: "42mm Dark Bronze Aluminium · Olive Sport Band (S/M)" },
+            { label: "Health Sensing", val: "High-accuracy heart rate, HRV stress/recovery, sleep score" },
+            { label: "Connectivity", val: "GPS · Water resistant fitness tracking" },
+            { label: "Verified Price", val: "2,470,000 MMK (mDrive Myanmar official listing)" }
+          ],
+          inBox: "Apple Watch Series 12, Sport Band, Magnetic Charger",
+          compatSummary: "Requires iPhone running latest iOS"
+        },
+        {
+          id: "apple-watch-ultra-4",
+          category: "apple",
+          categoryLabel: "Apple Watch",
+          name: "Apple Watch Ultra 4 GPS + Cellular (49mm)",
+          shortName: "Watch Ultra 4 49mm",
+          priceMmks: "4,770,000 MMK",
+          tagline: "Natural Titanium 49mm case with Desert Alpine Loop and multi-day endurance battery.",
+          specsHighlight: "49mm Titanium · GPS+Cellular · Multi-day",
+          img: "/assets/official/apple/apple_watch_ultra_4.jpg",
+          specs: [
+            { label: "Case & Band", val: "49mm Natural Titanium · Desert Alpine Loop (Small)" },
+            { label: "Battery & Build", val: "Multi-day battery life built for endurance sports" },
+            { label: "Health Sensing", val: "High-accuracy heart rate, HRV & cycle tracking" },
+            { label: "Verified Price", val: "4,770,000 MMK (mDrive Myanmar official listing)" }
+          ],
+          inBox: "Apple Watch Ultra 4, Alpine Loop, Fast Charger",
+          compatSummary: "GPS + Cellular · Requires iPhone running latest iOS"
+        },
+        {
+          id: "apple-watch-se-3",
+          category: "apple",
+          categoryLabel: "Apple Watch",
+          name: "Apple Watch SE 3 GPS (40mm)",
+          shortName: "Watch SE 3 GPS 40mm",
+          priceMmks: "1,620,000 MMK",
+          tagline: "Starlight Aluminium case with Vitals app, sleep score, fast charging & essential safety.",
+          specsHighlight: "40mm GPS · Starlight · Fast Charge",
+          img: "/assets/official/apple/apple_watch_se_3.jpg",
+          specs: [
+            { label: "Case & Band", val: "40mm Starlight Aluminium · Starlight Sport Band (S/M)" },
+            { label: "Wellness", val: "Vitals app, sleep score, full workout suite" },
+            { label: "Charging", val: "Fast charging support" },
+            { label: "Verified Price", val: "1,620,000 MMK (mDrive Myanmar official listing)" }
+          ],
+          inBox: "Apple Watch SE 3, Sport Band, Magnetic Charger",
+          compatSummary: "Requires iPhone running latest iOS"
+        },
+        {
+          id: "galaxy-watch-ultra-2",
+          category: "samsung",
+          categoryLabel: "Samsung Watch",
+          name: "Samsung Galaxy Watch Ultra 2",
+          shortName: "Galaxy Watch Ultra 2",
+          priceMmks: "2,991,000 MMK",
+          tagline: "Rugged titanium-grade smartwatch with 5000 nits peak Super AMOLED & Wear OS 7.",
+          specsHighlight: "1.52\" 5000 nits · Snapdragon SW6100",
+          img: "/assets/official/samsung/galaxy_watch_ultra_2.jpg",
+          specs: [
+            { label: "Processor", val: "Snapdragon SW6100 Wear Elite (3 nm) Penta-core" },
+            { label: "Display", val: "1.52\" Super AMOLED (498×498), 5000 nits peak" },
+            { label: "Software", val: "Android Wear OS 7 · One UI Watch" },
+            { label: "Verified Price", val: "2,991,000 MMK (Mobile King Myanmar)" }
+          ],
+          inBox: "Galaxy Watch Ultra 2, Sport Strap, Magnetic Charger",
+          compatSummary: "Compatible with Android smartphones"
+        },
+        {
+          id: "galaxy-watch-9-44mm",
+          category: "samsung",
+          categoryLabel: "Samsung Watch",
+          name: "Samsung Galaxy Watch 9 (44mm)",
+          shortName: "Galaxy Watch 9 44mm",
+          priceMmks: "1,771,000 MMK",
+          tagline: "Graphite 44mm smartwatch with 3000 nits Super AMOLED & 3 nm Wear Elite chip.",
+          specsHighlight: "44mm Graphite · 3000 nits · Wear OS 7",
+          img: "/assets/official/samsung/galaxy_watch_9_44.jpg",
+          specs: [
+            { label: "Processor", val: "Snapdragon SW6100 Wear Elite (3 nm) Penta-core" },
+            { label: "Display", val: "1.47\" Super AMOLED (480×480), 3000 nits peak" },
+            { label: "Software", val: "Android Wear OS 7 · One UI Watch" },
+            { label: "Verified Price", val: "1,771,000 MMK (Mobile King Myanmar)" }
+          ],
+          inBox: "Galaxy Watch 9 (44mm), Strap, Magnetic Charger",
+          compatSummary: "Compatible with Android smartphones"
+        },
+        {
+          id: "galaxy-buds-4-pro",
+          category: "samsung",
+          categoryLabel: "Samsung Audio",
+          name: "Samsung Galaxy Buds 4 Pro",
+          shortName: "Galaxy Buds 4 Pro",
+          priceMmks: "602,000 MMK",
+          tagline: "Pro ANC earbuds with 6-mic call clarity, Ambient Sound & Bluetooth v6.1.",
+          specsHighlight: "ANC · 6 Mics · Bluetooth v6.1",
+          img: "/assets/official/samsung/galaxy_buds_4_pro.jpg",
+          specs: [
+            { label: "Audio & ANC", val: "Active Noise Cancellation + Ambient Sound" },
+            { label: "Microphones", val: "6 built-in mics for crystal-clear voice calls" },
+            { label: "Connectivity", val: "Bluetooth v6.1 · AAC, SBC, Scalable Codec" },
+            { label: "Verified Price", val: "602,000 MMK (Mobile King Myanmar)" }
+          ],
+          inBox: "Galaxy Buds 4 Pro, Charging Case, Ear Tips, USB-C Cable",
+          compatSummary: "Compatible with Galaxy, Android & Bluetooth devices"
+        },
+        {
+          id: "galaxy-buds-4",
+          category: "samsung",
+          categoryLabel: "Samsung Audio",
+          name: "Samsung Galaxy Buds 4",
+          shortName: "Galaxy Buds 4",
+          priceMmks: "423,000 MMK",
+          tagline: "Reliable everyday ANC earbuds in Black with Bluetooth v6.1 & 6-mic pickup.",
+          specsHighlight: "ANC · 6 Mics · Black Edition",
+          img: "/assets/official/samsung/galaxy_buds_4.jpg",
+          specs: [
+            { label: "Audio & ANC", val: "Active Noise Cancellation + Ambient Sound" },
+            { label: "Microphones", val: "6-mic array for clear calls & voice pickup" },
+            { label: "Connectivity", val: "Bluetooth v6.1 · AAC, SBC, Scalable Codec" },
+            { label: "Verified Price", val: "423,000 MMK (Mobile King Myanmar)" }
+          ],
+          inBox: "Galaxy Buds 4, Charging Case, USB-C Cable",
+          compatSummary: "Compatible with Galaxy, Android & Bluetooth devices"
         }
       ];
 
@@ -7766,11 +9993,22 @@
         return true;
       }
 
+      function getAccessoryBrand(acc) {
+        if (!acc) return "";
+        if (acc.brand) return acc.brand;
+        if (acc.category === "apple" || /^apple-/i.test(acc.id || "")) return "Apple";
+        if (acc.category === "samsung" || /^galaxy-/i.test(acc.id || "")) return "Samsung";
+        return "Xiaomi";
+      }
+
       function openAccessoryDetail(acc) {
         currentAccessory = acc;
+        var accBrand = getAccessoryBrand(acc);
+        var accSubEl = document.getElementById("acc-modal-sub");
+        if (accSubEl) accSubEl.textContent = "WiNn Mobile Yangon · 100% Genuine " + accBrand;
         accModalImg.src = acc.img;
         accModalImg.alt = acc.name;
-        accModalKicker.textContent = "Xiaomi Official · " + acc.categoryLabel;
+        accModalKicker.textContent = accBrand + " · " + acc.categoryLabel;
         accModalName.textContent = acc.name;
         accModalTagline.textContent = acc.tagline;
         accModalSpecsList.textContent = "";
@@ -7792,6 +10030,7 @@
         accModalInbox.textContent = acc.inBox;
         var accPriceEl = document.getElementById("acc-modal-price");
         if (accPriceEl) accPriceEl.textContent = acc.priceMmks || "45,000 MMK";
+        if (typeof updateModalRatingBar === "function") updateModalRatingBar("acc", acc.id);
         openModal(accessoryModal);
       }
 
@@ -7816,7 +10055,7 @@
           topRow.className = "acc-card-top";
           var brandSpan = document.createElement("span");
           brandSpan.className = "acc-card-brand";
-          brandSpan.textContent = "Xiaomi Official";
+          brandSpan.textContent = getAccessoryBrand(acc);
           var catSpan = document.createElement("span");
           catSpan.className = "acc-card-category";
           catSpan.textContent = acc.categoryLabel;
@@ -7878,6 +10117,9 @@
           card.appendChild(topRow);
           card.appendChild(media);
           card.appendChild(name);
+          if (typeof createCardRatingButton === "function") {
+            card.appendChild(createCardRatingButton("acc", acc.id, acc.shortName || acc.name));
+          }
           card.appendChild(price);
           card.appendChild(highlight);
           card.appendChild(desc);
@@ -7946,9 +10188,9 @@
           var notice = document.createElement("div");
           notice.className = "catalog-empty";
           var nStrong = document.createElement("strong");
-          nStrong.textContent = "Official Xiaomi Accessories";
+          nStrong.textContent = "Audio, Wearables & Official Accessories";
           var nDesc = document.createElement("p");
-          nDesc.textContent = "Browse authentic Cases, 9H Screen Protectors, Fast Chargers & Power Banks below.";
+          nDesc.textContent = "Browse genuine AirPods, Apple Watch, Galaxy Buds, Galaxy Watch, Cases, Screen Protectors, Fast Chargers & Power Banks below.";
           var nBtn = document.createElement("button");
           nBtn.type = "button";
           nBtn.className = "catalog-empty-btn";
@@ -8020,6 +10262,9 @@
           media.appendChild(img);
 
           card.appendChild(title);
+          if (typeof createCardRatingButton === "function") {
+            card.appendChild(createCardRatingButton("phone", item.id, item.name));
+          }
           card.appendChild(price);
           card.appendChild(actionsRow);
           card.appendChild(media);
@@ -8087,6 +10332,7 @@
 
       catalogGrid.addEventListener("click", function (e) {
         if (e.target.closest(".admin-edit-badge-btn")) return;
+        if (e.target.closest(".card-rating")) return;
         var addBtn = e.target.closest(".card-btn-add");
         if (addBtn && addBtn.dataset.itemId) {
           e.stopPropagation();
@@ -8127,6 +10373,7 @@
 
       accGrid.addEventListener("click", function (e) {
         if (e.target.closest(".admin-edit-badge-btn")) return;
+        if (e.target.closest(".acc-card-rating")) return;
         var addBtn = e.target.closest(".acc-btn-add");
         if (addBtn && addBtn.dataset.accId) {
           e.stopPropagation();
@@ -8219,7 +10466,7 @@
       var adminUserInput = document.getElementById("admin-user");
       var adminPassInput = document.getElementById("admin-pass");
       var adminLoginError = document.getElementById("admin-login-error");
-      var adminPortalTrigger = document.getElementById("admin-portal-trigger");
+      var heroTopLogo = document.getElementById("hero-top-logo");
       var adminBar = document.getElementById("admin-bar");
       var adminLogoutBtn = document.getElementById("admin-logout-btn");
       var adminAddItemBtn = document.getElementById("admin-add-item-btn");
@@ -8244,16 +10491,68 @@
         return isAdm;
       }
 
-      adminPortalTrigger.addEventListener("click", function () {
+      function openAdminLoginModal() {
         if (sessionStorage.getItem("winn_admin") === "true") {
-          alert("You are already logged in as Admin.");
           return;
         }
         if (adminUserInput) adminUserInput.value = "";
         adminPassInput.value = "";
         adminLoginError.hidden = true;
         openModal(adminLoginModal);
+      }
+
+      /* Hidden Admin trigger: strictly 5 consecutive taps/clicks on the top WiNn Mobile Yangon logo */
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (adminLoginModal && !adminLoginModal.hidden) closeModal(adminLoginModal);
+          if (adminEditModal && !adminEditModal.hidden) closeModal(adminEditModal);
+        }
       });
+
+      var logoTapCount = 0;
+      var logoTapTimer = null;
+
+      function isPointInHeroLogo(clientX, clientY) {
+        if (wordEl) {
+          var wr = wordEl.getBoundingClientRect();
+          if (wr.width > 0 && wr.height > 0 && clientX >= wr.left && clientX <= wr.right && clientY >= wr.top && clientY <= wr.bottom) {
+            return true;
+          }
+        }
+        if (heroTopLogo) {
+          var lr = heroTopLogo.getBoundingClientRect();
+          if (lr.width > 0 && lr.height > 0 && clientX >= lr.left - 10 && clientX <= lr.right + 10 && clientY >= lr.top - 10 && clientY <= lr.bottom + 10) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function handleAdminLogoTap() {
+        if (sessionStorage.getItem("winn_admin") === "true") {
+          logoTapCount = 0;
+          return;
+        }
+        logoTapCount++;
+        if (logoTapTimer) clearTimeout(logoTapTimer);
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          openAdminLoginModal();
+          return;
+        }
+        logoTapTimer = setTimeout(function () {
+          logoTapCount = 0;
+        }, 1800);
+      }
+
+      if (heroTopLogo) {
+        heroTopLogo.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+        heroTopLogo.addEventListener("pointerup", function (e) { e.stopPropagation(); });
+        heroTopLogo.addEventListener("click", function (e) {
+          e.stopPropagation();
+          handleAdminLogoTap();
+        });
+      }
 
       adminLoginForm.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -8264,6 +10563,8 @@
           closeModal(adminLoginModal);
           checkAdminState();
           renderCatalog(activeCatalogFilter, activeCatalogQuery);
+          if (typeof renderReviewsSection === "function") renderReviewsSection();
+          if (typeof syncAdminOrdersBadge === "function") syncAdminOrdersBadge();
           alert("Welcome, Admin! Editing mode activated.");
         } else {
           adminLoginError.hidden = false;
@@ -8272,8 +10573,10 @@
 
       adminLogoutBtn.addEventListener("click", function () {
         sessionStorage.removeItem("winn_admin");
+        if (adminOrdersModalEl && !adminOrdersModalEl.hidden) closeModal(adminOrdersModalEl);
         checkAdminState();
         renderCatalog(activeCatalogFilter, activeCatalogQuery);
+        if (typeof renderReviewsSection === "function") renderReviewsSection();
         alert("Exited Admin mode. Switched to public user view.");
       });
 
@@ -8368,7 +10671,7 @@
               shortName: name,
               tagline: finish,
               priceMmks: price || "45,000 MMK",
-              specsHighlight: "Official Xiaomi Accessory",
+              specsHighlight: "Official Accessory",
               img: imgUrl || "/assets/official/acc/pb_33w_10000_card.jpg",
               specs: [{ label: "Details", val: finish }],
               inBox: "Official Box & Accessories",
@@ -8414,6 +10717,8 @@
         renderCatalog(activeCatalogFilter, activeCatalogQuery);
         if (typeof syncCartBadges === "function") syncCartBadges();
         if (cartDrawerEl && !cartDrawerEl.hidden && typeof renderCartDrawer === "function") renderCartDrawer();
+        if (typeof populateReviewProductSelects === "function") populateReviewProductSelects();
+        if (typeof renderReviewsSection === "function") renderReviewsSection();
         alert("Catalog item saved successfully!");
       });
 
@@ -8431,6 +10736,8 @@
         if (typeof pruneRemovedCartItems === "function") pruneRemovedCartItems();
         if (typeof syncCartBadges === "function") syncCartBadges();
         if (cartDrawerEl && !cartDrawerEl.hidden && typeof renderCartDrawer === "function") renderCartDrawer();
+        if (typeof populateReviewProductSelects === "function") populateReviewProductSelects();
+        if (typeof renderReviewsSection === "function") renderReviewsSection();
         alert("Item deleted successfully.");
       });
 
@@ -8482,8 +10789,12 @@
       var coAddressWrap = document.getElementById("co-address-wrap");
       var coNameInput = document.getElementById("co-name");
       var coPhoneInput = document.getElementById("co-phone");
+      var coPhoneHint = document.getElementById("co-phone-hint");
+      var coPhone2Input = document.getElementById("co-phone2");
+      var coPhone2Hint = document.getElementById("co-phone2-hint");
       var coAddressInput = document.getElementById("co-address");
       var coNoteInput = document.getElementById("co-note");
+      var ORDERS_STORAGE_KEY = "winn_orders_v1";
       var checkoutError = document.getElementById("checkout-error");
       var coSubtotalVal = document.getElementById("co-subtotal-val");
       var coDeliveryLabel = document.getElementById("co-delivery-label");
@@ -8568,7 +10879,7 @@
           var live = lookupLiveProduct(row.type, row.id);
           var name = live ? (live.name || live.shortName || row.name) : row.name;
           var meta = live
-            ? (row.type === "phone" ? (live.finish || live.seriesLabel || "Xiaomi Smartphone") : ("Xiaomi Official · " + (live.categoryLabel || "Accessory")))
+            ? (row.type === "phone" ? (live.finish || live.seriesLabel || "Smartphone") : (getAccessoryBrand(live) + " · " + (live.categoryLabel || "Accessory")))
             : row.meta;
           var img = live ? (live.img || row.img) : row.img;
           var priceStr = live
@@ -8689,7 +11000,7 @@
             id: id,
             qty: 1,
             name: displayName,
-            meta: type === "phone" ? (product.finish || product.seriesLabel || "Xiaomi Smartphone") : ("Xiaomi Official · " + (product.categoryLabel || "Accessory")),
+            meta: type === "phone" ? (product.finish || product.seriesLabel || "Smartphone") : (getAccessoryBrand(product) + " · " + (product.categoryLabel || "Accessory")),
             img: product.img || "",
             priceMmks: product.priceMmks || defaultPrice
           });
@@ -8946,7 +11257,7 @@
         fulfillDeliveryBtn.classList.toggle("active", !isPickup);
         fulfillDeliveryBtn.setAttribute("aria-checked", !isPickup ? "true" : "false");
         checkoutBranchWrap.hidden = !isPickup;
-        coAddressWrap.hidden = isPickup;
+        if (coAddressWrap) coAddressWrap.hidden = false;
         renderCheckoutTotals();
       }
 
@@ -9011,9 +11322,10 @@
         }
 
         addReceiptRow("Customer", order.customerName);
-        addReceiptRow("Phone", order.phone);
-        addReceiptRow("Fulfillment", order.fulfillment === "pickup" ? "In-Store Pickup" : "Yangon Delivery");
-        addReceiptRow(order.fulfillment === "pickup" ? "Branch" : "Address", order.location);
+        addReceiptRow("Phone 1", order.phone);
+        if (order.phone2) addReceiptRow("Phone 2", order.phone2);
+        addReceiptRow("Address", order.address || order.location);
+        addReceiptRow("Fulfillment", order.fulfillment === "pickup" ? "In-Store Pickup (" + order.location + ")" : "Yangon Delivery");
         addReceiptRow("Payment", order.payment);
         if (order.note) addReceiptRow("Note", order.note);
 
@@ -9074,9 +11386,11 @@
       }
 
       function buildOrderSummaryText(order) {
+        var phonesLine = order.phone + (order.phone2 ? ", " + order.phone2 : "");
         var lines = [
           "WiNn Mobile Yangon — Order #" + order.ref,
-          "Customer: " + order.customerName + " (" + order.phone + ")",
+          "Customer: " + order.customerName + " (" + phonesLine + ")",
+          "Address: " + (order.address || order.location),
           "Fulfillment: " + (order.fulfillment === "pickup" ? "In-Store Pickup — " + order.location : "Yangon Delivery — " + order.location),
           "Payment: " + order.payment,
           "Items:"
@@ -9154,6 +11468,399 @@
         });
       }
 
+      /* --- Official PTD/ITU Myanmar Mobile Number Validator --- */
+      function normalizeMyanmarDigits(input) {
+        var map = { "၀": "0", "၁": "1", "၂": "2", "၃": "3", "၄": "4", "၅": "5", "၆": "6", "၇": "7", "၈": "8", "၉": "9" };
+        return String(input || "").replace(/[၀-၉]/g, function (ch) { return map[ch] || ch; });
+      }
+
+      var MM_PREFIX_RULES = [
+        { re: /^099[4-8]/, operator: "Ooredoo", len: 11 },
+        { re: /^097[4-9]/, operator: "ATOM (Telenor)", len: 11 },
+        { re: /^096[5-9]/, operator: "Mytel", len: 11 },
+        { re: /^09(?:25|26|40|42|44|45|88|89)/, operator: "MPT", len: 11 },
+        { re: /^0934/, operator: "MECtel", len: 11 },
+        { re: /^09(?:41|43|47|49|73|91)/, operator: "MPT", len: 10 },
+        { re: /^093[0-356]/, operator: "MECtel", len: 10 },
+        { re: /^09(?:2[0-4]|5[0-6]|60|8[3-7]|90|99)/, operator: "MPT (Legacy)", len: 9 }
+      ];
+
+      function validateMyanmarPhone(rawValue) {
+        var ascii = normalizeMyanmarDigits(rawValue).trim();
+        if (!ascii) {
+          return { ok: false, empty: true, normalized: "", error: "Please enter a Myanmar phone number." };
+        }
+        if (/[^0-9+\-\s().]/.test(ascii)) {
+          return { ok: false, normalized: "", error: "Phone number must contain digits only (spaces, dashes, or +95 allowed)." };
+        }
+        var cleaned = ascii.replace(/[\s\-().]/g, "");
+        if (cleaned.indexOf("+950") === 0) cleaned = "0" + cleaned.slice(4);
+        else if (cleaned.indexOf("+95") === 0) cleaned = "0" + cleaned.slice(3);
+        else if (cleaned.indexOf("00950") === 0) cleaned = "0" + cleaned.slice(5);
+        else if (cleaned.indexOf("0095") === 0) cleaned = "0" + cleaned.slice(4);
+        else if (cleaned.indexOf("959") === 0 && cleaned.length >= 10) cleaned = "0" + cleaned.slice(2);
+        else if (cleaned.indexOf("9509") === 0) cleaned = "0" + cleaned.slice(3);
+
+        if (cleaned.indexOf("+") !== -1) {
+          return { ok: false, normalized: cleaned, error: "Invalid country code. Use Myanmar local format (09...) or +959..." };
+        }
+        if (cleaned.indexOf("09") !== 0) {
+          return { ok: false, normalized: cleaned, typing: cleaned.length < 2 && "09".indexOf(cleaned) === 0, error: "Myanmar mobile numbers must start with 09 (or +959)." };
+        }
+        if (cleaned.length < 4) {
+          return { ok: false, normalized: cleaned, typing: true, error: "Keep typing — enter a full Myanmar mobile number starting with 09." };
+        }
+
+        var rule = null;
+        for (var i = 0; i < MM_PREFIX_RULES.length; i++) {
+          if (MM_PREFIX_RULES[i].re.test(cleaned)) {
+            rule = MM_PREFIX_RULES[i];
+            break;
+          }
+        }
+        if (!rule) {
+          return {
+            ok: false,
+            normalized: cleaned,
+            error: "Unknown Myanmar mobile prefix (" + cleaned.slice(0, 4) + "). Use a valid MPT, ATOM, Ooredoo, Mytel, or MECtel number."
+          };
+        }
+        if (cleaned.length < rule.len) {
+          var need = rule.len - cleaned.length;
+          return {
+            ok: false,
+            normalized: cleaned,
+            typing: true,
+            operator: rule.operator,
+            expectedDigits: rule.len,
+            actualDigits: cleaned.length,
+            error: rule.operator + " (" + cleaned.slice(0, 4) + "...) must be exactly " + rule.len + " digits — " + need + " more digit" + (need === 1 ? "" : "s") + " needed."
+          };
+        }
+        if (cleaned.length > rule.len) {
+          var extra = cleaned.length - rule.len;
+          return {
+            ok: false,
+            normalized: cleaned,
+            operator: rule.operator,
+            expectedDigits: rule.len,
+            actualDigits: cleaned.length,
+            error: rule.operator + " (" + cleaned.slice(0, 4) + "...) must be exactly " + rule.len + " digits — remove " + extra + " extra digit" + (extra === 1 ? "" : "s") + "."
+          };
+        }
+
+        var formatted = cleaned.slice(0, 2) + " " + cleaned.slice(2, 5) + " " + cleaned.slice(5);
+        return {
+          ok: true,
+          normalized: cleaned,
+          formatted: formatted,
+          operator: rule.operator,
+          expectedDigits: rule.len,
+          actualDigits: cleaned.length
+        };
+      }
+
+      function updatePhoneFieldHint(inputEl, hintEl, isOptional) {
+        if (!inputEl || !hintEl) return;
+        var raw = inputEl.value || "";
+        if (!raw.trim()) {
+          inputEl.classList.remove("input-invalid", "input-valid");
+          hintEl.className = "phone-hint";
+          hintEl.textContent = isOptional
+            ? "Optional backup phone number (exact Myanmar digit count enforced if entered)"
+            : "MPT/ATOM/Ooredoo/Mytel · exact digits required (9, 10, or 11 by prefix)";
+          return;
+        }
+        var res = validateMyanmarPhone(raw);
+        if (res.ok) {
+          inputEl.classList.remove("input-invalid");
+          inputEl.classList.add("input-valid");
+          hintEl.className = "phone-hint valid";
+          hintEl.textContent = "✓ Valid " + res.operator + " · " + res.actualDigits + "/" + res.expectedDigits + " digits (" + res.formatted + ")";
+        } else if (res.typing) {
+          inputEl.classList.remove("input-invalid", "input-valid");
+          hintEl.className = "phone-hint warn";
+          hintEl.textContent = res.error;
+        } else {
+          inputEl.classList.remove("input-valid");
+          inputEl.classList.add("input-invalid");
+          hintEl.className = "phone-hint invalid";
+          hintEl.textContent = res.error;
+        }
+      }
+
+      if (coPhoneInput) {
+        coPhoneInput.addEventListener("input", function () { updatePhoneFieldHint(coPhoneInput, coPhoneHint, false); });
+      }
+      if (coPhone2Input) {
+        coPhone2Input.addEventListener("input", function () { updatePhoneFieldHint(coPhone2Input, coPhone2Hint, true); });
+      }
+
+      /* --- Admin-Only Orders Storage & Modal Logic --- */
+      function loadOrders() {
+        try {
+          var raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveOrders(list) {
+        try {
+          localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          /* ignore */
+        }
+      }
+
+      var adminOrdersBtn = document.getElementById("admin-orders-btn");
+      var adminOrdersCount = document.getElementById("admin-orders-count");
+      var adminOrderTabs = document.getElementById("admin-order-tabs");
+      var adminOrdersList = document.getElementById("admin-orders-list");
+      var admStatTotal = document.getElementById("adm-stat-total");
+      var admStatPending = document.getElementById("adm-stat-pending");
+      var admStatValue = document.getElementById("adm-stat-value");
+      var activeAdminOrderStatus = "all";
+      var pendingDeleteOrderRef = null;
+
+      function syncAdminOrdersBadge() {
+        if (!adminOrdersCount) return;
+        if (sessionStorage.getItem("winn_admin") !== "true") {
+          adminOrdersCount.textContent = "0";
+          return;
+        }
+        var orders = loadOrders();
+        var pending = 0;
+        for (var i = 0; i < orders.length; i++) {
+          if ((orders[i].status || "Pending") === "Pending") pending++;
+        }
+        adminOrdersCount.textContent = String(pending > 0 ? pending : orders.length);
+      }
+
+      function renderAdminOrdersModal() {
+        if (!adminOrdersList || sessionStorage.getItem("winn_admin") !== "true") return;
+        var orders = loadOrders();
+        var pending = 0;
+        var totalVal = 0;
+        for (var i = 0; i < orders.length; i++) {
+          if ((orders[i].status || "Pending") === "Pending") pending++;
+          totalVal += Number(orders[i].grandTotal) || 0;
+        }
+        if (admStatTotal) admStatTotal.textContent = String(orders.length);
+        if (admStatPending) admStatPending.textContent = String(pending);
+        if (admStatValue) admStatValue.textContent = formatMmk(totalVal);
+        syncAdminOrdersBadge();
+
+        var filtered = orders.filter(function (o) {
+          return activeAdminOrderStatus === "all" || (o.status || "Pending") === activeAdminOrderStatus;
+        });
+
+        adminOrdersList.textContent = "";
+        if (filtered.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "admin-orders-empty";
+          empty.textContent = orders.length === 0
+            ? "No customer orders have been placed yet."
+            : "No orders with status \"" + activeAdminOrderStatus + "\".";
+          adminOrdersList.appendChild(empty);
+          return;
+        }
+
+        var frag = document.createDocumentFragment();
+        for (var k = 0; k < filtered.length; k++) {
+          (function (ord) {
+            var card = document.createElement("article");
+            card.className = "admin-order-card";
+
+            var head = document.createElement("div");
+            head.className = "admin-order-head";
+            var refWrap = document.createElement("div");
+            var refEl = document.createElement("span");
+            refEl.className = "admin-order-ref";
+            refEl.textContent = "#" + ord.ref;
+            var timeEl = document.createElement("span");
+            timeEl.className = "admin-order-time";
+            var dt = new Date(ord.createdAt);
+            timeEl.textContent = isNaN(dt.getTime()) ? "" : dt.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
+            refWrap.appendChild(refEl);
+            refWrap.appendChild(timeEl);
+
+            var statusSel = document.createElement("select");
+            statusSel.className = "admin-order-status";
+            statusSel.setAttribute("aria-label", "Order status for " + ord.ref);
+            ["Pending", "Confirmed", "Completed", "Cancelled"].forEach(function (st) {
+              var opt = document.createElement("option");
+              opt.value = st;
+              opt.textContent = st;
+              if ((ord.status || "Pending") === st) opt.selected = true;
+              statusSel.appendChild(opt);
+            });
+            statusSel.addEventListener("change", function () {
+              var all = loadOrders();
+              for (var idx = 0; idx < all.length; idx++) {
+                if (all[idx].ref === ord.ref) {
+                  all[idx].status = statusSel.value;
+                  break;
+                }
+              }
+              saveOrders(all);
+              renderAdminOrdersModal();
+            });
+            head.appendChild(refWrap);
+            head.appendChild(statusSel);
+
+            var grid = document.createElement("div");
+            grid.className = "admin-order-grid";
+
+            function addKv(label, value, isFull, isTel) {
+              var kv = document.createElement("div");
+              kv.className = "admin-order-kv" + (isFull ? " full" : "");
+              var sp = document.createElement("span");
+              sp.textContent = label;
+              kv.appendChild(sp);
+              if (isTel) {
+                var a = document.createElement("a");
+                a.href = "tel:" + String(value).replace(/[^0-9+]/g, "");
+                a.textContent = value;
+                kv.appendChild(a);
+              } else {
+                var st = document.createElement("strong");
+                st.textContent = value;
+                kv.appendChild(st);
+              }
+              grid.appendChild(kv);
+            }
+
+            addKv("Customer Name", ord.customerName || "—", false, false);
+            addKv("Payment", ord.payment || "—", false, false);
+            addKv("Phone 1" + (ord.phoneOperator ? " · " + ord.phoneOperator : ""), ord.phone || "—", false, true);
+            if (ord.phone2) {
+              addKv("Phone 2" + (ord.phone2Operator ? " · " + ord.phone2Operator : ""), ord.phone2, false, true);
+            }
+            addKv("Full Address", ord.address || ord.location || "—", true, false);
+            addKv("Fulfillment", ord.fulfillment === "pickup" ? "In-Store Pickup · " + (ord.location || "") : "Yangon Delivery", true, false);
+            if (ord.note) addKv("Customer Note", ord.note, true, false);
+
+            var itemsBox = document.createElement("div");
+            itemsBox.className = "admin-order-items";
+            var ordItems = Array.isArray(ord.items) ? ord.items : [];
+            for (var m = 0; m < ordItems.length; m++) {
+              var it = ordItems[m];
+              var ir = document.createElement("div");
+              ir.className = "admin-order-item-row";
+              var il = document.createElement("span");
+              il.textContent = it.qty + "× " + it.name;
+              var irr = document.createElement("strong");
+              irr.textContent = formatMmk(it.lineTotal);
+              ir.appendChild(il);
+              ir.appendChild(irr);
+              itemsBox.appendChild(ir);
+            }
+
+            var foot = document.createElement("div");
+            foot.className = "admin-order-foot";
+            var tot = document.createElement("div");
+            tot.className = "admin-order-total";
+            tot.textContent = "Total:";
+            var totVal = document.createElement("strong");
+            totVal.textContent = formatMmk(ord.grandTotal);
+            tot.appendChild(totVal);
+
+            var acts = document.createElement("div");
+            acts.className = "admin-order-actions";
+            var copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "rev-helpful-btn";
+            copyBtn.textContent = "Copy";
+            copyBtn.addEventListener("click", function () {
+              copyTextSafely(buildOrderSummaryText(ord), function () {
+                copyBtn.textContent = "Copied ✓";
+                setTimeout(function () { copyBtn.textContent = "Copy"; }, 1800);
+              });
+            });
+            acts.appendChild(copyBtn);
+
+            if (pendingDeleteOrderRef === ord.ref) {
+              var yesBtn = document.createElement("button");
+              yesBtn.type = "button";
+              yesBtn.className = "rev-admin-del-btn";
+              yesBtn.textContent = "Confirm Delete";
+              yesBtn.addEventListener("click", function () {
+                var remaining = loadOrders().filter(function (x) { return x.ref !== ord.ref; });
+                saveOrders(remaining);
+                pendingDeleteOrderRef = null;
+                renderAdminOrdersModal();
+              });
+              var noBtn = document.createElement("button");
+              noBtn.type = "button";
+              noBtn.className = "cart-clear-btn";
+              noBtn.textContent = "Cancel";
+              noBtn.addEventListener("click", function () {
+                pendingDeleteOrderRef = null;
+                renderAdminOrdersModal();
+              });
+              acts.appendChild(yesBtn);
+              acts.appendChild(noBtn);
+            } else {
+              var delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "rev-admin-del-btn";
+              delBtn.textContent = "Delete";
+              delBtn.addEventListener("click", function () {
+                pendingDeleteOrderRef = ord.ref;
+                renderAdminOrdersModal();
+              });
+              acts.appendChild(delBtn);
+            }
+
+            foot.appendChild(tot);
+            foot.appendChild(acts);
+
+            card.appendChild(head);
+            card.appendChild(grid);
+            card.appendChild(itemsBox);
+            card.appendChild(foot);
+            frag.appendChild(card);
+          })(filtered[k]);
+        }
+        adminOrdersList.appendChild(frag);
+      }
+
+      if (adminOrdersBtn) {
+        adminOrdersBtn.addEventListener("click", function () {
+          if (sessionStorage.getItem("winn_admin") !== "true") return;
+          renderAdminOrdersModal();
+          openModal(adminOrdersModalEl);
+        });
+      }
+      if (adminOrdersModalEl) {
+        adminOrdersModalEl.addEventListener("click", function (e) {
+          if (e.target === adminOrdersModalEl) closeModal(adminOrdersModalEl);
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && adminOrdersModalEl && !adminOrdersModalEl.hidden) {
+          closeModal(adminOrdersModalEl);
+        }
+      });
+      if (adminOrderTabs) {
+        adminOrderTabs.addEventListener("click", function (e) {
+          var tab = e.target.closest(".rev-tab");
+          if (!tab) return;
+          activeAdminOrderStatus = tab.dataset.orderStatus || "all";
+          var tabs = adminOrderTabs.querySelectorAll(".rev-tab");
+          for (var t = 0; t < tabs.length; t++) {
+            var isMatch = tabs[t] === tab;
+            tabs[t].classList.toggle("active", isMatch);
+            tabs[t].setAttribute("aria-selected", isMatch ? "true" : "false");
+          }
+          renderAdminOrdersModal();
+        });
+      }
+
       if (cartViewCheckout) {
         cartViewCheckout.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -9163,24 +11870,47 @@
             return;
           }
           var name = (coNameInput.value || "").trim();
-          var phone = (coPhoneInput.value || "").trim();
+          var phone1Raw = (coPhoneInput.value || "").trim();
+          var phone2Raw = (coPhone2Input ? coPhone2Input.value : "").trim();
           var address = (coAddressInput.value || "").trim();
           var note = (coNoteInput.value || "").trim();
 
-          if (!name) {
-            checkoutError.textContent = "Please enter your full name to reserve this order.";
+          if (!name || name.length < 2) {
+            checkoutError.textContent = "Please enter the buyer's full name (at least 2 characters).";
             checkoutError.hidden = false;
             coNameInput.focus();
             return;
           }
-          if (!phone || phone.replace(/[^0-9]/g, "").length < 7) {
-            checkoutError.textContent = "Please enter a valid phone number (at least 7 digits).";
+
+          var p1 = validateMyanmarPhone(phone1Raw);
+          updatePhoneFieldHint(coPhoneInput, coPhoneHint, false);
+          if (!p1.ok) {
+            checkoutError.textContent = "Phone Number 1: " + p1.error;
             checkoutError.hidden = false;
             coPhoneInput.focus();
             return;
           }
-          if (activeFulfillment === "delivery" && !address) {
-            checkoutError.textContent = "Please enter your Yangon delivery address and township.";
+
+          var p2 = null;
+          if (phone2Raw) {
+            p2 = validateMyanmarPhone(phone2Raw);
+            updatePhoneFieldHint(coPhone2Input, coPhone2Hint, true);
+            if (!p2.ok) {
+              checkoutError.textContent = "Phone Number 2: " + p2.error;
+              checkoutError.hidden = false;
+              coPhone2Input.focus();
+              return;
+            }
+            if (p2.normalized === p1.normalized) {
+              checkoutError.textContent = "Phone Number 2 must be different from Phone Number 1.";
+              checkoutError.hidden = false;
+              coPhone2Input.focus();
+              return;
+            }
+          }
+
+          if (!address || address.length < 5) {
+            checkoutError.textContent = "Please enter your full address and township (mandatory to place an order).";
             checkoutError.hidden = false;
             coAddressInput.focus();
             return;
@@ -9192,9 +11922,16 @@
           var refNum = Math.floor(1000 + Math.random() * 9000);
           var order = {
             ref: "WN-" + new Date().getFullYear() + "-" + refNum,
+            status: "Pending",
             createdAt: new Date().toISOString(),
             customerName: name,
-            phone: phone,
+            phone: p1.formatted,
+            phoneRaw: p1.normalized,
+            phoneOperator: p1.operator,
+            phone2: p2 ? p2.formatted : "",
+            phone2Raw: p2 ? p2.normalized : "",
+            phone2Operator: p2 ? p2.operator : "",
+            address: address,
             fulfillment: activeFulfillment,
             location: activeFulfillment === "pickup" ? (branchEl ? branchEl.value : "Branch 1: No.40, Kyar Kwet Thit Road (09 974 080444)") : address,
             payment: payEl ? payEl.value : "Pay at Store / Cash on Delivery",
@@ -9207,16 +11944,21 @@
             grandTotal: totals.grandTotal
           };
 
-          lastConfirmedOrder = order;
-          try {
-            localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order));
-          } catch (err) {
-            /* ignore */
+          var existingOrders = loadOrders();
+          existingOrders.unshift(order);
+          saveOrders(existingOrders);
+          syncAdminOrdersBadge();
+          if (adminOrdersModalEl && !adminOrdersModalEl.hidden && sessionStorage.getItem("winn_admin") === "true") {
+            renderAdminOrdersModal();
           }
+
+          lastConfirmedOrder = order;
           cartState = [];
           saveCart();
           syncCartBadges();
           cartViewCheckout.reset();
+          updatePhoneFieldHint(coPhoneInput, coPhoneHint, false);
+          updatePhoneFieldHint(coPhone2Input, coPhone2Hint, true);
           activeFulfillment = "pickup";
           switchCartView("confirm");
         });
@@ -9236,9 +11978,1017 @@
 
       window.addEventListener("scroll", syncFloatingCartVisibility, { passive: true });
 
+      /* --- Customer Reviews & Star Ratings --- */
+      var REVIEWS_STORAGE_KEY = "winn_reviews_v1";
+      var HELPFUL_STORAGE_KEY = "winn_reviews_helpful_v1";
+      var STAR_LABELS = ["", "Poor", "Fair", "Good", "Very Good", "Excellent"];
+      var starGradCounter = 0;
+
+      var SEED_REVIEWS = [
+        {
+          id: "rev-seed-1",
+          productType: "phone",
+          productId: "note13-pro-plus",
+          rating: 5,
+          author: "Kyaw Min Thu",
+          branch: "Branch 1 · Kyar Kwet Thit Rd",
+          title: "120W HyperCharge & curved screen are unreal",
+          body: "Picked up the Moonlight White edition at Kyar Kwet Thit Road. Staff checked the seal in front of me and transferred my data quickly. The 1.5K curved AMOLED looks super sharp outdoors and charges from low to full in around 20 minutes.",
+          createdAt: "2026-12-20T09:15:00Z",
+          helpful: 14,
+          verified: true
+        },
+        {
+          id: "rev-seed-2",
+          productType: "phone",
+          productId: "note13-pro-plus",
+          rating: 5,
+          author: "Su Myat Noe",
+          branch: "Yangon Delivery",
+          title: "200MP camera beats phones twice the price",
+          body: "Ordered same-day delivery to Kamayut. Box arrived sealed with official warranty card. Night shots and portraits are crisp without over-processing.",
+          createdAt: "2026-12-12T14:40:00Z",
+          helpful: 9,
+          verified: true
+        },
+        {
+          id: "rev-seed-3",
+          productType: "phone",
+          productId: "note13-pro-5g",
+          rating: 5,
+          author: "Htet Aung Lin",
+          branch: "Branch 2 · Kyi Myint Daing",
+          title: "Smooth Snapdragon 7s Gen 2 performance",
+          body: "Aurora Purple looks amazing in person. Battery comfortably gets me through a full work day and 67W charging is super handy. Friendly team at Kyi Myint Daing branch.",
+          createdAt: "2026-12-18T11:20:00Z",
+          helpful: 11,
+          verified: true
+        },
+        {
+          id: "rev-seed-4",
+          productType: "phone",
+          productId: "note13-pro",
+          rating: 4,
+          author: "May Zin Oo",
+          branch: "Branch 1 · Kyar Kwet Thit Rd",
+          title: "Great value AMOLED daily driver",
+          body: "Bright 120Hz display and solid 200MP main camera for the price. Only wish it had 5G, otherwise zero complaints for daily social media and YouTube.",
+          createdAt: "2026-12-08T16:10:00Z",
+          helpful: 6,
+          verified: true
+        },
+        {
+          id: "rev-seed-5",
+          productType: "phone",
+          productId: "note13-5g",
+          rating: 5,
+          author: "Thiha Zaw",
+          branch: "Yangon Delivery",
+          title: "Light, slim, and reliable 5G reception",
+          body: "Feels very slim in hand compared to older Note models. Fast delivery in Yangon and they applied a screen protector neatly before sending.",
+          createdAt: "2026-12-15T10:05:00Z",
+          helpful: 7,
+          verified: true
+        },
+        {
+          id: "rev-seed-6",
+          productType: "phone",
+          productId: "redmi-13c-5g",
+          rating: 4,
+          author: "Nandar Hlaing",
+          branch: "Branch 2 · Kyi Myint Daing",
+          title: "Dependable budget 5G phone for family",
+          body: "Bought this for my younger brother. Battery lasts nearly two days and 90Hz feels smooth. Excellent value under 600,000 MMK.",
+          createdAt: "2026-12-05T13:30:00Z",
+          helpful: 5,
+          verified: true
+        },
+        {
+          id: "rev-seed-7",
+          productType: "phone",
+          productId: "redmi-13",
+          rating: 5,
+          author: "Ko Phyo",
+          branch: "Branch 1 · Kyar Kwet Thit Rd",
+          title: "Ocean Blue glass back looks flagship",
+          body: "The glass back finish and 108MP sensor are impressive at this budget. Great backup phone with loud speaker and 33W charging included.",
+          createdAt: "2026-12-10T08:50:00Z",
+          helpful: 4,
+          verified: true
+        },
+        {
+          id: "rev-seed-8",
+          productType: "acc",
+          productId: "pb-33w-10000",
+          rating: 5,
+          author: "Min Khant",
+          branch: "Branch 1 · Kyar Kwet Thit Rd",
+          title: "Compact pocket size with true 33W speed",
+          body: "Fits in my jeans pocket easily and charges my Redmi Note 13 way faster than generic power banks. Worth buying the genuine Xiaomi unit.",
+          createdAt: "2026-12-19T15:12:00Z",
+          helpful: 8,
+          verified: true
+        },
+        {
+          id: "rev-seed-9",
+          productType: "acc",
+          productId: "pb-slim-5000",
+          rating: 4,
+          author: "Ei Thandar",
+          branch: "Yangon Delivery",
+          title: "Super thin and light for handbags",
+          body: "Really only about 10mm thick! Ideal emergency top-up when commuting around downtown Yangon without adding weight.",
+          createdAt: "2026-12-09T17:45:00Z",
+          helpful: 3,
+          verified: true
+        },
+        {
+          id: "rev-seed-10",
+          productType: "acc",
+          productId: "case-silicone-mag",
+          rating: 5,
+          author: "Ye Yint Aung",
+          branch: "Branch 1 · Kyar Kwet Thit Rd",
+          title: "Soft microfiber lining & strong magnetic ring",
+          body: "Hugs the camera bump cleanly and holds firmly on my car magnetic mount. Silky matte grip doesn't collect fingerprints.",
+          createdAt: "2026-12-14T12:00:00Z",
+          helpful: 6,
+          verified: true
+        },
+        {
+          id: "rev-seed-11",
+          productType: "acc",
+          productId: "case-armor-shock",
+          rating: 5,
+          author: "Soe Htet",
+          branch: "Branch 2 · Kyi Myint Daing",
+          title: "Dropped on tile once, zero damage",
+          body: "Buttons stay clicky and the textured sides give great grip. Definitely recommend for heavy outdoor use.",
+          createdAt: "2026-12-04T11:15:00Z",
+          helpful: 5,
+          verified: true
+        },
+        {
+          id: "rev-seed-12",
+          productType: "acc",
+          productId: "glass-hd-9h",
+          rating: 5,
+          author: "Hnin Wai",
+          branch: "Branch 1 · Kyar Kwet Thit Rd",
+          title: "Zero bubbles with free in-store install",
+          body: "Store technician aligned it perfectly in under two minutes. Crystal clear and swipe edges feel smooth.",
+          createdAt: "2026-12-22T10:30:00Z",
+          helpful: 10,
+          verified: true
+        },
+        {
+          id: "rev-seed-13",
+          productType: "acc",
+          productId: "glass-matte-anti-glare",
+          rating: 5,
+          author: "Kaung Set",
+          branch: "Branch 2 · Kyi Myint Daing",
+          title: "Best matte glass for mobile gaming",
+          body: "No smudges and zero thumb drag even during long gaming sessions. Cuts down sunlight glare dramatically.",
+          createdAt: "2026-12-16T18:05:00Z",
+          helpful: 7,
+          verified: true
+        },
+        {
+          id: "rev-seed-14",
+          productType: "acc",
+          productId: "chg-120w-combo",
+          rating: 5,
+          author: "Aung Pyae",
+          branch: "Yangon Delivery",
+          title: "Triggers full 120W HyperCharge badge",
+          body: "100% genuine Xiaomi combo with the thick 6A cable. Bought as a spare for my office desk and it runs cool.",
+          createdAt: "2026-12-17T09:40:00Z",
+          helpful: 12,
+          verified: true
+        },
+        {
+          id: "rev-seed-15",
+          productType: "acc",
+          productId: "chg-67w-combo",
+          rating: 4,
+          author: "Chit Su",
+          branch: "Branch 1 · Kyar Kwet Thit Rd",
+          title: "Solid original replacement charger",
+          body: "Shows Turbo Charge immediately on my Note 13 Pro. Nice peace of mind buying original accessories with warranty.",
+          createdAt: "2026-12-11T14:00:00Z",
+          helpful: 4,
+          verified: true
+        }
+      ];
+
+      var revSectionEl = document.getElementById("reviews-section");
+      var revWriteToggle = document.getElementById("rev-write-toggle");
+      var revWriteToggleLabel = document.getElementById("rev-write-toggle-label");
+      var revAvgScore = document.getElementById("rev-avg-score");
+      var revAvgStars = document.getElementById("rev-avg-stars");
+      var revTotalCount = document.getElementById("rev-total-count");
+      var revDistEl = document.getElementById("rev-dist");
+
+      var revFormWrap = document.getElementById("rev-form-wrap");
+      var revForm = document.getElementById("rev-form");
+      var revFormClose = document.getElementById("rev-form-close");
+      var revFormCancel = document.getElementById("rev-form-cancel");
+      var revProductSelect = document.getElementById("rev-product-select");
+      var revBranchSelect = document.getElementById("rev-branch-select");
+      var revStarPicker = document.getElementById("rev-star-picker");
+      var revStarText = document.getElementById("rev-star-text");
+      var revAuthorInput = document.getElementById("rev-author-input");
+      var revTitleInput = document.getElementById("rev-title-input");
+      var revBodyInput = document.getElementById("rev-body-input");
+      var revFormError = document.getElementById("rev-form-error");
+      var revFormSuccess = document.getElementById("rev-form-success");
+      var revFormSuccessText = document.getElementById("rev-form-success-text");
+      var revSuccessDismiss = document.getElementById("rev-success-dismiss");
+
+      var revTypeTabs = document.getElementById("rev-type-tabs");
+      var revFilterProduct = document.getElementById("rev-filter-product");
+      var revSortSelect = document.getElementById("rev-sort-select");
+      var revStarFilterPill = document.getElementById("rev-star-filter-pill");
+      var revStarFilterText = document.getElementById("rev-star-filter-text");
+      var revGrid = document.getElementById("rev-grid");
+      var revMoreWrap = document.getElementById("rev-more-wrap");
+      var revMoreBtn = document.getElementById("rev-more-btn");
+
+      var itemModalReviewsBtn = document.getElementById("item-modal-reviews-btn");
+      var accModalReviewsBtn = document.getElementById("acc-modal-reviews-btn");
+
+      var REV_PREVIEW_COUNT = 2;
+      var revShowAll = false;
+      var reviewsState = [];
+      var helpfulVotes = {};
+      var activeRevType = "all";
+      var activeRevProduct = "all";
+      var activeRevStar = 0;
+      var activeRevSort = "newest";
+      var selectedComposerRating = 0;
+      var hoveredComposerRating = 0;
+      var pendingDeleteRevId = null;
+
+      function loadReviews() {
+        try {
+          var raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+          if (!raw) return SEED_REVIEWS.slice();
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return SEED_REVIEWS.slice();
+          return parsed;
+        } catch (err) {
+          return SEED_REVIEWS.slice();
+        }
+      }
+
+      function saveReviews() {
+        try {
+          localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviewsState));
+        } catch (err) {
+          /* ignore */
+        }
+      }
+
+      function loadHelpfulVotes() {
+        try {
+          var raw = localStorage.getItem(HELPFUL_STORAGE_KEY);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveHelpfulVotes() {
+        try {
+          localStorage.setItem(HELPFUL_STORAGE_KEY, JSON.stringify(helpfulVotes));
+        } catch (err) {
+          /* ignore */
+        }
+      }
+
+      function getProductInfoById(type, id) {
+        var list = type === "phone" ? CATALOG_ITEMS : ACCESSORY_ITEMS;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) return list[i];
+        }
+        return null;
+      }
+
+      function getProductLabel(type, id) {
+        var item = getProductInfoById(type, id);
+        if (item) return item.name || item.shortName || id;
+        return type === "phone" ? "Redmi Smartphone" : "Xiaomi Accessory";
+      }
+
+      function getProductRatingStats(productId) {
+        var count = 0;
+        var sum = 0;
+        for (var i = 0; i < reviewsState.length; i++) {
+          if (reviewsState[i].productId === productId) {
+            count++;
+            sum += Number(reviewsState[i].rating) || 0;
+          }
+        }
+        return {
+          count: count,
+          avg: count > 0 ? sum / count : 0
+        };
+      }
+
+      function createStarsElement(rating, sizePx) {
+        var size = sizePx || 13;
+        var wrap = document.createElement("span");
+        wrap.className = "stars-inline";
+        wrap.setAttribute("aria-label", (Number(rating) || 0).toFixed(1) + " out of 5 stars");
+        var pathD = "M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z";
+
+        for (var i = 1; i <= 5; i++) {
+          var fillAmt = Math.max(0, Math.min(1, rating - (i - 1)));
+          var svg = svgEl("svg", { width: String(size), height: String(size), viewBox: "0 0 24 24", "aria-hidden": "true" });
+          if (fillAmt >= 0.99) {
+            svg.appendChild(svgEl("path", { d: pathD, fill: "#f59e0b" }));
+          } else if (fillAmt <= 0.01) {
+            svg.appendChild(svgEl("path", { d: pathD, fill: "#e2e8f0" }));
+          } else {
+            starGradCounter++;
+            var gid = "winn-star-g-" + starGradCounter;
+            var pct = Math.round(fillAmt * 100) + "%";
+            var defs = svgEl("defs");
+            var grad = svgEl("linearGradient", { id: gid, x1: "0%", y1: "0%", x2: "100%", y2: "0%" });
+            grad.appendChild(svgEl("stop", { offset: pct, "stop-color": "#f59e0b" }));
+            grad.appendChild(svgEl("stop", { offset: pct, "stop-color": "#e2e8f0" }));
+            defs.appendChild(grad);
+            svg.appendChild(defs);
+            svg.appendChild(svgEl("path", { d: pathD, fill: "url(#" + gid + ")" }));
+          }
+          wrap.appendChild(svg);
+        }
+        return wrap;
+      }
+
+      function createCardRatingButton(type, productId, productName) {
+        var stats = getProductRatingStats(productId);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = type === "phone" ? "card-rating" : "acc-card-rating";
+        btn.setAttribute("aria-label", stats.count > 0
+          ? stats.avg.toFixed(1) + " stars from " + stats.count + " reviews for " + productName + ". View reviews."
+          : "No reviews yet for " + productName + ". Be the first to review.");
+        btn.appendChild(createStarsElement(stats.count > 0 ? stats.avg : 0, 11.5));
+
+        var scoreSpan = document.createElement("span");
+        scoreSpan.textContent = stats.count > 0 ? stats.avg.toFixed(1) : "New";
+        btn.appendChild(scoreSpan);
+
+        var countSpan = document.createElement("span");
+        countSpan.className = type === "phone" ? "card-rating-count" : "acc-card-rating-count";
+        countSpan.textContent = stats.count > 0 ? "(" + stats.count + ")" : "Rate";
+        btn.appendChild(countSpan);
+
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openProductReviews(type, productId, stats.count === 0);
+        });
+        return btn;
+      }
+
+      function updateModalRatingBar(kind, productId) {
+        var stats = getProductRatingStats(productId);
+        var starsEl = document.getElementById(kind === "item" ? "item-modal-stars" : "acc-modal-stars");
+        var valEl = document.getElementById(kind === "item" ? "item-modal-rating-val" : "acc-modal-rating-val");
+        var countEl = document.getElementById(kind === "item" ? "item-modal-rating-count" : "acc-modal-rating-count");
+        if (!starsEl || !valEl || !countEl) return;
+        starsEl.textContent = "";
+        starsEl.appendChild(createStarsElement(stats.count > 0 ? stats.avg : 0, 13.5));
+        valEl.textContent = stats.count > 0 ? stats.avg.toFixed(1) : "New";
+        countEl.textContent = stats.count === 1 ? "(1 review)" : "(" + stats.count + " reviews)";
+      }
+
+      function populateReviewProductSelects() {
+        var prevComposer = revProductSelect ? revProductSelect.value : "";
+        var prevFilter = revFilterProduct ? revFilterProduct.value : "all";
+
+        function fillSelect(sel, includeAll) {
+          if (!sel) return;
+          sel.textContent = "";
+          if (includeAll) {
+            var allOpt = document.createElement("option");
+            allOpt.value = "all";
+            allOpt.textContent = "All products";
+            sel.appendChild(allOpt);
+          }
+          var phoneGrp = document.createElement("optgroup");
+          phoneGrp.label = "Redmi Smartphones";
+          for (var i = 0; i < CATALOG_ITEMS.length; i++) {
+            var p = CATALOG_ITEMS[i];
+            var po = document.createElement("option");
+            po.value = "phone:" + p.id;
+            po.textContent = p.name;
+            phoneGrp.appendChild(po);
+          }
+          sel.appendChild(phoneGrp);
+
+          var accGrp = document.createElement("optgroup");
+          accGrp.label = "Audio, Wearables & Accessories";
+          for (var j = 0; j < ACCESSORY_ITEMS.length; j++) {
+            var a = ACCESSORY_ITEMS[j];
+            var ao = document.createElement("option");
+            ao.value = "acc:" + a.id;
+            ao.textContent = a.shortName || a.name;
+            accGrp.appendChild(ao);
+          }
+          sel.appendChild(accGrp);
+        }
+
+        fillSelect(revProductSelect, false);
+        fillSelect(revFilterProduct, true);
+
+        if (prevComposer && revProductSelect.querySelector('option[value="' + prevComposer + '"]')) {
+          revProductSelect.value = prevComposer;
+        }
+        if (prevFilter && revFilterProduct.querySelector('option[value="' + prevFilter + '"]')) {
+          revFilterProduct.value = prevFilter;
+        } else if (revFilterProduct) {
+          revFilterProduct.value = "all";
+          activeRevProduct = "all";
+        }
+      }
+
+      function setReviewComposerOpen(open) {
+        if (!revFormWrap || !revWriteToggle) return;
+        revFormWrap.hidden = !open;
+        revWriteToggle.classList.toggle("open", open);
+        revWriteToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (revWriteToggleLabel) {
+          revWriteToggleLabel.textContent = open ? "Close Form" : "Write a Review";
+        }
+        if (open) {
+          revFormError.hidden = true;
+        }
+      }
+
+      function updateStarPickerUI() {
+        if (!revStarPicker) return;
+        var activeVal = hoveredComposerRating || selectedComposerRating;
+        var btns = revStarPicker.querySelectorAll(".rev-star-btn");
+        for (var i = 0; i < btns.length; i++) {
+          var s = Number(btns[i].dataset.star) || 0;
+          btns[i].classList.toggle("filled", s <= activeVal);
+          btns[i].setAttribute("aria-checked", s === selectedComposerRating ? "true" : "false");
+        }
+        if (revStarText) {
+          revStarText.textContent = activeVal > 0 ? activeVal + " / 5 · " + STAR_LABELS[activeVal] : "Select a rating";
+        }
+      }
+
+      function formatReviewDate(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "Recent";
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      }
+
+      function getInitials(name) {
+        var parts = String(name || "C").trim().split(/\s+/);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return parts[0].slice(0, 2).toUpperCase();
+      }
+
+      function openProductReviews(type, productId, openComposer) {
+        activeRevType = "all";
+        activeRevStar = 0;
+        activeRevProduct = type + ":" + productId;
+        var tabs = revTypeTabs ? revTypeTabs.querySelectorAll(".rev-tab") : [];
+        for (var t = 0; t < tabs.length; t++) {
+          var isAll = tabs[t].dataset.revType === "all";
+          tabs[t].classList.toggle("active", isAll);
+          tabs[t].setAttribute("aria-selected", isAll ? "true" : "false");
+        }
+        if (revFilterProduct) revFilterProduct.value = activeRevProduct;
+        if (revProductSelect && revProductSelect.querySelector('option[value="' + activeRevProduct + '"]')) {
+          revProductSelect.value = activeRevProduct;
+        }
+        renderReviewsSection();
+        if (openComposer) setReviewComposerOpen(true);
+        if (revSectionEl) revSectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function getScopedReviewsForSummary() {
+        return reviewsState.filter(function (r) {
+          if (activeRevType !== "all" && r.productType !== activeRevType) return false;
+          if (activeRevProduct !== "all" && (r.productType + ":" + r.productId) !== activeRevProduct) return false;
+          return true;
+        });
+      }
+
+      function renderReviewsSection() {
+        if (!revGrid || !revDistEl) return;
+        var isAdmin = sessionStorage.getItem("winn_admin") === "true";
+
+        var scoped = getScopedReviewsForSummary();
+        var counts = [0, 0, 0, 0, 0, 0];
+        var sum = 0;
+        for (var i = 0; i < scoped.length; i++) {
+          var starVal = Math.max(1, Math.min(5, Math.round(Number(scoped[i].rating) || 0)));
+          counts[starVal]++;
+          sum += starVal;
+        }
+        var avg = scoped.length > 0 ? sum / scoped.length : 0;
+
+        if (revAvgScore) revAvgScore.textContent = scoped.length > 0 ? avg.toFixed(1) : "0.0";
+        if (revAvgStars) {
+          revAvgStars.textContent = "";
+          revAvgStars.appendChild(createStarsElement(avg, 17));
+        }
+        if (revTotalCount) {
+          revTotalCount.textContent = scoped.length === 1 ? "Based on 1 review" : "Based on " + scoped.length + " reviews";
+        }
+
+        revDistEl.textContent = "";
+        for (var s = 5; s >= 1; s--) {
+          (function (starNum) {
+            var c = counts[starNum];
+            var pct = scoped.length > 0 ? Math.round((c / scoped.length) * 100) : 0;
+            var rowBtn = document.createElement("button");
+            rowBtn.type = "button";
+            rowBtn.className = "rev-dist-row" + (activeRevStar === starNum ? " active" : "");
+            rowBtn.setAttribute("aria-pressed", activeRevStar === starNum ? "true" : "false");
+            rowBtn.setAttribute("aria-label", "Filter by " + starNum + " stars (" + c + " reviews)");
+
+            var lbl = document.createElement("span");
+            lbl.className = "rev-dist-label";
+            lbl.textContent = starNum + " ★";
+
+            var track = document.createElement("span");
+            track.className = "rev-dist-track";
+            var fill = document.createElement("span");
+            fill.className = "rev-dist-fill";
+            fill.style.width = pct + "%";
+            track.appendChild(fill);
+
+            var cnt = document.createElement("span");
+            cnt.className = "rev-dist-count";
+            cnt.textContent = c + " (" + pct + "%)";
+
+            rowBtn.appendChild(lbl);
+            rowBtn.appendChild(track);
+            rowBtn.appendChild(cnt);
+            rowBtn.addEventListener("click", function () {
+              activeRevStar = activeRevStar === starNum ? 0 : starNum;
+              renderReviewsSection();
+            });
+            revDistEl.appendChild(rowBtn);
+          })(s);
+        }
+
+        if (revStarFilterPill && revStarFilterText) {
+          revStarFilterPill.hidden = activeRevStar === 0;
+          if (activeRevStar > 0) {
+            revStarFilterText.textContent = activeRevStar + (activeRevStar === 1 ? " Star" : " Stars");
+          }
+        }
+
+        var filtered = scoped.filter(function (r) {
+          if (activeRevStar > 0 && Math.round(Number(r.rating) || 0) !== activeRevStar) return false;
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          var aTime = new Date(a.updatedAt || a.createdAt).getTime();
+          var bTime = new Date(b.updatedAt || b.createdAt).getTime();
+          if (activeRevSort === "highest") {
+            return (b.rating - a.rating) || (bTime - aTime);
+          }
+          if (activeRevSort === "lowest") {
+            return (a.rating - b.rating) || (bTime - aTime);
+          }
+          if (activeRevSort === "helpful") {
+            return ((b.helpful || 0) - (a.helpful || 0)) || (bTime - aTime);
+          }
+          return bTime - aTime;
+        });
+
+        revGrid.textContent = "";
+        if (filtered.length === 0) {
+          if (revMoreWrap) revMoreWrap.hidden = true;
+          var empty = document.createElement("div");
+          empty.className = "rev-empty";
+          var strong = document.createElement("strong");
+          strong.textContent = "No matching reviews yet";
+          var p = document.createElement("p");
+          p.textContent = "Try clearing your filters or be the first customer to review this product.";
+          var resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "rev-tab active";
+          resetBtn.textContent = "Reset Filters";
+          resetBtn.addEventListener("click", function () {
+            activeRevType = "all";
+            activeRevProduct = "all";
+            activeRevStar = 0;
+            revShowAll = false;
+            if (revFilterProduct) revFilterProduct.value = "all";
+            var tabs = revTypeTabs ? revTypeTabs.querySelectorAll(".rev-tab") : [];
+            for (var t = 0; t < tabs.length; t++) {
+              var isAll = tabs[t].dataset.revType === "all";
+              tabs[t].classList.toggle("active", isAll);
+              tabs[t].setAttribute("aria-selected", isAll ? "true" : "false");
+            }
+            renderReviewsSection();
+          });
+          empty.appendChild(strong);
+          empty.appendChild(p);
+          empty.appendChild(resetBtn);
+          revGrid.appendChild(empty);
+          return;
+        }
+
+        var visibleReviews = revShowAll ? filtered : filtered.slice(0, REV_PREVIEW_COUNT);
+        var frag = document.createDocumentFragment();
+        for (var k = 0; k < visibleReviews.length; k++) {
+          (function (rev) {
+            var card = document.createElement("article");
+            card.className = "rev-card";
+
+            var top = document.createElement("div");
+            top.className = "rev-card-top";
+
+            var authorWrap = document.createElement("div");
+            authorWrap.className = "rev-author";
+            var avatar = document.createElement("div");
+            avatar.className = "rev-avatar";
+            avatar.setAttribute("aria-hidden", "true");
+            avatar.textContent = getInitials(rev.author);
+
+            var authorMeta = document.createElement("div");
+            authorMeta.className = "rev-author-meta";
+            var nameRow = document.createElement("div");
+            nameRow.className = "rev-author-name";
+            var nameTxt = document.createElement("span");
+            nameTxt.textContent = rev.author;
+            nameRow.appendChild(nameTxt);
+            if (rev.verified) {
+              var badge = document.createElement("span");
+              badge.className = "rev-verified-tag";
+              badge.textContent = "Verified";
+              nameRow.appendChild(badge);
+            }
+            var sub = document.createElement("div");
+            sub.className = "rev-author-sub";
+            sub.textContent = rev.branch || "WiNn Mobile Customer";
+            authorMeta.appendChild(nameRow);
+            authorMeta.appendChild(sub);
+
+            authorWrap.appendChild(avatar);
+            authorWrap.appendChild(authorMeta);
+
+            var dateEl = document.createElement("span");
+            dateEl.className = "rev-date";
+            dateEl.textContent = formatReviewDate(rev.createdAt);
+
+            top.appendChild(authorWrap);
+            top.appendChild(dateEl);
+
+            var ratingRow = document.createElement("div");
+            ratingRow.className = "rev-card-rating-row";
+            ratingRow.appendChild(createStarsElement(rev.rating, 14));
+
+            var prodChip = document.createElement("button");
+            prodChip.type = "button";
+            prodChip.className = "rev-product-chip";
+            prodChip.textContent = getProductLabel(rev.productType, rev.productId);
+            prodChip.addEventListener("click", function () {
+              var live = getProductInfoById(rev.productType, rev.productId);
+              if (!live) return;
+              if (rev.productType === "phone") openItemDetail(live);
+              else openAccessoryDetail(live);
+            });
+            ratingRow.appendChild(prodChip);
+
+            var titleEl = document.createElement("h4");
+            titleEl.className = "rev-card-title";
+            titleEl.textContent = rev.title;
+
+            var bodyEl = document.createElement("p");
+            bodyEl.className = "rev-card-body";
+            bodyEl.textContent = rev.body;
+
+            var foot = document.createElement("div");
+            foot.className = "rev-card-foot";
+
+            var voted = Boolean(helpfulVotes[rev.id]);
+            var helpfulBtn = document.createElement("button");
+            helpfulBtn.type = "button";
+            helpfulBtn.className = "rev-helpful-btn" + (voted ? " voted" : "");
+            helpfulBtn.setAttribute("aria-pressed", voted ? "true" : "false");
+            var thumbSvg = svgEl("svg", { width: "13", height: "13", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.1", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+            thumbSvg.appendChild(svgEl("path", { d: "M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z" }));
+            thumbSvg.appendChild(svgEl("path", { d: "M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" }));
+            helpfulBtn.appendChild(thumbSvg);
+            var hTxt = document.createElement("span");
+            hTxt.textContent = "Helpful (" + (Number(rev.helpful) || 0) + ")";
+            helpfulBtn.appendChild(hTxt);
+            helpfulBtn.addEventListener("click", function () {
+              if (helpfulVotes[rev.id]) {
+                delete helpfulVotes[rev.id];
+                rev.helpful = Math.max(0, (Number(rev.helpful) || 0) - 1);
+              } else {
+                helpfulVotes[rev.id] = true;
+                rev.helpful = (Number(rev.helpful) || 0) + 1;
+              }
+              saveHelpfulVotes();
+              saveReviews();
+              renderReviewsSection();
+            });
+            foot.appendChild(helpfulBtn);
+
+            if (isAdmin) {
+              var admWrap = document.createElement("div");
+              admWrap.className = "rev-admin-del-wrap";
+              if (pendingDeleteRevId === rev.id) {
+                var yesBtn = document.createElement("button");
+                yesBtn.type = "button";
+                yesBtn.className = "rev-admin-del-btn";
+                yesBtn.textContent = "Confirm Delete";
+                yesBtn.addEventListener("click", function () {
+                  reviewsState = reviewsState.filter(function (x) { return x.id !== rev.id; });
+                  pendingDeleteRevId = null;
+                  saveReviews();
+                  renderCatalog(activeCatalogFilter, activeCatalogQuery);
+                  renderReviewsSection();
+                });
+                var noBtn = document.createElement("button");
+                noBtn.type = "button";
+                noBtn.className = "cart-clear-btn";
+                noBtn.textContent = "Cancel";
+                noBtn.addEventListener("click", function () {
+                  pendingDeleteRevId = null;
+                  renderReviewsSection();
+                });
+                admWrap.appendChild(yesBtn);
+                admWrap.appendChild(noBtn);
+              } else {
+                var delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "rev-admin-del-btn";
+                delBtn.textContent = "Delete";
+                delBtn.addEventListener("click", function () {
+                  pendingDeleteRevId = rev.id;
+                  renderReviewsSection();
+                });
+                admWrap.appendChild(delBtn);
+              }
+              foot.appendChild(admWrap);
+            }
+
+            card.appendChild(top);
+            card.appendChild(ratingRow);
+            card.appendChild(titleEl);
+            card.appendChild(bodyEl);
+            card.appendChild(foot);
+            frag.appendChild(card);
+          })(visibleReviews[k]);
+        }
+        revGrid.appendChild(frag);
+
+        if (revMoreWrap && revMoreBtn) {
+          var hiddenCount = filtered.length - REV_PREVIEW_COUNT;
+          if (hiddenCount > 0) {
+            revMoreWrap.hidden = false;
+            revMoreBtn.setAttribute("aria-expanded", revShowAll ? "true" : "false");
+            revMoreBtn.textContent = revShowAll
+              ? "Show Less"
+              : "See More Reviews (" + hiddenCount + ")";
+          } else {
+            revMoreWrap.hidden = true;
+          }
+        }
+      }
+
+      if (revMoreBtn) {
+        revMoreBtn.addEventListener("click", function () {
+          revShowAll = !revShowAll;
+          renderReviewsSection();
+          if (!revShowAll && revSectionEl) {
+            var rect = revSectionEl.getBoundingClientRect();
+            if (rect.top < 0) {
+              revSectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      }
+
+      if (revWriteToggle) {
+        revWriteToggle.addEventListener("click", function () {
+          setReviewComposerOpen(revFormWrap.hidden);
+        });
+      }
+      if (revFormClose) revFormClose.addEventListener("click", function () { setReviewComposerOpen(false); });
+      if (revFormCancel) revFormCancel.addEventListener("click", function () { setReviewComposerOpen(false); });
+      if (revSuccessDismiss) {
+        revSuccessDismiss.addEventListener("click", function () {
+          revFormSuccess.hidden = true;
+        });
+      }
+
+      if (revStarPicker) {
+        revStarPicker.addEventListener("mouseover", function (e) {
+          var b = e.target.closest(".rev-star-btn");
+          if (!b) return;
+          hoveredComposerRating = Number(b.dataset.star) || 0;
+          updateStarPickerUI();
+        });
+        revStarPicker.addEventListener("mouseleave", function () {
+          hoveredComposerRating = 0;
+          updateStarPickerUI();
+        });
+        revStarPicker.addEventListener("click", function (e) {
+          var b = e.target.closest(".rev-star-btn");
+          if (!b) return;
+          selectedComposerRating = Number(b.dataset.star) || 0;
+          updateStarPickerUI();
+        });
+        revStarPicker.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+            e.preventDefault();
+            selectedComposerRating = Math.min(5, (selectedComposerRating || 0) + 1);
+            updateStarPickerUI();
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+            e.preventDefault();
+            selectedComposerRating = Math.max(1, (selectedComposerRating || 2) - 1);
+            updateStarPickerUI();
+          }
+        });
+      }
+
+      if (revTypeTabs) {
+        revTypeTabs.addEventListener("click", function (e) {
+          var tab = e.target.closest(".rev-tab");
+          if (!tab) return;
+          activeRevType = tab.dataset.revType || "all";
+          var tabs = revTypeTabs.querySelectorAll(".rev-tab");
+          for (var t = 0; t < tabs.length; t++) {
+            var isMatch = tabs[t] === tab;
+            tabs[t].classList.toggle("active", isMatch);
+            tabs[t].setAttribute("aria-selected", isMatch ? "true" : "false");
+          }
+          if (activeRevProduct !== "all" && activeRevType !== "all") {
+            var pType = activeRevProduct.split(":")[0];
+            if (pType !== activeRevType) {
+              activeRevProduct = "all";
+              if (revFilterProduct) revFilterProduct.value = "all";
+            }
+          }
+          revShowAll = false;
+          renderReviewsSection();
+        });
+      }
+
+      if (revFilterProduct) {
+        revFilterProduct.addEventListener("change", function () {
+          activeRevProduct = revFilterProduct.value || "all";
+          revShowAll = false;
+          renderReviewsSection();
+        });
+      }
+
+      if (revSortSelect) {
+        revSortSelect.addEventListener("change", function () {
+          activeRevSort = revSortSelect.value || "newest";
+          revShowAll = false;
+          renderReviewsSection();
+        });
+      }
+
+      if (revStarFilterPill) {
+        revStarFilterPill.addEventListener("click", function () {
+          activeRevStar = 0;
+          revShowAll = false;
+          renderReviewsSection();
+        });
+      }
+
+      if (itemModalReviewsBtn) {
+        itemModalReviewsBtn.addEventListener("click", function () {
+          if (!currentItem) return;
+          var targetId = currentItem.id;
+          closeModal(itemModal);
+          openProductReviews("phone", targetId, false);
+        });
+      }
+
+      if (accModalReviewsBtn) {
+        accModalReviewsBtn.addEventListener("click", function () {
+          if (!currentAccessory) return;
+          var targetId = currentAccessory.id;
+          closeModal(accessoryModal);
+          openProductReviews("acc", targetId, false);
+        });
+      }
+
+      if (revForm) {
+        revForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var val = revProductSelect ? revProductSelect.value : "";
+          var parts = val.split(":");
+          var pType = parts[0] === "acc" ? "acc" : "phone";
+          var pId = parts.slice(1).join(":");
+          var author = (revAuthorInput.value || "").trim();
+          var title = (revTitleInput.value || "").trim();
+          var body = (revBodyInput.value || "").trim();
+          var branch = revBranchSelect ? revBranchSelect.value : "Verified Buyer";
+
+          if (!pId) {
+            revFormError.textContent = "Please choose a product to review.";
+            revFormError.hidden = false;
+            return;
+          }
+          if (selectedComposerRating < 1 || selectedComposerRating > 5) {
+            revFormError.textContent = "Please select a star rating between 1 and 5 stars.";
+            revFormError.hidden = false;
+            return;
+          }
+          if (!author) {
+            revFormError.textContent = "Please enter your name.";
+            revFormError.hidden = false;
+            revAuthorInput.focus();
+            return;
+          }
+          if (!title) {
+            revFormError.textContent = "Please enter a short headline for your review.";
+            revFormError.hidden = false;
+            revTitleInput.focus();
+            return;
+          }
+          if (body.length < 10) {
+            revFormError.textContent = "Please write at least 10 characters sharing your experience.";
+            revFormError.hidden = false;
+            revBodyInput.focus();
+            return;
+          }
+
+          revFormError.hidden = true;
+          var newReview = {
+            id: "rev-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+            productType: pType,
+            productId: pId,
+            rating: selectedComposerRating,
+            author: author,
+            branch: branch,
+            title: title,
+            body: body,
+            createdAt: new Date().toISOString(),
+            helpful: 0,
+            verified: false
+          };
+
+          reviewsState.unshift(newReview);
+          saveReviews();
+          if (typeof playMechanicalClick === "function") {
+            try { playMechanicalClick(); } catch (err) {}
+          }
+
+          revForm.reset();
+          selectedComposerRating = 0;
+          hoveredComposerRating = 0;
+          updateStarPickerUI();
+          setReviewComposerOpen(false);
+
+          activeRevType = "all";
+          activeRevStar = 0;
+          activeRevSort = "newest";
+          if (revSortSelect) revSortSelect.value = "newest";
+          activeRevProduct = "all";
+          revShowAll = false;
+          if (revFilterProduct) revFilterProduct.value = "all";
+          var tabs = revTypeTabs ? revTypeTabs.querySelectorAll(".rev-tab") : [];
+          for (var t = 0; t < tabs.length; t++) {
+            var isAll = tabs[t].dataset.revType === "all";
+            tabs[t].classList.toggle("active", isAll);
+            tabs[t].setAttribute("aria-selected", isAll ? "true" : "false");
+          }
+
+          revFormSuccessText.textContent = "Thank you, " + author + "! Your " + newReview.rating + "-star review for " + getProductLabel(pType, pId) + " has been posted.";
+          revFormSuccess.hidden = false;
+
+          renderCatalog(activeCatalogFilter, activeCatalogQuery);
+          renderReviewsSection();
+          if (currentItem && pType === "phone" && currentItem.id === pId) updateModalRatingBar("item", pId);
+          if (currentAccessory && pType === "acc" && currentAccessory.id === pId) updateModalRatingBar("acc", pId);
+        });
+      }
+
+      reviewsState = loadReviews();
+      helpfulVotes = loadHelpfulVotes();
+      populateReviewProductSelects();
+      updateStarPickerUI();
+
       cartState = loadCart();
       checkAdminState();
+      syncAdminOrdersBadge();
       renderCatalog("all", "");
+      renderReviewsSection();
       syncCartBadges();
 
       /* 6000 ms failsafe */
