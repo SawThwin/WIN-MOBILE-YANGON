@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg-samsungdispzfold8svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090e1a"/>
+      <stop offset="100%" stop-color="#131d31"/>
+    </linearGradient>
+    <radialGradient id="glow-samsungdispzfold8svg" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-samsungdispzfold8svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="die-samsungdispzfold8svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid-samsungdispzfold8svg" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-samsungdispzfold8svg)"/>
+  <rect width="800" height="600" fill="url(#grid-samsungdispzfold8svg)"/>
+  <rect width="800" height="600" fill="url(#glow-samsungdispzfold8svg)"/>
+  <rect x="64" y="48" width="672" height="504" rx="34" fill="#0b1120" fill-opacity="0.90" stroke="#34d399" stroke-opacity="0.48" stroke-width="2"/>
+  <rect x="82" y="66" width="636" height="468" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.2"/>
+  <text x="400" y="106" text-anchor="middle" fill="#34d399" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" letter-spacing="0.18em">DISPLAY · PANEL ARCHITECTURE</text>
+  
+    
+      <rect x="242" y="150" width="316" height="260" rx="22" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+      <rect x="254" y="162" width="292" height="236" rx="14" fill="url(#die-samsungdispzfold8svg)" fill-opacity="0.28"/>
+      <line x1="400" y1="162" x2="400" y2="398" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="478" cy="178" r="5" fill="#020617"/>
+      <text x="400" y="274" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="36" font-weight="800">Foldable</text>
+      <text x="400" y="308" text-anchor="middle" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="15" font-weight="700">Dynamic LTPO AMOLED 2X</text>
+      <text x="400" y="336" text-anchor="middle" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="13" font-weight="600">Inner + Cover · 120 Hz Adaptive</text>
+    
+    <text x="400" y="450" text-anchor="middle" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800">Galaxy Z Fold 8 Display</text>
+  
+  <rect x="170" y="472" width="460" height="42" rx="21" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <text x="400" y="498" text-anchor="middle" fill="#e2e8f0" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">Foldable Dynamic LTPO AMOLED 2X · 120 Hz</text>
+</svg>

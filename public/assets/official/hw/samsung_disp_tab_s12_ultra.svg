@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg-samsungdisptabs12ultrasvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090e1a"/>
+      <stop offset="100%" stop-color="#131d31"/>
+    </linearGradient>
+    <radialGradient id="glow-samsungdisptabs12ultrasvg" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-samsungdisptabs12ultrasvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="die-samsungdisptabs12ultrasvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid-samsungdisptabs12ultrasvg" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-samsungdisptabs12ultrasvg)"/>
+  <rect width="800" height="600" fill="url(#grid-samsungdisptabs12ultrasvg)"/>
+  <rect width="800" height="600" fill="url(#glow-samsungdisptabs12ultrasvg)"/>
+  <rect x="64" y="48" width="672" height="504" rx="34" fill="#0b1120" fill-opacity="0.90" stroke="#f59e0b" stroke-opacity="0.48" stroke-width="2"/>
+  <rect x="82" y="66" width="636" height="468" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.2"/>
+  <text x="400" y="106" text-anchor="middle" fill="#f59e0b" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" letter-spacing="0.18em">DISPLAY · PANEL ARCHITECTURE</text>
+  
+    
+      <rect x="200" y="156" width="400" height="248" rx="18" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+      <rect x="212" y="168" width="376" height="224" rx="10" fill="url(#die-samsungdisptabs12ultrasvg)" fill-opacity="0.28"/>
+      <circle cx="400" cy="162" r="2.8" fill="#cbd5e1"/>
+      <text x="400" y="274" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="40" font-weight="800">14.6"</text>
+      <text x="400" y="308" text-anchor="middle" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="16" font-weight="700">Dynamic AMOLED 2X</text>
+      <text x="400" y="336" text-anchor="middle" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="13" font-weight="600">HDR10+ · 1000 nits HBM · 1600 nits Peak</text>
+    
+    <text x="400" y="450" text-anchor="middle" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800">Galaxy Tab S12 Ultra Display</text>
+  
+  <rect x="170" y="472" width="460" height="42" rx="21" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <text x="400" y="498" text-anchor="middle" fill="#e2e8f0" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">14.6" Dynamic AMOLED 2X · 120 Hz</text>
+</svg>

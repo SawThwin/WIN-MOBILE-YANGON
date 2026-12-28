@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg-applegpuprosvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090e1a"/>
+      <stop offset="100%" stop-color="#131d31"/>
+    </linearGradient>
+    <radialGradient id="glow-applegpuprosvg" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#a855f7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-applegpuprosvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="die-applegpuprosvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <pattern id="grid-applegpuprosvg" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-applegpuprosvg)"/>
+  <rect width="800" height="600" fill="url(#grid-applegpuprosvg)"/>
+  <rect width="800" height="600" fill="url(#glow-applegpuprosvg)"/>
+  <rect x="64" y="48" width="672" height="504" rx="34" fill="#0b1120" fill-opacity="0.90" stroke="#f472b6" stroke-opacity="0.48" stroke-width="2"/>
+  <rect x="82" y="66" width="636" height="468" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.2"/>
+  <text x="400" y="106" text-anchor="middle" fill="#f472b6" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" letter-spacing="0.18em">GPU · GRAPHICS ENGINE</text>
+  
+    <text x="400" y="162" text-anchor="middle" fill="#ffffff" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="800" letter-spacing="-0.02em">Apple Pro GPU</text>
+    <text x="400" y="196" text-anchor="middle" fill="#f472b6" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="0.08em">APPLE GRAPHICS</text>
+    <rect x="148" y="218" width="504" height="196" rx="22" fill="#060a14" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <rect x="171" y="253" width="104" height="56" rx="10" fill="#f472b6" fill-opacity="0.18" stroke="#f472b6" stroke-width="1.8"/><text x="223" y="286" text-anchor="middle" fill="#f8fafc" font-family="Inter,sans-serif" font-size="12" font-weight="700">CORE 1</text><rect x="289" y="253" width="104" height="56" rx="10" fill="#f472b6" fill-opacity="0.18" stroke="#f472b6" stroke-width="1.8"/><text x="341" y="286" text-anchor="middle" fill="#f8fafc" font-family="Inter,sans-serif" font-size="12" font-weight="700">CORE 2</text><rect x="407" y="253" width="104" height="56" rx="10" fill="#f472b6" fill-opacity="0.18" stroke="#f472b6" stroke-width="1.8"/><text x="459" y="286" text-anchor="middle" fill="#f8fafc" font-family="Inter,sans-serif" font-size="12" font-weight="700">CORE 3</text><rect x="525" y="253" width="104" height="56" rx="10" fill="#f472b6" fill-opacity="0.18" stroke="#f472b6" stroke-width="1.8"/><text x="577" y="286" text-anchor="middle" fill="#f8fafc" font-family="Inter,sans-serif" font-size="12" font-weight="700">CORE 4</text><rect x="171" y="323" width="104" height="56" rx="10" fill="#f472b6" fill-opacity="0.18" stroke="#f472b6" stroke-width="1.8"/><text x="223" y="356" text-anchor="middle" fill="#f8fafc" font-family="Inter,sans-serif" font-size="12" font-weight="700">CORE 5</text><rect x="289" y="323" width="104" height="56" rx="10" fill="#f472b6" fill-opacity="0.18" stroke="#f472b6" stroke-width="1.8"/><text x="341" y="356" text-anchor="middle" fill="#f8fafc" font-family="Inter,sans-serif" font-size="12" font-weight="700">CORE 6</text>
+    <text x="400" y="446" text-anchor="middle" fill="#cbd5e1" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="600">Hardware Ray Tracing · Mesh Shading · Apple Intelligence</text>
+  
+  <rect x="170" y="472" width="460" height="42" rx="21" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <text x="400" y="498" text-anchor="middle" fill="#e2e8f0" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">Pro Graphics Engine · iPhone Pro Series</text>
+</svg>
