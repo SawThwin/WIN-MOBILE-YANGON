@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg-opporam6128svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090e1a"/>
+      <stop offset="100%" stop-color="#131d31"/>
+    </linearGradient>
+    <radialGradient id="glow-opporam6128svg" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#34d399" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-opporam6128svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="die-opporam6128svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid-opporam6128svg" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-opporam6128svg)"/>
+  <rect width="800" height="600" fill="url(#grid-opporam6128svg)"/>
+  <rect width="800" height="600" fill="url(#glow-opporam6128svg)"/>
+  <rect x="64" y="48" width="672" height="504" rx="34" fill="#0b1120" fill-opacity="0.90" stroke="#10b981" stroke-opacity="0.48" stroke-width="2"/>
+  <rect x="82" y="66" width="636" height="468" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.2"/>
+  <text x="400" y="106" text-anchor="middle" fill="#10b981" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" letter-spacing="0.18em">RAM / STORAGE · MEMORY</text>
+  
+    <rect x="180" y="168" width="204" height="204" rx="18" fill="url(#metal-opporam6128svg)" stroke="#10b981" stroke-opacity="0.8" stroke-width="2"/>
+    <rect x="192" y="180" width="180" height="180" rx="12" fill="#060a14" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="282" y="232" text-anchor="middle" fill="#10b981" font-family="Inter,sans-serif" font-size="13" font-weight="800" letter-spacing="0.14em">OPPO</text>
+    <text x="282" y="278" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="28" font-weight="800">6–8 GB</text>
+    <text x="282" y="308" text-anchor="middle" fill="#94a3b8" font-family="Inter,sans-serif" font-size="14" font-weight="700">128 / 256 GB</text>
+    <rect x="416" y="168" width="204" height="204" rx="18" fill="#0f172a" stroke="#64748b" stroke-opacity="0.6" stroke-width="2"/>
+    <rect x="428" y="180" width="180" height="180" rx="12" fill="#060a14"/>
+    <circle cx="442" cy="198" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="459" cy="198" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="476" cy="198" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="493" cy="198" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="510" cy="198" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="527" cy="198" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="544" cy="198" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="561" cy="198" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="578" cy="198" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="442" cy="215" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="459" cy="215" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="476" cy="215" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="544" cy="215" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="561" cy="215" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="578" cy="215" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="442" cy="232" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="459" cy="232" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="561" cy="232" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="578" cy="232" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="442" cy="249" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="459" cy="249" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="561" cy="249" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="578" cy="249" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="442" cy="266" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="459" cy="266" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="561" cy="266" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="578" cy="266" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="442" cy="283" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="459" cy="283" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="561" cy="283" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="578" cy="283" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="442" cy="300" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="459" cy="300" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="561" cy="300" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="578" cy="300" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="442" cy="317" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="459" cy="317" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="476" cy="317" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="544" cy="317" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="561" cy="317" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="578" cy="317" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="442" cy="334" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="459" cy="334" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="476" cy="334" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="493" cy="334" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="510" cy="334" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="527" cy="334" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="544" cy="334" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="561" cy="334" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/><circle cx="578" cy="334" r="3.4" fill="#cbd5e1" fill-opacity="0.7"/>
+    <text x="400" y="418" text-anchor="middle" fill="#ffffff" font-family="Inter,system-ui,sans-serif" font-size="26" font-weight="800">6/8 GB RAM · 128/256 GB</text>
+    <text x="400" y="448" text-anchor="middle" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="600">High-Speed RAM &amp; Flash Memory Subsystem</text>
+  
+  <rect x="150" y="472" width="500" height="42" rx="21" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <text x="400" y="498" text-anchor="middle" fill="#e2e8f0" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">OPPO A Series · Fast Flash Storage</text>
+</svg>
