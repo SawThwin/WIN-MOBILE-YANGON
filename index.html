@@ -622,16 +622,47 @@
       width: min(calc(100% - 20px), 780px);
       padding: 10px 12px 11px;
       border-radius: 14px;
+      box-sizing: border-box;
+      overflow: hidden;
     }
     .hero.tall .panel-head { height: 30px; }
-    .hero.tall .panel-head h2 { font-size: 15px; }
-    .hero.tall .specs-btn { width: 108px; height: 28px; font-size: 11.5px; }
+    .hero.tall .panel-head h2 { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .hero.tall .specs-btn { width: auto; min-width: 0; padding: 0 11px; height: 28px; font-size: 11.5px; }
     .hero.tall .specs { margin-top: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 7px; }
-    .hero.tall .spec { grid-template-columns: 16px max-content; column-gap: 8px; padding: 1px 2px 1px 12px; }
+    .hero.tall .spec { grid-template-columns: 16px minmax(0, 1fr); column-gap: 8px; padding: 1px 2px 1px 12px; min-width: 0; }
     .hero.tall:not(.cols-3) .spec:nth-child(2n+1) { padding-left: 2px; }
     .hero.tall:not(.cols-3) .spec:nth-child(2n+1)::before { display: none; }
     .hero.tall .spec dt { font-size: 11.5px; }
-    .hero.tall .spec dd { margin-top: 2px; font-size: 13px; }
+    .hero.tall .spec dd { margin-top: 2px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Phone (non-tablet tall): clean 2-row header so title, Racing Mode & View Full Specs never overflow */
+    .hero.tall:not(.tablet) .panel-head {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      height: auto;
+      gap: 8px;
+    }
+    .hero.tall:not(.tablet) .panel-head h2 {
+      width: 100%;
+      font-size: 15.5px;
+      line-height: 1.2;
+    }
+    .hero.tall:not(.tablet) .panel-actions {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .hero.tall:not(.tablet) .specs-btn {
+      margin-left: auto;
+      padding: 0 11px;
+      height: 28px;
+      font-size: 11px;
+    }
 
     /* Panel: tall + cols-3 */
     .hero.tall.cols-3 .specs { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; }
@@ -639,18 +670,19 @@
     .hero.tall.cols-3 .spec:nth-child(3n+1)::before { display: none; }
 
     /* Panel: tall + roomy */
-    .hero.tall.roomy .panel { padding: 16px 15px 18px; border-radius: 17px; }
-    .hero.tall.roomy .panel-head h2 { font-size: 17px; }
-    .hero.tall.roomy .specs-btn { width: 116px; height: 32px; font-size: 12px; }
-    .hero.tall.roomy .specs { margin-top: 14px; row-gap: 16px; }
-    .hero.tall.roomy.cols-3 .specs { row-gap: 16px; }
-    .hero.tall.roomy .spec dt { font-size: 12.5px; }
-    .hero.tall.roomy .spec dd { margin-top: 3px; font-size: 14.5px; }
+    .hero.tall.roomy .panel { padding: 13px 14px 14px; border-radius: 17px; }
+    .hero.tall.roomy .panel-head h2 { font-size: 16px; }
+    .hero.tall.roomy .specs-btn { width: auto; padding: 0 12px; height: 30px; font-size: 11.5px; }
+    .hero.tall.roomy .specs { margin-top: 12px; row-gap: 12px; }
+    .hero.tall.roomy.cols-3 .specs { row-gap: 14px; }
+    .hero.tall.roomy .spec dt { font-size: 12px; }
+    .hero.tall.roomy .spec dd { margin-top: 2px; font-size: 13.5px; }
 
     /* Panel: tall + narrow */
     .hero.tall.narrow .spec { column-gap: 6px; padding-left: 8px; }
     .hero.tall.narrow:not(.cols-3) .spec:nth-child(2n+1) { padding-left: 2px; }
     .hero.tall.narrow .spec dt { font-size: 11px; letter-spacing: 0; }
+    .hero.tall.narrow .spec dd { font-size: 12.5px; }
 
     /* Panel: tall + tablet */
     .hero.tall.tablet .panel { bottom: 18px; width: min(calc(100% - 36px), 920px); padding: 16px 20px 18px; border-radius: 18px; }
@@ -1350,9 +1382,33 @@
 
     .hero.tall.roomy .race-toggle-btn,
     .hero.tall.roomy .race-run-btn {
-      height: 32px;
-      padding: 0 12px;
-      font-size: 12px;
+      height: 30px;
+      padding: 0 10px;
+      font-size: 11.5px;
+    }
+
+    .hero.tall.roomy .race-sound-btn {
+      width: 30px;
+      height: 30px;
+    }
+
+    .hero.racing.tall:not(.tablet) .race-toggle-btn,
+    .hero.racing.tall:not(.tablet) .race-run-btn {
+      height: 28px;
+      padding: 0 9px;
+      font-size: 11px;
+      gap: 5px;
+    }
+
+    .hero.racing.tall:not(.tablet) .race-sound-btn {
+      width: 28px;
+      height: 28px;
+    }
+
+    .hero.racing.tall:not(.tablet) .specs-btn {
+      height: 28px;
+      padding: 0 9px;
+      font-size: 10.5px;
     }
 
     .hero.tall.tablet .race-toggle-btn,
@@ -1370,13 +1426,13 @@
       display: inline;
     }
 
-    .hero.tall.narrow .specs-btn,
-    .hero.racing.tall:not(.tablet) .specs-btn {
-      display: none;
+    .hero.tall.narrow .specs-btn {
+      padding: 0 9px;
+      font-size: 10.5px;
     }
 
     .hero.tall.narrow .panel-head h2 {
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
     .hero.racing.tall:not(.tablet) .race-label-full {
@@ -1612,6 +1668,137 @@
       .catalog-search {
         max-width: none;
         width: 100%;
+      }
+    }
+
+    /* Quick RAM & Storage Filter Pills Bar inside Catalog Toolbar */
+    .toolbar-quick-bar {
+      flex-basis: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+    .toolbar-quick-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .tqb-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .tqb-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      padding-right: 2px;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .tqb-label svg {
+      width: 13px;
+      height: 13px;
+      color: #ea580c;
+      flex-shrink: 0;
+    }
+    .tqb-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .tqb-divider {
+      width: 1px;
+      height: 20px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .tqb-pill {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+    }
+    .tqb-pill:hover {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #c2410c;
+      transform: translateY(-1px);
+    }
+    .tqb-pill:active {
+      transform: scale(0.96);
+    }
+    .tqb-pill.active[data-tqb-ram] {
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+      border-color: #ea580c;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
+    }
+    .tqb-pill.active[data-tqb-rom] {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+    }
+    .tqb-clear {
+      margin-left: auto;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      color: #ea580c;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .tqb-clear:hover {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+    .tqb-clear[hidden] {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .toolbar-quick-bar {
+        padding: 7px 9px;
+        gap: 8px;
+      }
+      .tqb-pill {
+        height: 27px;
+        padding: 0 10px;
+        font-size: 11.5px;
       }
     }
 
@@ -2334,6 +2521,89 @@
       max-width: 100%;
     }
 
+    /* Highlighted RAM & Storage Configuration Badges on Product Cards */
+    @keyframes cfgBadgePop {
+      0% { opacity: 0; transform: translateY(4px) scale(0.86); }
+      68% { opacity: 1; transform: translateY(-0.5px) scale(1.045); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-config-badges {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      max-width: 100%;
+    }
+    .card-cfg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      transform-origin: center;
+      will-change: transform, opacity;
+      animation: cfgBadgePop 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background 180ms ease, color 180ms ease;
+    }
+    .card-cfg-badge:nth-child(2) { animation-delay: 45ms; }
+    .card-cfg-badge:nth-child(3) { animation-delay: 90ms; }
+    .card-cfg-badge:nth-child(4) { animation-delay: 135ms; }
+    .card-cfg-badge:nth-child(n+5) { animation-delay: 170ms; }
+    .card-cfg-badge:hover {
+      transform: translateY(-1px) scale(1.06);
+    }
+    .card-cfg-badge svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+    .card-cfg-badge.ram-match {
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 9px rgba(234, 88, 12, 0.28);
+    }
+    .card-cfg-badge.ram-match:hover {
+      box-shadow: 0 5px 14px rgba(234, 88, 12, 0.38);
+    }
+    .card-cfg-badge.rom-match {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 9px rgba(15, 23, 42, 0.22);
+    }
+    .card-cfg-badge.rom-match:hover {
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.32);
+    }
+    .card-cfg-badge.is-alt {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .catalog-card.has-cfg-match {
+      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 42%);
+      box-shadow: inset 0 2px 0 rgba(234, 88, 12, 0.72);
+    }
+    .catalog-card.has-cfg-match:hover {
+      box-shadow: inset 0 2px 0 #ea580c, 0 12px 28px rgba(234, 88, 12, 0.08);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-cfg-badge {
+        animation: none;
+        transition: none;
+      }
+      .card-cfg-badge:hover {
+        transform: none;
+      }
+    }
+
     .catalog-card {
       position: relative;
       background: #ffffff;
@@ -2820,6 +3090,24 @@
       font-size: 12px;
       color: #64748b;
       min-height: 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .map-status-refresh {
+      border: 0;
+      background: transparent;
+      color: #ea580c;
+      font: inherit;
+      font-weight: 600;
+      padding: 0 2px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .map-status-refresh:hover {
+      color: #c2410c;
     }
     .map-footer-row {
       display: flex;
@@ -4212,6 +4500,671 @@
     }
     .admin-bar {
       display: none;
+    }
+
+    /* --- Manager Mode Barcode & Inventory Studio --- */
+    .bc-modal-card {
+      width: min(100%, 940px);
+      max-height: min(92vh, 840px);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #f8fafc;
+    }
+    .bc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      background: radial-gradient(circle at 92% 10%, rgba(234, 88, 12, 0.34), transparent 46%), linear-gradient(135deg, #0b1020 0%, #162038 62%, #1e182a 100%);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .bc-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .bc-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.38);
+    }
+    .bc-emblem svg { width: 20px; height: 20px; }
+    .bc-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+    .bc-head p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.78);
+    }
+    .bc-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 140ms ease;
+    }
+    .bc-close-btn:hover { background: rgba(234, 88, 12, 0.85); border-color: rgba(234, 88, 12, 0.9); }
+    .bc-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px 22px 0;
+      flex-shrink: 0;
+    }
+    .bc-kpi {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .bc-kpi span {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+    }
+    .bc-kpi strong {
+      font-size: 19px;
+      font-weight: 750;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .bc-kpi.warn strong { color: #d97706; }
+    .bc-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 22px;
+      flex-shrink: 0;
+    }
+    .bc-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 11px;
+      gap: 3px;
+    }
+    .bc-tab {
+      border: 0;
+      background: transparent;
+      color: #475569;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 650;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .bc-tab:hover { color: #0f172a; }
+    .bc-tab.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+    }
+    .bc-toast {
+      font-size: 12px;
+      font-weight: 650;
+      color: #065f46;
+      background: #d1fae5;
+      border: 1px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+    .bc-toast.is-error {
+      color: #991b1b;
+      background: #fee2e2;
+      border-color: #fecaca;
+    }
+    .bc-toast[hidden] { display: none; }
+    .bc-body {
+      padding: 0 22px 22px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+    }
+    .bc-pane[hidden] { display: none; }
+    .bc-gen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .bc-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bc-field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .bc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .bc-field label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+    .bc-input, .bc-select {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 550;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+    }
+    .bc-input:focus, .bc-select:focus {
+      border-color: #ea580c;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+    }
+    .bc-inline-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .bc-mini-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .bc-mini-btn:hover { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
+    .bc-label-preview {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 18px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .bc-label-store {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ea580c;
+    }
+    .bc-label-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+      max-width: 100%;
+    }
+    .bc-label-meta {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .bc-svg-host {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px 6px;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .bc-svg-host svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .bc-label-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0f172a;
+    }
+    .bc-label-foot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .bc-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .bc-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+    }
+    .bc-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .bc-btn:active { transform: scale(0.98); }
+    .bc-btn.primary {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+      border-color: #ea580c;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+    }
+    .bc-btn.primary:hover { filter: brightness(1.05); }
+    .bc-btn.dark {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    .bc-btn.dark:hover { background: #1e293b; }
+    @keyframes bcBadgeEnter {
+      0% { opacity: 0; transform: translateY(2px) scale(0.88); }
+      70% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bc-status-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 21px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transform-origin: center;
+      animation: bcBadgeEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+    .bc-status-pill:hover,
+    .bc-type-tag:hover {
+      transform: scale(1.05);
+    }
+    .bc-status-pill.in_stock { background: #dcfce7; color: #166534; }
+    .bc-status-pill.reserved { background: #fef3c7; color: #92400e; }
+    .bc-status-pill.sold { background: #e2e8f0; color: #334155; }
+    .bc-status-pill.service { background: #dbeafe; color: #1e40af; }
+    .bc-status-pill.low { background: #ffedd5; color: #c2410c; }
+    .bc-status-pill.out { background: #fee2e2; color: #991b1b; }
+    .bc-type-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 21px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #0f172a;
+      color: #ffffff;
+      white-space: nowrap;
+      transform-origin: center;
+      animation: bcBadgeEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease;
+    }
+    .bc-type-tag.accessory { background: #334155; }
+    @media (prefers-reduced-motion: reduce) {
+      .bc-status-pill,
+      .bc-type-tag {
+        animation: none;
+        transition: none;
+      }
+      .bc-status-pill:hover,
+      .bc-type-tag:hover {
+        transform: none;
+      }
+    }
+    /* Scanner */
+    .bc-scan-modes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid #e2e8f0;
+    }
+    .bc-mode-btn {
+      height: 32px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #475569;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+    }
+    .bc-mode-btn:hover { color: #0f172a; }
+    .bc-mode-btn:active { transform: scale(0.97); }
+    .bc-mode-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+    }
+    .bc-mode-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .bc-scan-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 290px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0b1020;
+      display: grid;
+      place-items: center;
+      color: rgba(226, 232, 240, 0.85);
+    }
+    .bc-scan-viewport video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .bc-scan-reticle {
+      position: relative;
+      z-index: 2;
+      width: min(72%, 340px);
+      height: 112px;
+      border: 2px solid rgba(251, 146, 60, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 0 0 999px rgba(11, 16, 32, 0.44);
+      pointer-events: none;
+      overflow: hidden;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 220ms ease;
+    }
+    .bc-scan-reticle.mode-qr {
+      width: 178px;
+      height: 178px;
+      border-radius: 16px;
+      border-color: rgba(251, 146, 60, 0.95);
+    }
+    .bc-scan-reticle.mode-imei {
+      width: min(86%, 380px);
+      height: 76px;
+      border-radius: 10px;
+    }
+    .bc-scan-hint-chip {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      background: rgba(11, 16, 32, 0.78);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+    .bc-scan-hint-chip[hidden] { display: none; }
+    .bc-imei-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 21px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .bc-imei-badge.valid { background: #dcfce7; color: #166534; }
+    .bc-imei-badge.invalid { background: #fef3c7; color: #92400e; }
+    .bc-scan-laser {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f97316, #fed7aa, #f97316, transparent);
+      box-shadow: 0 0 12px #f97316;
+      animation: bcLaserSweep 1.8s ease-in-out infinite;
+    }
+    @keyframes bcLaserSweep {
+      0%, 100% { top: 14%; }
+      50% { top: 84%; }
+    }
+    .bc-scan-placeholder {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 18px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .bc-scan-result {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bc-scan-result[hidden] { display: none; }
+    .bc-scan-note {
+      font-size: 12px;
+      color: #64748b;
+      margin: 0;
+    }
+    /* Ledger */
+    .bc-ledger-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .bc-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .bc-fpill {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .bc-fpill.active {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+    .bc-ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bc-row {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .bc-row-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bc-row-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bc-row-sub {
+      font-size: 11.5px;
+      color: #64748b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+    .bc-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .bc-stepper button {
+      width: 26px;
+      height: 26px;
+      border: 0;
+      background: transparent;
+      color: #0f172a;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .bc-stepper button:hover { background: #fff7ed; color: #ea580c; }
+    .bc-stepper span {
+      min-width: 28px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+    }
+    .bc-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .bc-row-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bc-row-btn:hover { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
+    .bc-row-btn.danger:hover { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+    .bc-empty {
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+    }
+    @media (max-width: 780px) {
+      .bc-gen-grid { grid-template-columns: 1fr; }
+      .bc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bc-row { grid-template-columns: 1fr; gap: 8px; }
+      .bc-row-actions { justify-content: flex-start; flex-wrap: wrap; }
+    }
+    @media (max-width: 520px) {
+      .bc-head, .bc-kpis, .bc-tabs-bar, .bc-body { padding-left: 14px; padding-right: 14px; }
+      .bc-field-row { grid-template-columns: 1fr; }
+      .bc-tab { padding: 6px 10px; font-size: 11.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bc-scan-laser { animation: none; top: 50%; }
     }
 
     /* --- Shopping Cart Triggers, Card Actions, Drawer & Checkout --- */
@@ -6522,6 +7475,7 @@
       <span>WiNn Mobile Yangon Admin Console</span>
     </div>
     <div class="admin-bar-actions">
+      <button type="button" class="admin-bar-btn" id="admin-barcode-btn">Barcode &amp; Stock</button>
       <button type="button" class="admin-bar-btn" id="admin-orders-btn">Orders <span class="admin-orders-badge" id="admin-orders-count">0</span></button>
       <button type="button" class="admin-bar-btn" id="admin-add-item-btn">+ Add New Item</button>
       <button type="button" class="admin-bar-btn danger" id="admin-logout-btn">Exit Admin Mode</button>
@@ -6626,6 +7580,215 @@
           <button type="button" class="rev-tab" data-order-status="Cancelled" role="tab" aria-selected="false">Cancelled</button>
         </div>
         <div id="admin-orders-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Barcode Generator, Scanner & Inventory Modal -->
+  <div class="modal-backdrop" id="admin-barcode-modal" hidden role="dialog" aria-modal="true" aria-labelledby="admin-barcode-title">
+    <div class="modal-card bc-modal-card">
+      <div class="bc-head">
+        <div class="bc-head-left">
+          <div class="bc-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="admin-barcode-title">Barcode &amp; Inventory Studio</h3>
+            <p>Device serial numbers, IMEI tracking &amp; accessories stock</p>
+          </div>
+        </div>
+        <button type="button" class="bc-close-btn" id="bc-close-btn" aria-label="Close barcode studio">
+          <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="bc-kpis" aria-label="Inventory summary">
+        <div class="bc-kpi"><span>Tracked Codes</span><strong id="bc-kpi-total">0</strong></div>
+        <div class="bc-kpi"><span>Devices</span><strong id="bc-kpi-devices">0</strong></div>
+        <div class="bc-kpi"><span>Accessory Qty</span><strong id="bc-kpi-acc-qty">0</strong></div>
+        <div class="bc-kpi warn"><span>Low / Out Stock</span><strong id="bc-kpi-low">0</strong></div>
+      </div>
+
+      <div class="bc-tabs-bar">
+        <div class="bc-tabs" role="tablist" aria-label="Barcode studio sections">
+          <button type="button" class="bc-tab active" data-bc-tab="generator" role="tab" aria-selected="true">Generator</button>
+          <button type="button" class="bc-tab" data-bc-tab="scanner" role="tab" aria-selected="false">Scanner</button>
+          <button type="button" class="bc-tab" data-bc-tab="ledger" role="tab" aria-selected="false">Inventory</button>
+        </div>
+        <div class="bc-toast" id="bc-toast" hidden role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="bc-body">
+        <!-- Tab 1: Code 128B Barcode Generator & Register -->
+        <div class="bc-pane" id="bc-pane-generator" role="tabpanel">
+          <div class="bc-gen-grid">
+            <form class="bc-card" id="bc-gen-form">
+              <div class="bc-field-row">
+                <div class="bc-field">
+                  <label for="bc-item-type">Category</label>
+                  <select class="bc-select" id="bc-item-type">
+                    <option value="device">Device (Serial / IMEI)</option>
+                    <option value="accessory">Accessory (Stock SKU)</option>
+                  </select>
+                </div>
+                <div class="bc-field">
+                  <label for="bc-branch">Branch</label>
+                  <select class="bc-select" id="bc-branch">
+                    <option value="Branch (1) · Kyar Kwet Thit">Branch (1) · Kyar Kwet Thit</option>
+                    <option value="Branch (2) · Kyi Myint Daing">Branch (2) · Kyi Myint Daing</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bc-field">
+                <label for="bc-product-select">Product</label>
+                <select class="bc-select" id="bc-product-select"></select>
+              </div>
+
+              <div class="bc-field">
+                <label for="bc-code-input">Serial / IMEI / SKU Barcode</label>
+                <div class="bc-inline-group">
+                  <input class="bc-input" id="bc-code-input" type="text" maxlength="32" placeholder="e.g. WM-RN13P-842190" autocomplete="off" spellcheck="false" required />
+                  <button type="button" class="bc-mini-btn" id="bc-auto-code-btn">Auto</button>
+                </div>
+              </div>
+
+              <div class="bc-field-row">
+                <div class="bc-field">
+                  <label for="bc-variant-input">Variant / Color</label>
+                  <input class="bc-input" id="bc-variant-input" type="text" maxlength="48" placeholder="e.g. 12GB/256GB · Black" />
+                </div>
+                <div class="bc-field">
+                  <label for="bc-status-select">Status</label>
+                  <select class="bc-select" id="bc-status-select">
+                    <option value="in_stock">In Stock</option>
+                    <option value="reserved">Reserved</option>
+                    <option value="sold">Sold</option>
+                    <option value="service">Service</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bc-field-row">
+                <div class="bc-field">
+                  <label for="bc-qty-input">Quantity</label>
+                  <input class="bc-input" id="bc-qty-input" type="number" min="0" max="9999" value="1" />
+                </div>
+                <div class="bc-field">
+                  <label for="bc-notes-input">Notes (Optional)</label>
+                  <input class="bc-input" id="bc-notes-input" type="text" maxlength="80" placeholder="Supplier batch, warranty..." />
+                </div>
+              </div>
+            </form>
+
+            <div class="bc-card">
+              <div class="bc-label-preview" id="bc-label-preview">
+                <span class="bc-label-store">WiNn Mobile Yangon</span>
+                <span class="bc-label-name" id="bc-preview-name">Select a product</span>
+                <span class="bc-label-meta" id="bc-preview-meta">Code 128B · Official Stock Label</span>
+                <div class="bc-svg-host" id="bc-svg-host" aria-label="Generated barcode preview"></div>
+                <span class="bc-label-code" id="bc-preview-code">WM-SAMPLE-0001</span>
+                <div class="bc-label-foot">
+                  <span class="bc-type-tag" id="bc-preview-type">Device</span>
+                  <span class="bc-status-pill in_stock" id="bc-preview-status">In Stock</span>
+                </div>
+              </div>
+
+              <div class="bc-btn-grid">
+                <button type="button" class="bc-btn primary" id="bc-save-btn">Save to Inventory</button>
+                <button type="button" class="bc-btn" id="bc-copy-btn">Copy Code</button>
+                <button type="button" class="bc-btn" id="bc-download-btn">Download PNG</button>
+                <button type="button" class="bc-btn dark" id="bc-print-btn" style="grid-column: span 2;">Print Barcode Label</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Camera & USB/Manual Barcode Scanner -->
+        <div class="bc-pane" id="bc-pane-scanner" role="tabpanel" hidden>
+          <div class="bc-card">
+            <div class="bc-scan-modes" id="bc-scan-modes" role="tablist" aria-label="Scanner target mode">
+              <button type="button" class="bc-mode-btn active" data-scan-mode="qr" role="tab" aria-selected="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3zM20 14v3M14 20h6" />
+                </svg>
+                QR Code
+              </button>
+              <button type="button" class="bc-mode-btn" data-scan-mode="barcode" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3 6v12M7 6v12M11 6v12M15 6v12M19 6v12M21 6v12" />
+                </svg>
+                Barcode
+              </button>
+              <button type="button" class="bc-mode-btn" data-scan-mode="imei" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="2" width="12" height="20" rx="2" />
+                  <path d="M10 18h4" />
+                </svg>
+                Device IMEI
+              </button>
+            </div>
+
+            <div class="bc-scan-viewport" id="bc-scan-viewport">
+              <video id="bc-scan-video" playsinline muted hidden></video>
+              <div class="bc-scan-reticle mode-qr" id="bc-scan-reticle" hidden>
+                <div class="bc-scan-laser"></div>
+              </div>
+              <span class="bc-scan-hint-chip" id="bc-scan-hint-chip" hidden>Align QR code inside frame</span>
+              <div class="bc-scan-placeholder" id="bc-scan-placeholder">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+                  <rect x="7" y="7" width="4" height="4" rx="0.5" />
+                  <rect x="13" y="7" width="4" height="4" rx="0.5" />
+                  <rect x="7" y="13" width="4" height="4" rx="0.5" />
+                  <path d="M13 13h4v4h-4z" />
+                </svg>
+                <span id="bc-scan-placeholder-text">Scan <strong>customer order QR codes</strong>, product barcodes, or <strong>15-digit IMEIs</strong> with your camera or USB scanner.</span>
+              </div>
+            </div>
+
+            <div class="bc-inline-group" style="flex-wrap:wrap;">
+              <button type="button" class="bc-btn primary" id="bc-cam-toggle-btn" style="flex:1; min-width:170px; grid-column:auto;">Start Camera Scanner</button>
+              <button type="button" class="bc-btn" id="bc-torch-btn" hidden>Flashlight</button>
+              <button type="button" class="bc-btn" id="bc-cam-stop-btn" hidden>Stop Camera</button>
+              <button type="button" class="bc-btn" id="bc-scan-file-btn">Scan Photo</button>
+              <input type="file" id="bc-scan-file-input" accept="image/*" capture="environment" hidden />
+            </div>
+
+            <p class="bc-scan-note" id="bc-scan-status">USB scanners and pasted order refs / IMEIs work instantly in the lookup box below.</p>
+
+            <form class="bc-inline-group" id="bc-lookup-form">
+              <input class="bc-input" id="bc-lookup-input" type="text" placeholder="Scan QR, order ref (#WM-...), or 15-digit IMEI..." autocomplete="off" spellcheck="false" />
+              <button type="submit" class="bc-mini-btn">Lookup</button>
+            </form>
+
+            <div class="bc-scan-result" id="bc-scan-result" hidden></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Serial & Accessories Inventory Ledger -->
+        <div class="bc-pane" id="bc-pane-ledger" role="tabpanel" hidden>
+          <div class="bc-ledger-toolbar">
+            <input class="bc-input" id="bc-ledger-search" type="search" placeholder="Search serial, product, variant, or branch..." style="max-width:290px;" />
+            <div class="bc-filter-pills" id="bc-ledger-filters" role="group" aria-label="Filter inventory records">
+              <button type="button" class="bc-fpill active" data-bc-filter="all">All</button>
+              <button type="button" class="bc-fpill" data-bc-filter="device">Devices</button>
+              <button type="button" class="bc-fpill" data-bc-filter="accessory">Accessories</button>
+              <button type="button" class="bc-fpill" data-bc-filter="in_stock">In Stock</button>
+              <button type="button" class="bc-fpill" data-bc-filter="low">Low Stock</button>
+              <button type="button" class="bc-fpill" data-bc-filter="sold">Sold</button>
+            </div>
+            <button type="button" class="bc-mini-btn" id="bc-export-csv-btn">Export CSV</button>
+          </div>
+          <div class="bc-ledger-list" id="bc-ledger-list"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -6981,6 +8144,31 @@
           <span>Cart</span>
           <span class="cart-badge" id="catalog-cart-badge" hidden>0</span>
         </button>
+      </div>
+      <div class="toolbar-quick-bar" id="toolbar-quick-bar" role="region" aria-label="Quick filter by RAM capacity or storage tier">
+        <div class="tqb-group">
+          <span class="tqb-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+            </svg>
+            RAM
+          </span>
+          <div class="tqb-pills" id="tqb-ram-pills" role="group" aria-label="Quick RAM filter"></div>
+        </div>
+        <span class="tqb-divider" aria-hidden="true"></span>
+        <div class="tqb-group">
+          <span class="tqb-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+              <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+            </svg>
+            Storage
+          </span>
+          <div class="tqb-pills" id="tqb-rom-pills" role="group" aria-label="Quick storage filter"></div>
+        </div>
+        <button type="button" class="tqb-clear" id="tqb-clear-btn" hidden>Clear ×</button>
       </div>
     </div>
 
@@ -13003,6 +14191,10 @@
       var sfBrandChips = document.getElementById("sf-brand-chips");
       var sfRamChips = document.getElementById("sf-ram-chips");
       var sfRomChips = document.getElementById("sf-rom-chips");
+      var toolbarQuickBar = document.getElementById("toolbar-quick-bar");
+      var tqbRamPills = document.getElementById("tqb-ram-pills");
+      var tqbRomPills = document.getElementById("tqb-rom-pills");
+      var tqbClearBtn = document.getElementById("tqb-clear-btn");
       var sfDisplay = document.getElementById("sf-display");
       var sfChipset = document.getElementById("sf-chipset");
       var sfPriceSlider = document.getElementById("sf-price-slider");
@@ -13167,6 +14359,18 @@
             sfRamChips.appendChild(btn);
           });
         }
+        if (tqbRamPills) {
+          tqbRamPills.textContent = "";
+          rams.forEach(function (rv) {
+            var qbtn = document.createElement("button");
+            qbtn.type = "button";
+            qbtn.className = "tqb-pill";
+            qbtn.setAttribute("data-tqb-ram", String(rv));
+            qbtn.setAttribute("aria-pressed", "false");
+            qbtn.textContent = rv + "GB";
+            tqbRamPills.appendChild(qbtn);
+          });
+        }
 
         roms.sort(function (a, b) { return a - b; });
         if (sfRomChips) {
@@ -13178,6 +14382,18 @@
             btn.setAttribute("data-rom-chip", String(rmv));
             btn.textContent = formatRomLabel(rmv);
             sfRomChips.appendChild(btn);
+          });
+        }
+        if (tqbRomPills) {
+          tqbRomPills.textContent = "";
+          roms.forEach(function (rmv) {
+            var qbtn = document.createElement("button");
+            qbtn.type = "button";
+            qbtn.className = "tqb-pill";
+            qbtn.setAttribute("data-tqb-rom", String(rmv));
+            qbtn.setAttribute("aria-pressed", "false");
+            qbtn.textContent = formatRomLabel(rmv);
+            tqbRomPills.appendChild(qbtn);
           });
         }
 
@@ -13349,6 +14565,21 @@
             pBtns[p].classList.toggle("active", pOn);
             pBtns[p].setAttribute("aria-pressed", pOn ? "true" : "false");
           }
+        }
+        if (toolbarQuickBar) {
+          var qRamBtns = toolbarQuickBar.querySelectorAll("[data-tqb-ram]");
+          for (var qr = 0; qr < qRamBtns.length; qr++) {
+            var qrOn = qRamBtns[qr].getAttribute("data-tqb-ram") === specFilters.ram;
+            qRamBtns[qr].classList.toggle("active", qrOn);
+            qRamBtns[qr].setAttribute("aria-pressed", qrOn ? "true" : "false");
+          }
+          var qRomBtns = toolbarQuickBar.querySelectorAll("[data-tqb-rom]");
+          for (var qm = 0; qm < qRomBtns.length; qm++) {
+            var qmOn = qRomBtns[qm].getAttribute("data-tqb-rom") === specFilters.rom;
+            qRomBtns[qm].classList.toggle("active", qmOn);
+            qRomBtns[qm].setAttribute("aria-pressed", qmOn ? "true" : "false");
+          }
+          if (tqbClearBtn) tqbClearBtn.hidden = !(specFilters.ram || specFilters.rom);
         }
         if (sfPriceSlider) {
           var maxN = specFilters.priceMax !== "" ? parseInt(specFilters.priceMax, 10) : SLIDER_MAX_PRICE;
@@ -13615,6 +14846,35 @@
         });
       }
 
+      if (toolbarQuickBar) {
+        toolbarQuickBar.addEventListener("click", function (ev) {
+          var t = ev.target;
+          if (!t || !t.closest) return;
+          var rBtn = t.closest("[data-tqb-ram]");
+          if (rBtn) {
+            var rv = rBtn.getAttribute("data-tqb-ram");
+            specFilters.ram = specFilters.ram === rv ? "" : rv;
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+            return;
+          }
+          var mBtn = t.closest("[data-tqb-rom]");
+          if (mBtn) {
+            var mv = mBtn.getAttribute("data-tqb-rom");
+            specFilters.rom = specFilters.rom === mv ? "" : mv;
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+            return;
+          }
+          var cBtn = t.closest("#tqb-clear-btn");
+          if (cBtn) {
+            specFilters.ram = "";
+            specFilters.rom = "";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+          }
+        });
+      }
+
       function bindSpecSelect(el, key) {
         if (!el) return;
         el.addEventListener("change", function () {
@@ -13733,6 +14993,56 @@
           microSpecs.className = "card-micro-specs";
           microSpecs.textContent = microParts.join(" · ");
 
+          var cfgBadges = null;
+          var selRam = specFilters.ram ? parseInt(specFilters.ram, 10) : 0;
+          var selRom = specFilters.rom ? parseInt(specFilters.rom, 10) : 0;
+          if (selRam || selRom) {
+            cfgBadges = document.createElement("div");
+            cfgBadges.className = "card-config-badges";
+            cfgBadges.setAttribute("aria-label", "Matching memory and storage configuration");
+            card.classList.add("has-cfg-match");
+
+            if (selRam) {
+              var itemRams = parseItemRams(item);
+              itemRams.sort(function (a, b) { return a - b; });
+              for (var ir = 0; ir < itemRams.length; ir++) {
+                var rv = itemRams[ir];
+                var rBadge = document.createElement("span");
+                if (rv === selRam) {
+                  rBadge.className = "card-cfg-badge ram-match";
+                  rBadge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>';
+                  var rTxt = document.createElement("span");
+                  rTxt.textContent = rv + "GB RAM";
+                  rBadge.appendChild(rTxt);
+                } else {
+                  rBadge.className = "card-cfg-badge is-alt";
+                  rBadge.textContent = rv + "GB";
+                }
+                cfgBadges.appendChild(rBadge);
+              }
+            }
+
+            if (selRom) {
+              var itemRoms = parseItemRoms(item);
+              itemRoms.sort(function (a, b) { return a - b; });
+              for (var im = 0; im < itemRoms.length; im++) {
+                var mv = itemRoms[im];
+                var mBadge = document.createElement("span");
+                if (mv === selRom) {
+                  mBadge.className = "card-cfg-badge rom-match";
+                  mBadge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>';
+                  var mTxt = document.createElement("span");
+                  mTxt.textContent = formatRomLabel(mv) + " ROM";
+                  mBadge.appendChild(mTxt);
+                } else {
+                  mBadge.className = "card-cfg-badge is-alt";
+                  mBadge.textContent = formatRomLabel(mv);
+                }
+                cfgBadges.appendChild(mBadge);
+              }
+            }
+          }
+
           var actionsRow = document.createElement("div");
           actionsRow.className = "card-actions";
 
@@ -13772,6 +15082,7 @@
           }
           card.appendChild(price);
           if (microSpecs.textContent) card.appendChild(microSpecs);
+          if (cfgBadges && cfgBadges.childNodes.length) card.appendChild(cfgBadges);
           card.appendChild(actionsRow);
           card.appendChild(media);
 
@@ -14075,6 +15386,7 @@
       adminLogoutBtn.addEventListener("click", function () {
         sessionStorage.removeItem("winn_admin");
         if (adminOrdersModalEl && !adminOrdersModalEl.hidden) closeModal(adminOrdersModalEl);
+        if (typeof closeBarcodeModal === "function") closeBarcodeModal();
         checkAdminState();
         renderCatalog(activeCatalogFilter, activeCatalogQuery);
         if (typeof renderReviewsSection === "function") renderReviewsSection();
@@ -16759,6 +18071,1130 @@
       renderReviewsSection();
       syncCartBadges();
 
+      /* --- Manager Mode Barcode Generator, Scanner & Inventory Ledger --- */
+      var bcModal = document.getElementById("admin-barcode-modal");
+      var adminBarcodeBtn = document.getElementById("admin-barcode-btn");
+      var bcCloseBtn = document.getElementById("bc-close-btn");
+      var bcToastEl = document.getElementById("bc-toast");
+      var bcItemType = document.getElementById("bc-item-type");
+      var bcBranch = document.getElementById("bc-branch");
+      var bcProductSelect = document.getElementById("bc-product-select");
+      var bcCodeInput = document.getElementById("bc-code-input");
+      var bcAutoCodeBtn = document.getElementById("bc-auto-code-btn");
+      var bcVariantInput = document.getElementById("bc-variant-input");
+      var bcStatusSelect = document.getElementById("bc-status-select");
+      var bcQtyInput = document.getElementById("bc-qty-input");
+      var bcNotesInput = document.getElementById("bc-notes-input");
+      var bcPreviewName = document.getElementById("bc-preview-name");
+      var bcPreviewMeta = document.getElementById("bc-preview-meta");
+      var bcSvgHost = document.getElementById("bc-svg-host");
+      var bcPreviewCode = document.getElementById("bc-preview-code");
+      var bcPreviewType = document.getElementById("bc-preview-type");
+      var bcPreviewStatus = document.getElementById("bc-preview-status");
+      var bcSaveBtn = document.getElementById("bc-save-btn");
+      var bcCopyBtn = document.getElementById("bc-copy-btn");
+      var bcDownloadBtn = document.getElementById("bc-download-btn");
+      var bcPrintBtn = document.getElementById("bc-print-btn");
+      var bcScanVideo = document.getElementById("bc-scan-video");
+      var bcScanReticle = document.getElementById("bc-scan-reticle");
+      var bcScanPlaceholder = document.getElementById("bc-scan-placeholder");
+      var bcCamToggleBtn = document.getElementById("bc-cam-toggle-btn");
+      var bcCamStopBtn = document.getElementById("bc-cam-stop-btn");
+      var bcScanStatus = document.getElementById("bc-scan-status");
+      var bcScanModes = document.getElementById("bc-scan-modes");
+      var bcScanHintChip = document.getElementById("bc-scan-hint-chip");
+      var bcTorchBtn = document.getElementById("bc-torch-btn");
+      var bcScanFileBtn = document.getElementById("bc-scan-file-btn");
+      var bcScanFileInput = document.getElementById("bc-scan-file-input");
+      var bcLookupForm = document.getElementById("bc-lookup-form");
+      var bcLookupInput = document.getElementById("bc-lookup-input");
+      var bcScanResult = document.getElementById("bc-scan-result");
+      var bcLedgerSearch = document.getElementById("bc-ledger-search");
+      var bcLedgerFilters = document.getElementById("bc-ledger-filters");
+      var bcLedgerList = document.getElementById("bc-ledger-list");
+      var bcExportCsvBtn = document.getElementById("bc-export-csv-btn");
+      var bcKpiTotal = document.getElementById("bc-kpi-total");
+      var bcKpiDevices = document.getElementById("bc-kpi-devices");
+      var bcKpiAccQty = document.getElementById("bc-kpi-acc-qty");
+      var bcKpiLow = document.getElementById("bc-kpi-low");
+
+      var BC_STORE_KEY = "winn_inventory_ledger_v1";
+      var BC_STATUS_LABELS = { in_stock: "In Stock", reserved: "Reserved", sold: "Sold", service: "Service" };
+      var bcFilter = "all";
+      var bcScanMode = "qr";
+      var bcTorchOn = false;
+      var bcToastTimer = null;
+      var bcStream = null;
+      var bcScanLoop = null;
+      var bcDetector = null;
+      var bcLastScannedCode = "";
+      var bcLastScannedAt = 0;
+
+      /* ISO/IEC 15417 Code 128B bar/space width patterns (indices 0..106) */
+      var CODE128_PATTERNS = [
+        "212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
+        "221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
+        "221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
+        "212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
+        "231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
+        "231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
+        "314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
+        "112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
+        "111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
+        "214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
+        "114131","311141","411131","211412","211214","211232","2331112"
+      ];
+
+      function encodeCode128B(text) {
+        var clean = String(text || "").replace(/[^\x20-\x7E]/g, "").trim();
+        if (!clean) clean = "WM-0001";
+        var codes = [104]; /* Start B */
+        var sum = 104;
+        for (var i = 0; i < clean.length; i++) {
+          var v = clean.charCodeAt(i) - 32;
+          codes.push(v);
+          sum += v * (i + 1);
+        }
+        codes.push(sum % 103); /* Check digit */
+        codes.push(106); /* Stop */
+        var widths = "";
+        for (var c = 0; c < codes.length; c++) {
+          widths += CODE128_PATTERNS[codes[c]];
+        }
+        return { text: clean, widths: widths };
+      }
+
+      function buildBarcodeSvgMarkup(text, barHeight) {
+        var enc = encodeCode128B(text);
+        var h = barHeight || 64;
+        var modW = 2;
+        var quiet = 10;
+        var totalMod = quiet * 2;
+        for (var i = 0; i < enc.widths.length; i++) {
+          totalMod += parseInt(enc.widths.charAt(i), 10);
+        }
+        var svgW = totalMod * modW;
+        var x = quiet * modW;
+        var rects = [];
+        for (var j = 0; j < enc.widths.length; j++) {
+          var w = parseInt(enc.widths.charAt(j), 10) * modW;
+          if (j % 2 === 0) {
+            rects.push('<rect x="' + x + '" y="0" width="' + w + '" height="' + h + '" fill="#0f172a"/>');
+          }
+          x += w;
+        }
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + svgW + ' ' + h + '" width="' + svgW + '" height="' + h + '" role="img" aria-label="Barcode ' + enc.text.replace(/"/g, "") + '"><rect width="' + svgW + '" height="' + h + '" fill="#ffffff"/>' + rects.join("") + '</svg>';
+      }
+
+      function showBcToast(msg, isError) {
+        if (!bcToastEl) return;
+        if (bcToastTimer) clearTimeout(bcToastTimer);
+        bcToastEl.textContent = msg;
+        bcToastEl.classList.toggle("is-error", Boolean(isError));
+        bcToastEl.hidden = false;
+        bcToastTimer = setTimeout(function () {
+          bcToastEl.hidden = true;
+        }, 2800);
+      }
+
+      function loadInventory() {
+        try {
+          var raw = localStorage.getItem(BC_STORE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveInventory(list) {
+        try {
+          localStorage.setItem(BC_STORE_KEY, JSON.stringify(list));
+        } catch (err) {
+          showBcToast("Storage full — export CSV to back up.", true);
+        }
+      }
+
+      var bcInventory = loadInventory();
+
+      function populateBcProducts() {
+        if (!bcProductSelect || !bcItemType) return;
+        var isAcc = bcItemType.value === "accessory";
+        var source = isAcc ? ACCESSORY_ITEMS : CATALOG_ITEMS;
+        bcProductSelect.textContent = "";
+        for (var i = 0; i < source.length; i++) {
+          var opt = document.createElement("option");
+          opt.value = source[i].id || source[i].name;
+          opt.textContent = source[i].name + (source[i].priceMmks ? " (" + source[i].priceMmks + ")" : "");
+          opt.dataset.name = source[i].name;
+          bcProductSelect.appendChild(opt);
+        }
+        if (bcQtyInput) {
+          if (isAcc) {
+            bcQtyInput.disabled = false;
+            if (parseInt(bcQtyInput.value, 10) <= 1) bcQtyInput.value = "10";
+          } else {
+            bcQtyInput.value = "1";
+            bcQtyInput.disabled = true;
+          }
+        }
+      }
+
+      function generateAutoSerial() {
+        var opt = bcProductSelect && bcProductSelect.selectedOptions && bcProductSelect.selectedOptions[0];
+        var name = opt ? (opt.dataset.name || opt.textContent || "ITEM") : "ITEM";
+        var shortTag = name.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 6) || "ITEM";
+        var prefix = (bcItemType && bcItemType.value === "accessory") ? "AC" : "WM";
+        var suffix = String(Date.now()).slice(-4) + String(Math.floor(10 + Math.random() * 89));
+        return prefix + "-" + shortTag + "-" + suffix;
+      }
+
+      function updateBcPreview() {
+        if (!bcSvgHost || !bcCodeInput) return;
+        var opt = bcProductSelect && bcProductSelect.selectedOptions && bcProductSelect.selectedOptions[0];
+        var prodName = opt ? (opt.dataset.name || opt.textContent) : "Select a product";
+        var code = (bcCodeInput.value || "").trim() || "WM-SAMPLE-0001";
+        var isAcc = bcItemType && bcItemType.value === "accessory";
+        var status = bcStatusSelect ? bcStatusSelect.value : "in_stock";
+        var variant = bcVariantInput ? bcVariantInput.value.trim() : "";
+        var branch = bcBranch ? bcBranch.value : "";
+
+        if (bcPreviewName) bcPreviewName.textContent = prodName;
+        if (bcPreviewMeta) {
+          bcPreviewMeta.textContent = [variant, branch].filter(Boolean).join(" · ") || "Code 128B · Official Stock Label";
+        }
+        if (bcPreviewCode) bcPreviewCode.textContent = encodeCode128B(code).text;
+        if (bcPreviewType) {
+          bcPreviewType.textContent = isAcc ? "Accessory ×" + Math.max(0, parseInt(bcQtyInput && bcQtyInput.value, 10) || 0) : "Device Serial";
+          bcPreviewType.classList.toggle("accessory", isAcc);
+        }
+        if (bcPreviewStatus) {
+          bcPreviewStatus.className = "bc-status-pill " + status;
+          bcPreviewStatus.textContent = BC_STATUS_LABELS[status] || "In Stock";
+        }
+        bcSvgHost.innerHTML = buildBarcodeSvgMarkup(code, 68);
+      }
+
+      function updateBcKpis() {
+        var devCount = 0;
+        var accQty = 0;
+        var lowCount = 0;
+        for (var i = 0; i < bcInventory.length; i++) {
+          var r = bcInventory[i];
+          if (r.type === "accessory") {
+            var q = Math.max(0, parseInt(r.qty, 10) || 0);
+            accQty += q;
+            if (q <= 3) lowCount++;
+          } else {
+            devCount++;
+          }
+        }
+        if (bcKpiTotal) bcKpiTotal.textContent = String(bcInventory.length);
+        if (bcKpiDevices) bcKpiDevices.textContent = String(devCount);
+        if (bcKpiAccQty) bcKpiAccQty.textContent = String(accQty);
+        if (bcKpiLow) bcKpiLow.textContent = String(lowCount);
+      }
+
+      function switchBcTab(tabKey) {
+        if (!bcModal) return;
+        if (tabKey !== "scanner") stopBcCamera();
+        var tabs = bcModal.querySelectorAll("[data-bc-tab]");
+        for (var i = 0; i < tabs.length; i++) {
+          var on = tabs[i].getAttribute("data-bc-tab") === tabKey;
+          tabs[i].classList.toggle("active", on);
+          tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+        }
+        var panes = ["generator", "scanner", "ledger"];
+        for (var p = 0; p < panes.length; p++) {
+          var el = document.getElementById("bc-pane-" + panes[p]);
+          if (el) el.hidden = panes[p] !== tabKey;
+        }
+        if (tabKey === "ledger") renderBcLedger();
+        if (tabKey === "scanner" && bcLookupInput) bcLookupInput.focus();
+      }
+
+      function loadRecordIntoGenerator(rec) {
+        if (!rec) return;
+        if (bcItemType) bcItemType.value = rec.type === "accessory" ? "accessory" : "device";
+        populateBcProducts();
+        if (bcProductSelect) {
+          for (var i = 0; i < bcProductSelect.options.length; i++) {
+            if (bcProductSelect.options[i].value === rec.productId || bcProductSelect.options[i].dataset.name === rec.productName) {
+              bcProductSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        if (bcBranch && rec.branch) bcBranch.value = rec.branch;
+        if (bcCodeInput) bcCodeInput.value = rec.code || "";
+        if (bcVariantInput) bcVariantInput.value = rec.variant || "";
+        if (bcStatusSelect && rec.status) bcStatusSelect.value = rec.status;
+        if (bcQtyInput) bcQtyInput.value = String(rec.type === "accessory" ? Math.max(0, parseInt(rec.qty, 10) || 0) : 1);
+        if (bcNotesInput) bcNotesInput.value = rec.notes || "";
+        updateBcPreview();
+        switchBcTab("generator");
+      }
+
+      function renderBcLedger() {
+        if (!bcLedgerList) return;
+        updateBcKpis();
+        var q = (bcLedgerSearch ? bcLedgerSearch.value : "").trim().toLowerCase();
+        bcLedgerList.textContent = "";
+        var filtered = bcInventory.filter(function (r) {
+          if (bcFilter === "device" && r.type !== "device") return false;
+          if (bcFilter === "accessory" && r.type !== "accessory") return false;
+          if (bcFilter === "in_stock" && r.status !== "in_stock") return false;
+          if (bcFilter === "sold" && r.status !== "sold") return false;
+          if (bcFilter === "low" && !(r.type === "accessory" && (parseInt(r.qty, 10) || 0) <= 3)) return false;
+          if (q) {
+            var hay = [r.code, r.productName, r.variant, r.branch, r.notes, r.status].join(" ").toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+        if (!filtered.length) {
+          var emp = document.createElement("div");
+          emp.className = "bc-empty";
+          emp.textContent = bcInventory.length ? "No inventory records match this filter." : "No barcodes saved yet. Generate a device serial or accessory SKU in the Generator tab to start tracking.";
+          bcLedgerList.appendChild(emp);
+          return;
+        }
+        filtered.forEach(function (rec) {
+          var row = document.createElement("div");
+          row.className = "bc-row";
+
+          var main = document.createElement("div");
+          main.className = "bc-row-main";
+          var title = document.createElement("div");
+          title.className = "bc-row-title";
+          var nameSpan = document.createElement("span");
+          nameSpan.textContent = rec.productName || "Unnamed Product";
+          title.appendChild(nameSpan);
+
+          var tTag = document.createElement("span");
+          tTag.className = "bc-type-tag" + (rec.type === "accessory" ? " accessory" : "");
+          tTag.textContent = rec.type === "accessory" ? "Accessory" : "Device";
+          title.appendChild(tTag);
+
+          if (rec.type === "accessory") {
+            var qVal = Math.max(0, parseInt(rec.qty, 10) || 0);
+            if (qVal === 0) {
+              var outB = document.createElement("span");
+              outB.className = "bc-status-pill out";
+              outB.textContent = "Out of Stock";
+              title.appendChild(outB);
+            } else if (qVal <= 3) {
+              var lowB = document.createElement("span");
+              lowB.className = "bc-status-pill low";
+              lowB.textContent = "Low Stock";
+              title.appendChild(lowB);
+            }
+          }
+
+          var sub = document.createElement("div");
+          sub.className = "bc-row-sub";
+          sub.textContent = [rec.code, rec.variant, rec.branch, rec.notes].filter(Boolean).join(" · ");
+          main.appendChild(title);
+          main.appendChild(sub);
+          row.appendChild(main);
+
+          /* Quantity stepper for accessories, static badge for serialized devices */
+          if (rec.type === "accessory") {
+            var step = document.createElement("div");
+            step.className = "bc-stepper";
+            var minus = document.createElement("button");
+            minus.type = "button";
+            minus.textContent = "−";
+            minus.setAttribute("aria-label", "Decrease stock for " + rec.productName);
+            minus.addEventListener("click", function () {
+              rec.qty = Math.max(0, (parseInt(rec.qty, 10) || 0) - 1);
+              if (rec.qty === 0) rec.status = "sold";
+              saveInventory(bcInventory);
+              renderBcLedger();
+            });
+            var qNum = document.createElement("span");
+            qNum.textContent = String(Math.max(0, parseInt(rec.qty, 10) || 0));
+            var plus = document.createElement("button");
+            plus.type = "button";
+            plus.textContent = "+";
+            plus.setAttribute("aria-label", "Increase stock for " + rec.productName);
+            plus.addEventListener("click", function () {
+              rec.qty = Math.max(0, (parseInt(rec.qty, 10) || 0) + 1);
+              if (rec.qty > 0 && rec.status === "sold") rec.status = "in_stock";
+              saveInventory(bcInventory);
+              renderBcLedger();
+            });
+            step.appendChild(minus);
+            step.appendChild(qNum);
+            step.appendChild(plus);
+            row.appendChild(step);
+          } else {
+            var qtyNote = document.createElement("span");
+            qtyNote.className = "bc-status-pill " + (rec.status || "in_stock");
+            qtyNote.textContent = "Unit #1";
+            row.appendChild(qtyNote);
+          }
+
+          /* Quick Status Selector */
+          var stSel = document.createElement("select");
+          stSel.className = "bc-select";
+          stSel.style.height = "28px";
+          stSel.style.width = "108px";
+          stSel.style.fontSize = "11.5px";
+          stSel.setAttribute("aria-label", "Status for " + rec.code);
+          ["in_stock", "reserved", "sold", "service"].forEach(function (sk) {
+            var so = document.createElement("option");
+            so.value = sk;
+            so.textContent = BC_STATUS_LABELS[sk];
+            if (rec.status === sk) so.selected = true;
+            stSel.appendChild(so);
+          });
+          stSel.addEventListener("change", function () {
+            rec.status = stSel.value;
+            saveInventory(bcInventory);
+            renderBcLedger();
+          });
+          row.appendChild(stSel);
+
+          /* Row Actions */
+          var acts = document.createElement("div");
+          acts.className = "bc-row-actions";
+          var viewBtn = document.createElement("button");
+          viewBtn.type = "button";
+          viewBtn.className = "bc-row-btn";
+          viewBtn.textContent = "Label";
+          viewBtn.addEventListener("click", function () { loadRecordIntoGenerator(rec); });
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "bc-row-btn danger";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", function () {
+            if (delBtn.dataset.armed !== "1") {
+              delBtn.dataset.armed = "1";
+              delBtn.textContent = "Confirm?";
+              setTimeout(function () {
+                if (delBtn.isConnected) {
+                  delBtn.dataset.armed = "";
+                  delBtn.textContent = "Delete";
+                }
+              }, 2600);
+              return;
+            }
+            bcInventory = bcInventory.filter(function (x) { return x.code !== rec.code; });
+            saveInventory(bcInventory);
+            renderBcLedger();
+            showBcToast("Removed " + rec.code);
+          });
+          acts.appendChild(viewBtn);
+          acts.appendChild(delBtn);
+          row.appendChild(acts);
+          bcLedgerList.appendChild(row);
+        });
+      }
+
+      function isValidImeiLuhn(digits) {
+        if (!/^\d{15}$/.test(digits)) return false;
+        var sum = 0;
+        for (var i = 0; i < 15; i++) {
+          var d = parseInt(digits.charAt(i), 10);
+          if (i % 2 === 1) {
+            d *= 2;
+            if (d > 9) d -= 9;
+          }
+          sum += d;
+        }
+        return sum % 10 === 0;
+      }
+
+      function extractImei(raw) {
+        var m = String(raw || "").match(/(?:^|\D)(\d{15})(?:\D|$)/);
+        return m ? m[1] : "";
+      }
+
+      function extractOrderRef(raw) {
+        var s = String(raw || "").trim();
+        if (!s) return "";
+        if (s.charAt(0) === "{") {
+          try {
+            var obj = JSON.parse(s);
+            if (obj && (obj.ref || obj.orderRef || obj.order)) return String(obj.ref || obj.orderRef || obj.order).replace(/^#/, "").trim();
+          } catch (err) { /* ignore malformed JSON */ }
+        }
+        if (/^https?:\/\//i.test(s)) {
+          try {
+            var u = new URL(s);
+            var qp = u.searchParams.get("ref") || u.searchParams.get("order") || u.searchParams.get("orderRef");
+            if (qp) return qp.replace(/^#/, "").trim();
+          } catch (err) { /* ignore bad URL */ }
+        }
+        return s.replace(/^#/, "").trim();
+      }
+
+      function playScanBeep() {
+        try {
+          if (navigator.vibrate) navigator.vibrate(55);
+        } catch (err) { /* ignore */ }
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          var ctx = new Ctx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 1180;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.13);
+        } catch (err) { /* ignore autoplay restrictions */ }
+      }
+
+      function getDetectorFormatsForMode(mode) {
+        if (mode === "qr") return ["qr_code", "code_128", "ean_13"];
+        if (mode === "imei") return ["code_128", "code_39", "ean_13", "qr_code"];
+        return ["code_128", "code_39", "ean_13", "ean_8", "upc_a", "upc_e", "qr_code"];
+      }
+
+      function buildBcDetector(mode) {
+        if (!("BarcodeDetector" in window)) return null;
+        try {
+          return new window.BarcodeDetector({ formats: getDetectorFormatsForMode(mode) });
+        } catch (err) {
+          try { return new window.BarcodeDetector(); } catch (err2) { return null; }
+        }
+      }
+
+      function setBcScanMode(mode) {
+        bcScanMode = (mode === "barcode" || mode === "imei") ? mode : "qr";
+        if (bcScanModes) {
+          var btns = bcScanModes.querySelectorAll("[data-scan-mode]");
+          for (var i = 0; i < btns.length; i++) {
+            var active = btns[i].getAttribute("data-scan-mode") === bcScanMode;
+            btns[i].classList.toggle("active", active);
+            btns[i].setAttribute("aria-selected", active ? "true" : "false");
+          }
+        }
+        if (bcScanReticle) {
+          bcScanReticle.classList.remove("mode-qr", "mode-imei");
+          if (bcScanMode === "qr") bcScanReticle.classList.add("mode-qr");
+          if (bcScanMode === "imei") bcScanReticle.classList.add("mode-imei");
+        }
+        if (bcScanHintChip) {
+          bcScanHintChip.textContent = bcScanMode === "qr"
+            ? "Align QR code inside square"
+            : (bcScanMode === "imei" ? "Align 15-digit IMEI barcode" : "Align barcode inside frame");
+        }
+        if (bcLookupInput) {
+          bcLookupInput.placeholder = bcScanMode === "qr"
+            ? "Scan QR, order ref (#...), or serial..."
+            : (bcScanMode === "imei" ? "Scan or type 15-digit device IMEI..." : "Scan or enter product barcode / SKU...");
+        }
+        if (bcDetector) {
+          bcDetector = buildBcDetector(bcScanMode);
+        }
+      }
+
+      function renderScanLookup(rawCode) {
+        if (!bcScanResult) return;
+        var raw = String(rawCode || "").trim();
+        if (!raw) return;
+        var imeiCandidate = extractImei(raw);
+        var orderCandidate = extractOrderRef(raw);
+        var code = (bcScanMode === "imei" && imeiCandidate) ? imeiCandidate : raw;
+
+        bcScanResult.hidden = false;
+        bcScanResult.textContent = "";
+
+        /* 1. Check Customer Orders store first for order QR codes / refs */
+        var matchedOrder = null;
+        if (typeof loadOrders === "function") {
+          var orders = loadOrders();
+          for (var oi = 0; oi < orders.length; oi++) {
+            var oRef = String(orders[oi].ref || "").replace(/^#/, "").trim();
+            if (oRef && oRef.toLowerCase() === orderCandidate.toLowerCase()) {
+              matchedOrder = orders[oi];
+              break;
+            }
+          }
+        }
+        if (matchedOrder) {
+          var oHead = document.createElement("div");
+          oHead.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;";
+          var oTitle = document.createElement("strong");
+          oTitle.style.color = "#0f172a";
+          oTitle.textContent = "Order #" + matchedOrder.ref + " · " + (matchedOrder.customerName || "Customer");
+          var oPill = document.createElement("span");
+          var oSt = String(matchedOrder.status || "Pending");
+          oPill.className = "bc-status-pill " + (oSt === "Completed" ? "in_stock" : (oSt === "Confirmed" ? "service" : (oSt === "Cancelled" ? "out" : "reserved")));
+          oPill.textContent = oSt;
+          oHead.appendChild(oTitle);
+          oHead.appendChild(oPill);
+
+          var oMeta = document.createElement("div");
+          oMeta.className = "bc-row-sub";
+          var itemCount = Array.isArray(matchedOrder.items) ? matchedOrder.items.length : 0;
+          var totalTxt = (typeof formatMmk === "function") ? formatMmk(Number(matchedOrder.grandTotal) || 0) : (String(matchedOrder.grandTotal || 0) + " MMK");
+          oMeta.textContent = [matchedOrder.phone, matchedOrder.payment, itemCount + (itemCount === 1 ? " item" : " items"), totalTxt].filter(Boolean).join(" · ");
+
+          var oBtns = document.createElement("div");
+          oBtns.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;";
+          ["Confirmed", "Completed"].forEach(function (nextSt) {
+            var ub = document.createElement("button");
+            ub.type = "button";
+            ub.className = "bc-row-btn";
+            ub.textContent = "Mark " + nextSt;
+            ub.addEventListener("click", function () {
+              var allOrders = loadOrders();
+              for (var idx = 0; idx < allOrders.length; idx++) {
+                if (allOrders[idx].ref === matchedOrder.ref) {
+                  allOrders[idx].status = nextSt;
+                  break;
+                }
+              }
+              saveOrders(allOrders);
+              if (typeof syncAdminOrdersBadge === "function") syncAdminOrdersBadge();
+              renderScanLookup(matchedOrder.ref);
+              showBcToast("Order #" + matchedOrder.ref + " → " + nextSt);
+            });
+            oBtns.appendChild(ub);
+          });
+          var openOrdBtn = document.createElement("button");
+          openOrdBtn.type = "button";
+          openOrdBtn.className = "bc-row-btn";
+          openOrdBtn.textContent = "Open Orders";
+          openOrdBtn.addEventListener("click", function () {
+            closeBarcodeModal();
+            if (typeof renderAdminOrdersModal === "function") renderAdminOrdersModal();
+            if (adminOrdersModalEl) openModal(adminOrdersModalEl);
+          });
+          oBtns.appendChild(openOrdBtn);
+
+          bcScanResult.appendChild(oHead);
+          bcScanResult.appendChild(oMeta);
+          bcScanResult.appendChild(oBtns);
+          return;
+        }
+
+        /* 2. Check Inventory Ledger (devices, IMEIs, accessories) */
+        var match = null;
+        for (var i = 0; i < bcInventory.length; i++) {
+          var invCode = String(bcInventory[i].code || "").toLowerCase();
+          if (invCode === code.toLowerCase() || (imeiCandidate && invCode === imeiCandidate.toLowerCase())) {
+            match = bcInventory[i];
+            break;
+          }
+        }
+        if (match) {
+          var head = document.createElement("div");
+          head.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;";
+          var tWrap = document.createElement("div");
+          tWrap.style.cssText = "display:flex;align-items:center;flex-wrap:wrap;gap:6px;";
+          var t = document.createElement("strong");
+          t.style.color = "#0f172a";
+          t.textContent = "Found: " + match.productName;
+          tWrap.appendChild(t);
+          if (imeiCandidate) {
+            var ib = document.createElement("span");
+            var okLuhn = isValidImeiLuhn(imeiCandidate);
+            ib.className = "bc-imei-badge " + (okLuhn ? "valid" : "invalid");
+            ib.textContent = okLuhn ? "Valid IMEI" : "Check IMEI";
+            tWrap.appendChild(ib);
+          }
+          var pill = document.createElement("span");
+          pill.className = "bc-status-pill " + (match.status || "in_stock");
+          pill.textContent = BC_STATUS_LABELS[match.status] || "In Stock";
+          head.appendChild(tWrap);
+          head.appendChild(pill);
+
+          var meta = document.createElement("div");
+          meta.className = "bc-row-sub";
+          meta.textContent = [match.code, match.type === "accessory" ? ("Qty: " + (match.qty || 0)) : "Device Serial", match.variant, match.branch].filter(Boolean).join(" · ");
+
+          var btns = document.createElement("div");
+          btns.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;";
+          var openLabel = document.createElement("button");
+          openLabel.type = "button";
+          openLabel.className = "bc-row-btn";
+          openLabel.textContent = "Open Barcode Label";
+          openLabel.addEventListener("click", function () { loadRecordIntoGenerator(match); });
+          btns.appendChild(openLabel);
+
+          if (match.type === "accessory") {
+            var dec = document.createElement("button");
+            dec.type = "button";
+            dec.className = "bc-row-btn";
+            dec.textContent = "−1 Stock";
+            dec.addEventListener("click", function () {
+              match.qty = Math.max(0, (parseInt(match.qty, 10) || 0) - 1);
+              saveInventory(bcInventory);
+              updateBcKpis();
+              renderScanLookup(match.code);
+              showBcToast("Stock updated to " + match.qty);
+            });
+            var inc = document.createElement("button");
+            inc.type = "button";
+            inc.className = "bc-row-btn";
+            inc.textContent = "+1 Stock";
+            inc.addEventListener("click", function () {
+              match.qty = Math.max(0, (parseInt(match.qty, 10) || 0) + 1);
+              saveInventory(bcInventory);
+              updateBcKpis();
+              renderScanLookup(match.code);
+              showBcToast("Stock updated to " + match.qty);
+            });
+            btns.appendChild(dec);
+            btns.appendChild(inc);
+          } else {
+            var soldBtn = document.createElement("button");
+            soldBtn.type = "button";
+            soldBtn.className = "bc-row-btn";
+            soldBtn.textContent = match.status === "sold" ? "Mark In Stock" : "Mark Sold";
+            soldBtn.addEventListener("click", function () {
+              match.status = match.status === "sold" ? "in_stock" : "sold";
+              saveInventory(bcInventory);
+              updateBcKpis();
+              renderScanLookup(match.code);
+              showBcToast("Status set to " + BC_STATUS_LABELS[match.status]);
+            });
+            btns.appendChild(soldBtn);
+          }
+
+          bcScanResult.appendChild(head);
+          bcScanResult.appendChild(meta);
+          bcScanResult.appendChild(btns);
+        } else {
+          var nfHead = document.createElement("div");
+          nfHead.style.cssText = "display:flex;align-items:center;flex-wrap:wrap;gap:6px;";
+          var nf = document.createElement("strong");
+          nf.style.color = "#0f172a";
+          nf.textContent = "No order or stock record for: " + code;
+          nfHead.appendChild(nf);
+          if (imeiCandidate) {
+            var okI = isValidImeiLuhn(imeiCandidate);
+            var imeiPill = document.createElement("span");
+            imeiPill.className = "bc-imei-badge " + (okI ? "valid" : "invalid");
+            imeiPill.textContent = okI ? "Valid 15-digit IMEI" : "Check IMEI digits";
+            nfHead.appendChild(imeiPill);
+          }
+          var desc = document.createElement("p");
+          desc.className = "bc-scan-note";
+          desc.textContent = imeiCandidate
+            ? "Register this device IMEI in your inventory ledger to track warranty and stock."
+            : "Register this serial number, QR payload, or SKU to track stock and generate a label.";
+          var regBtn = document.createElement("button");
+          regBtn.type = "button";
+          regBtn.className = "bc-btn dark";
+          regBtn.style.alignSelf = "flex-start";
+          regBtn.textContent = imeiCandidate ? "+ Register Device IMEI" : "+ Register This Code";
+          regBtn.addEventListener("click", function () {
+            if (imeiCandidate && bcItemType) {
+              bcItemType.value = "device";
+              populateBcProducts();
+            }
+            if (bcCodeInput) bcCodeInput.value = imeiCandidate || orderCandidate || code;
+            updateBcPreview();
+            switchBcTab("generator");
+          });
+          bcScanResult.appendChild(nfHead);
+          bcScanResult.appendChild(desc);
+          bcScanResult.appendChild(regBtn);
+        }
+      }
+
+      function stopBcCamera() {
+        if (bcScanLoop) {
+          cancelAnimationFrame(bcScanLoop);
+          bcScanLoop = null;
+        }
+        if (bcStream) {
+          var tracks = bcStream.getTracks();
+          for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+          bcStream = null;
+        }
+        bcTorchOn = false;
+        if (bcTorchBtn) {
+          bcTorchBtn.hidden = true;
+          bcTorchBtn.textContent = "Flashlight";
+        }
+        if (bcScanVideo) {
+          bcScanVideo.srcObject = null;
+          bcScanVideo.hidden = true;
+        }
+        if (bcScanReticle) bcScanReticle.hidden = true;
+        if (bcScanHintChip) bcScanHintChip.hidden = true;
+        if (bcScanPlaceholder) bcScanPlaceholder.hidden = false;
+        if (bcCamToggleBtn) bcCamToggleBtn.hidden = false;
+        if (bcCamStopBtn) bcCamStopBtn.hidden = true;
+      }
+
+      function startBcCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (bcScanStatus) bcScanStatus.textContent = "Camera access is unavailable on this browser. Tap Scan Photo or type the code below.";
+          return;
+        }
+        if (!("BarcodeDetector" in window)) {
+          if (bcScanStatus) bcScanStatus.textContent = "Live camera decoding requires Chrome/Edge BarcodeDetector. You can still use USB scanners or type/paste order refs & IMEIs below.";
+          return;
+        }
+        bcDetector = buildBcDetector(bcScanMode);
+        if (bcScanStatus) bcScanStatus.textContent = "Starting rear camera...";
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })
+          .then(function (stream) {
+            bcStream = stream;
+            if (bcScanVideo) {
+              bcScanVideo.srcObject = stream;
+              bcScanVideo.hidden = false;
+              bcScanVideo.play().catch(function () {});
+            }
+            if (bcScanReticle) bcScanReticle.hidden = false;
+            if (bcScanHintChip) bcScanHintChip.hidden = false;
+            if (bcScanPlaceholder) bcScanPlaceholder.hidden = true;
+            if (bcCamToggleBtn) bcCamToggleBtn.hidden = true;
+            if (bcCamStopBtn) bcCamStopBtn.hidden = false;
+
+            var track = stream.getVideoTracks && stream.getVideoTracks()[0];
+            if (track && track.getCapabilities && bcTorchBtn) {
+              try {
+                var caps = track.getCapabilities();
+                bcTorchBtn.hidden = !caps || !caps.torch;
+              } catch (err) { bcTorchBtn.hidden = true; }
+            }
+
+            if (bcScanStatus) {
+              bcScanStatus.textContent = bcScanMode === "qr"
+                ? "Point camera at a customer order QR code or device label."
+                : (bcScanMode === "imei" ? "Hold the 15-digit IMEI barcode flat inside the frame." : "Align the product barcode inside the orange frame.");
+            }
+
+            var tick = function () {
+              if (!bcStream || !bcScanVideo || !bcDetector) return;
+              if (bcScanVideo.readyState >= 2) {
+                bcDetector.detect(bcScanVideo).then(function (codes) {
+                  if (codes && codes.length && codes[0].rawValue) {
+                    var val = String(codes[0].rawValue).trim();
+                    var now = Date.now();
+                    if (val && (val !== bcLastScannedCode || now - bcLastScannedAt > 2500)) {
+                      bcLastScannedCode = val;
+                      bcLastScannedAt = now;
+                      playScanBeep();
+                      if (bcLookupInput) bcLookupInput.value = val;
+                      renderScanLookup(val);
+                      showBcToast("Scanned: " + val.slice(0, 28));
+                    }
+                  }
+                }).catch(function () {});
+              }
+              bcScanLoop = requestAnimationFrame(tick);
+            };
+            bcScanLoop = requestAnimationFrame(tick);
+          })
+          .catch(function () {
+            if (bcScanStatus) bcScanStatus.textContent = "Camera permission was denied or blocked. Tap Scan Photo, use a USB scanner, or enter the code below.";
+          });
+      }
+
+      function toggleBcTorch() {
+        if (!bcStream) return;
+        var track = bcStream.getVideoTracks && bcStream.getVideoTracks()[0];
+        if (!track || !track.applyConstraints) return;
+        bcTorchOn = !bcTorchOn;
+        track.applyConstraints({ advanced: [{ torch: bcTorchOn }] })
+          .then(function () {
+            if (bcTorchBtn) bcTorchBtn.textContent = bcTorchOn ? "Light On" : "Flashlight";
+          })
+          .catch(function () {
+            bcTorchOn = false;
+            showBcToast("Flashlight unavailable on this camera.", true);
+          });
+      }
+
+      function scanBcImageFile(file) {
+        if (!file) return;
+        if (!("BarcodeDetector" in window)) {
+          showBcToast("Image decoding requires Chrome/Edge BarcodeDetector.", true);
+          return;
+        }
+        var detector = buildBcDetector(bcScanMode);
+        if (!detector) return;
+        var processSource = function (src) {
+          detector.detect(src).then(function (codes) {
+            if (codes && codes.length && codes[0].rawValue) {
+              var val = String(codes[0].rawValue).trim();
+              playScanBeep();
+              if (bcLookupInput) bcLookupInput.value = val;
+              renderScanLookup(val);
+              showBcToast("Decoded from photo!");
+            } else {
+              showBcToast("No QR/barcode found in that photo.", true);
+            }
+          }).catch(function () {
+            showBcToast("Could not decode image.", true);
+          });
+        };
+        if (window.createImageBitmap) {
+          window.createImageBitmap(file).then(processSource).catch(function () {
+            showBcToast("Could not open selected image.", true);
+          });
+        } else {
+          var img = new Image();
+          var url = URL.createObjectURL(file);
+          img.onload = function () { processSource(img); URL.revokeObjectURL(url); };
+          img.onerror = function () { URL.revokeObjectURL(url); showBcToast("Invalid image file.", true); };
+          img.src = url;
+        }
+      }
+
+      function downloadBcPng() {
+        var code = encodeCode128B(bcCodeInput ? bcCodeInput.value : "WM-0001");
+        var svgStr = buildBarcodeSvgMarkup(code.text, 88);
+        var opt = bcProductSelect && bcProductSelect.selectedOptions && bcProductSelect.selectedOptions[0];
+        var prodName = opt ? (opt.dataset.name || opt.textContent) : "WiNn Mobile Item";
+        var canvas = document.createElement("canvas");
+        var W = 680;
+        var H = 260;
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#ea580c";
+        ctx.font = "700 14px system-ui, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("WINN MOBILE YANGON", W / 2, 34);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 18px system-ui, -apple-system, sans-serif";
+        ctx.fillText(prodName.slice(0, 42), W / 2, 62);
+        var img = new Image();
+        var blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        img.onload = function () {
+          var drawW = Math.min(W - 60, img.width * 1.15);
+          var drawH = Math.min(115, img.height * 1.15);
+          ctx.drawImage(img, (W - drawW) / 2, 82, drawW, drawH);
+          URL.revokeObjectURL(url);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "700 18px ui-monospace, Menlo, monospace";
+          ctx.fillText(code.text, W / 2, 226);
+          var a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = "barcode-" + code.text.replace(/[^A-Za-z0-9_-]/g, "_") + ".png";
+          a.click();
+          showBcToast("Barcode PNG downloaded");
+        };
+        img.src = url;
+      }
+
+      function printBcLabel() {
+        var code = encodeCode128B(bcCodeInput ? bcCodeInput.value : "WM-0001");
+        var opt = bcProductSelect && bcProductSelect.selectedOptions && bcProductSelect.selectedOptions[0];
+        var prodName = opt ? (opt.dataset.name || opt.textContent) : "WiNn Mobile Item";
+        var variant = bcVariantInput ? bcVariantInput.value.trim() : "";
+        var branch = bcBranch ? bcBranch.value : "";
+        var svgStr = buildBarcodeSvgMarkup(code.text, 76);
+
+        var frame = document.createElement("iframe");
+        frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+        document.body.appendChild(frame);
+        var doc = frame.contentDocument || frame.contentWindow.document;
+        doc.open();
+        doc.write('<!doctype html><html><head><title>Print Label</title><style>body{margin:0;padding:18px;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center}.lbl{border:1.5px solid #0f172a;border-radius:10px;padding:14px 18px;text-align:center;max-width:340px}.st{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ea580c}.nm{font-size:14px;font-weight:700;margin:4px 0 2px;color:#0f172a}.mt{font-size:11px;color:#475569;margin-bottom:8px}.cd{font-family:ui-monospace,monospace;font-size:13px;font-weight:700;letter-spacing:.08em;margin-top:4px}@media print{body{padding:0}.lbl{border:1px solid #000}}</style></head><body><div class="lbl"><div class="st">WiNn Mobile Yangon</div><div class="nm" id="p-nm"></div><div class="mt" id="p-mt"></div><div>' + svgStr + '</div><div class="cd" id="p-cd"></div></div></body></html>');
+        doc.close();
+        doc.getElementById("p-nm").textContent = prodName;
+        doc.getElementById("p-mt").textContent = [variant, branch].filter(Boolean).join(" · ");
+        doc.getElementById("p-cd").textContent = code.text;
+        setTimeout(function () {
+          try {
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+          } catch (err) {
+            showBcToast("Print dialog unavailable in preview.", true);
+          }
+          setTimeout(function () {
+            if (frame.parentNode) frame.parentNode.removeChild(frame);
+          }, 1200);
+        }, 120);
+      }
+
+      function exportBcCsv() {
+        if (!bcInventory.length) {
+          showBcToast("No inventory records to export.", true);
+          return;
+        }
+        var cols = ["code", "type", "productName", "variant", "branch", "status", "qty", "notes", "updatedAt"];
+        var lines = [cols.join(",")];
+        for (var i = 0; i < bcInventory.length; i++) {
+          var r = bcInventory[i];
+          var vals = cols.map(function (k) {
+            var s = String(r[k] == null ? "" : r[k]).replace(/"/g, '""');
+            return '"' + s + '"';
+          });
+          lines.push(vals.join(","));
+        }
+        var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "winn-inventory-ledger.csv";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showBcToast("Exported " + bcInventory.length + " records to CSV");
+      }
+
+      function openBarcodeModal() {
+        if (sessionStorage.getItem("winn_admin") !== "true" || !bcModal) return;
+        populateBcProducts();
+        if (bcCodeInput && !bcCodeInput.value.trim()) bcCodeInput.value = generateAutoSerial();
+        updateBcKpis();
+        updateBcPreview();
+        openModal(bcModal);
+      }
+
+      function closeBarcodeModal() {
+        stopBcCamera();
+        if (bcModal && !bcModal.hidden) closeModal(bcModal);
+      }
+
+      if (adminBarcodeBtn) adminBarcodeBtn.addEventListener("click", openBarcodeModal);
+      if (bcCloseBtn) bcCloseBtn.addEventListener("click", closeBarcodeModal);
+      if (bcModal) {
+        bcModal.addEventListener("click", function (ev) {
+          if (ev.target === bcModal) {
+            closeBarcodeModal();
+            return;
+          }
+          var tb = ev.target && ev.target.closest ? ev.target.closest("[data-bc-tab]") : null;
+          if (tb) switchBcTab(tb.getAttribute("data-bc-tab"));
+        });
+      }
+      if (bcItemType) {
+        bcItemType.addEventListener("change", function () {
+          populateBcProducts();
+          if (bcCodeInput) bcCodeInput.value = generateAutoSerial();
+          updateBcPreview();
+        });
+      }
+      if (bcProductSelect) {
+        bcProductSelect.addEventListener("change", function () {
+          if (bcCodeInput) bcCodeInput.value = generateAutoSerial();
+          updateBcPreview();
+        });
+      }
+      if (bcAutoCodeBtn) {
+        bcAutoCodeBtn.addEventListener("click", function () {
+          if (bcCodeInput) bcCodeInput.value = generateAutoSerial();
+          updateBcPreview();
+        });
+      }
+      [bcCodeInput, bcVariantInput, bcBranch, bcStatusSelect, bcQtyInput].forEach(function (el) {
+        if (el) el.addEventListener("input", updateBcPreview);
+        if (el) el.addEventListener("change", updateBcPreview);
+      });
+      if (bcSaveBtn) {
+        bcSaveBtn.addEventListener("click", function () {
+          if (sessionStorage.getItem("winn_admin") !== "true") return;
+          var code = encodeCode128B(bcCodeInput ? bcCodeInput.value : "").text;
+          if (!code || code === "WM-0001") {
+            showBcToast("Enter a valid serial or SKU barcode.", true);
+            return;
+          }
+          var opt = bcProductSelect && bcProductSelect.selectedOptions && bcProductSelect.selectedOptions[0];
+          var isAcc = bcItemType && bcItemType.value === "accessory";
+          var rec = {
+            code: code,
+            type: isAcc ? "accessory" : "device",
+            productId: opt ? opt.value : "",
+            productName: opt ? (opt.dataset.name || opt.textContent) : "Unnamed Product",
+            variant: bcVariantInput ? bcVariantInput.value.trim() : "",
+            branch: bcBranch ? bcBranch.value : "Branch (1) · Kyar Kwet Thit",
+            status: bcStatusSelect ? bcStatusSelect.value : "in_stock",
+            qty: isAcc ? Math.max(0, parseInt(bcQtyInput && bcQtyInput.value, 10) || 0) : 1,
+            notes: bcNotesInput ? bcNotesInput.value.trim() : "",
+            updatedAt: new Date().toISOString()
+          };
+          var existingIdx = -1;
+          for (var i = 0; i < bcInventory.length; i++) {
+            if (String(bcInventory[i].code || "").toLowerCase() === code.toLowerCase()) {
+              existingIdx = i;
+              break;
+            }
+          }
+          if (existingIdx !== -1) {
+            bcInventory[existingIdx] = rec;
+            showBcToast("Updated " + code);
+          } else {
+            bcInventory.unshift(rec);
+            showBcToast("Saved " + code + " to inventory");
+          }
+          saveInventory(bcInventory);
+          updateBcKpis();
+        });
+      }
+      if (bcCopyBtn) {
+        bcCopyBtn.addEventListener("click", function () {
+          var code = (bcCodeInput ? bcCodeInput.value : "").trim();
+          if (!code) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              showBcToast("Copied: " + code);
+            }).catch(function () {
+              showBcToast("Select code to copy manually.", true);
+            });
+          } else {
+            showBcToast("Select code to copy manually.", true);
+          }
+        });
+      }
+      if (bcDownloadBtn) bcDownloadBtn.addEventListener("click", downloadBcPng);
+      if (bcPrintBtn) bcPrintBtn.addEventListener("click", printBcLabel);
+      if (bcCamToggleBtn) bcCamToggleBtn.addEventListener("click", startBcCamera);
+      if (bcCamStopBtn) bcCamStopBtn.addEventListener("click", stopBcCamera);
+      if (bcTorchBtn) bcTorchBtn.addEventListener("click", toggleBcTorch);
+      if (bcScanFileBtn && bcScanFileInput) {
+        bcScanFileBtn.addEventListener("click", function () {
+          bcScanFileInput.value = "";
+          bcScanFileInput.click();
+        });
+        bcScanFileInput.addEventListener("change", function () {
+          if (bcScanFileInput.files && bcScanFileInput.files[0]) {
+            scanBcImageFile(bcScanFileInput.files[0]);
+          }
+        });
+      }
+      if (bcScanModes) {
+        bcScanModes.addEventListener("click", function (ev) {
+          var mb = ev.target && ev.target.closest ? ev.target.closest("[data-scan-mode]") : null;
+          if (!mb) return;
+          setBcScanMode(mb.getAttribute("data-scan-mode"));
+        });
+      }
+      if (bcLookupForm) {
+        bcLookupForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          renderScanLookup(bcLookupInput ? bcLookupInput.value : "");
+        });
+      }
+      if (bcLedgerSearch) bcLedgerSearch.addEventListener("input", renderBcLedger);
+      if (bcLedgerFilters) {
+        bcLedgerFilters.addEventListener("click", function (ev) {
+          var fb = ev.target && ev.target.closest ? ev.target.closest("[data-bc-filter]") : null;
+          if (!fb) return;
+          bcFilter = fb.getAttribute("data-bc-filter");
+          var all = bcLedgerFilters.querySelectorAll("[data-bc-filter]");
+          for (var i = 0; i < all.length; i++) {
+            all[i].classList.toggle("active", all[i] === fb);
+          }
+          renderBcLedger();
+        });
+      }
+      if (bcExportCsvBtn) bcExportCsvBtn.addEventListener("click", exportBcCsv);
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && bcModal && !bcModal.hidden) closeBarcodeModal();
+      });
+
       /* 6000 ms failsafe */
       failsafeTimer = setTimeout(doReveal, 6000);
     })();
@@ -17057,6 +19493,13 @@
         }
         activeBranchKey = BRANCHES[branchKey] ? branchKey : "branch1";
         activeMapMode = mode === "directions" ? "directions" : "place";
+        if (!currentOrigin) {
+          var cachedOnOpen = readCachedGps();
+          if (cachedOnOpen) {
+            currentOrigin = cachedOnOpen.lat + "," + cachedOnOpen.lng;
+            if (mapOriginInput) mapOriginInput.value = currentOrigin;
+          }
+        }
         mapModal.hidden = false;
         void mapModal.offsetWidth;
         mapModal.classList.add("open");
@@ -17131,7 +19574,51 @@
         });
       }
 
+      var GPS_CACHE_KEY = "winn_last_gps_v1";
+      var GPS_CACHE_TTL_MS = 30 * 60 * 1000;
       var gpsDefaultLabel = mapGpsBtn ? mapGpsBtn.textContent : "Use My Location";
+
+      function readCachedGps() {
+        try {
+          var raw = localStorage.getItem(GPS_CACHE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed.ts !== "number" || !parsed.lat || !parsed.lng) return null;
+          if (Date.now() - parsed.ts > GPS_CACHE_TTL_MS) return null;
+          return parsed;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveCachedGps(lat, lng, acc) {
+        try {
+          localStorage.setItem(GPS_CACHE_KEY, JSON.stringify({
+            lat: lat,
+            lng: lng,
+            acc: acc || 0,
+            ts: Date.now()
+          }));
+        } catch (err) {
+          /* ignore storage quota errors */
+        }
+      }
+
+      function setStatusWithRefresh(msg) {
+        if (!mapStatusNote) return;
+        mapStatusNote.textContent = "";
+        var span = document.createElement("span");
+        span.textContent = msg;
+        mapStatusNote.appendChild(span);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "map-status-refresh";
+        btn.textContent = "Refresh GPS";
+        btn.addEventListener("click", function () {
+          requestFreshGps();
+        });
+        mapStatusNote.appendChild(btn);
+      }
 
       function setGpsBusy(busy) {
         if (!mapGpsBtn) return;
@@ -17141,38 +19628,36 @@
         mapGpsBtn.style.cursor = busy ? "wait" : "";
       }
 
-      function applyGpsPosition(pos) {
-        var lat = pos.coords.latitude.toFixed(6);
-        var lng = pos.coords.longitude.toFixed(6);
-        var acc = Math.round(pos.coords.accuracy || 0);
+      function applyGpsCoords(lat, lng, acc, fromCache) {
         currentOrigin = lat + "," + lng;
         if (mapOriginInput) mapOriginInput.value = currentOrigin;
         activeMapMode = "directions";
         setGpsBusy(false);
         renderMapEmbed();
-        setStatus(
-          "Showing " + activeTravelMode + " route from your current location"
-          + (acc > 0 ? " (~" + acc + " m accuracy)." : ".")
-        );
+        var accTxt = acc > 0 ? " (~" + acc + " m accuracy)" : "";
+        if (fromCache) {
+          setStatusWithRefresh("Using saved " + activeTravelMode + " starting location" + accTxt + ".");
+        } else {
+          setStatusWithRefresh("Showing " + activeTravelMode + " route from your current location" + accTxt + ".");
+        }
       }
 
-      function handleGpsError(err, retried) {
+      function applyGpsPosition(pos) {
+        var lat = pos.coords.latitude.toFixed(6);
+        var lng = pos.coords.longitude.toFixed(6);
+        var acc = Math.round(pos.coords.accuracy || 0);
+        saveCachedGps(lat, lng, acc);
+        applyGpsCoords(lat, lng, acc, false);
+      }
+
+      function finishGpsError(err) {
         var code = err && typeof err.code === "number" ? err.code : 0;
         var msg = err && err.message ? String(err.message).toLowerCase() : "";
-        if (!retried && (code === 2 || code === 3)) {
-          setStatus("Refining your location...");
-          navigator.geolocation.getCurrentPosition(
-            applyGpsPosition,
-            function (fallbackErr) { handleGpsError(fallbackErr, true); },
-            { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }
-          );
-          return;
-        }
         setGpsBusy(false);
         if (code === 1 && (msg.indexOf("permissions policy") !== -1 || msg.indexOf("disabled in this document") !== -1)) {
           setStatus("This preview blocks GPS access. Open the app in a new tab, type your starting point, or tap Open in Google Maps.");
         } else if (code === 1) {
-          setStatus("Location permission is blocked. Allow location access in browser settings, type your starting point, or tap Open in Google Maps.");
+          setStatus("Location permission is blocked. Allow location access once in browser settings, type your starting point, or tap Open in Google Maps.");
         } else if (code === 2) {
           setStatus("Unable to detect your location right now. Check GPS/Wi-Fi, type your starting point, or tap Open in Google Maps.");
         } else if (code === 3) {
@@ -17182,19 +19667,50 @@
         }
       }
 
+      function handleGpsError(err, retried) {
+        var code = err && typeof err.code === "number" ? err.code : 0;
+        if (!retried && (code === 2 || code === 3) && navigator.permissions && navigator.permissions.query) {
+          navigator.permissions.query({ name: "geolocation" }).then(function (perm) {
+            if (perm && perm.state === "granted") {
+              setStatus("Refining your location...");
+              navigator.geolocation.getCurrentPosition(
+                applyGpsPosition,
+                function (fallbackErr) { finishGpsError(fallbackErr); },
+                { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }
+              );
+            } else {
+              finishGpsError(err);
+            }
+          }).catch(function () {
+            finishGpsError(err);
+          });
+          return;
+        }
+        finishGpsError(err);
+      }
+
+      function requestFreshGps() {
+        if (!navigator.geolocation) {
+          setStatus("Geolocation is not supported on this device. Please type your starting location.");
+          return;
+        }
+        setGpsBusy(true);
+        setStatus("Finding your current location...");
+        navigator.geolocation.getCurrentPosition(
+          applyGpsPosition,
+          function (err) { handleGpsError(err, false); },
+          { enableHighAccuracy: true, timeout: 9000, maximumAge: 300000 }
+        );
+      }
+
       if (mapGpsBtn) {
         mapGpsBtn.addEventListener("click", function () {
-          if (!navigator.geolocation) {
-            setStatus("Geolocation is not supported on this device. Please type your starting location.");
+          var cached = readCachedGps();
+          if (cached) {
+            applyGpsCoords(cached.lat, cached.lng, cached.acc || 0, true);
             return;
           }
-          setGpsBusy(true);
-          setStatus("Finding your current location...");
-          navigator.geolocation.getCurrentPosition(
-            applyGpsPosition,
-            function (err) { handleGpsError(err, false); },
-            { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
-          );
+          requestFreshGps();
         });
       }
 
