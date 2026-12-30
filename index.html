@@ -949,6 +949,45 @@
       cursor: default;
     }
 
+    .race-sound-btn {
+      width: max(24px, calc(30 * var(--u)));
+      height: max(24px, calc(30 * var(--u)));
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .1);
+      color: var(--arrow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .race-sound-btn:hover {
+      background: rgba(255, 255, 255, .18);
+      border-color: rgba(255, 225, 0, .42);
+    }
+
+    .race-sound-btn:active {
+      transform: scale(0.94);
+    }
+
+    .race-sound-btn.muted {
+      color: rgba(244, 246, 250, .45);
+      border-color: rgba(255, 255, 255, .14);
+    }
+
+    .race-sound-btn[hidden] {
+      display: none;
+    }
+
+    .race-sound-btn svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
     .panel-progress {
       position: absolute;
       left: 0;
@@ -1584,42 +1623,733 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1px;
       background: #eceef2;
-      border-top: 1px solid #eceef2;
-      border-bottom: 1px solid #eceef2;
+      border: 1px solid #eceef2;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* Modern Spec Filter Layout & Sidebar */
+    .catalog-layout {
+      width: 100%;
+      max-width: none;
+      padding: 0 clamp(20px, 3vw, 56px);
+      display: grid;
+      grid-template-columns: 292px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .catalog-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .catalog-layout .catalog-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 1319px) {
+      .catalog-layout .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (min-width: 1680px) {
-      .catalog-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+      .catalog-layout .catalog-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
     @media (min-width: 2160px) {
-      .catalog-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+      .catalog-layout .catalog-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
 
     @media (min-width: 2720px) {
-      .catalog-grid {
-        grid-template-columns: repeat(8, minmax(0, 1fr));
+      .catalog-layout .catalog-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
       }
+    }
+
+    .spec-filter-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 54;
+      background: rgba(15, 23, 42, 0.44);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .spec-filter-backdrop.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .spec-filter-panel {
+      position: sticky;
+      top: 18px;
+      max-height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      border: 1px solid #dbe2ec;
+      border-radius: 22px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    .spec-filter-head {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 18px 16px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(234, 88, 12, 0.34) 0%, rgba(234, 88, 12, 0) 58%),
+        linear-gradient(135deg, #0b1020 0%, #162038 62%, #1e182a 100%);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .spec-filter-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .spec-filter-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fb923c;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .spec-filter-title-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .spec-filter-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .spec-filter-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .spec-filter-subtitle {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.7);
+      letter-spacing: 0.01em;
+    }
+
+    .spec-filter-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 19px;
+      padding: 0 6px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45);
+    }
+
+    .spec-filter-count-badge[hidden] {
+      display: none;
+    }
+
+    .spec-filter-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .spec-filter-reset-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fed7aa;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      background: rgba(234, 88, 12, 0.16);
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .spec-filter-reset-link:hover {
+      color: #ffffff;
+      background: rgba(234, 88, 12, 0.34);
+      border-color: rgba(251, 146, 60, 0.65);
+    }
+
+    .spec-filter-reset-link[hidden] {
+      display: none;
+    }
+
+    .spec-filter-close {
+      display: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+
+    .spec-filter-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .spec-filter-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .spec-filter-body::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .spec-filter-body::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 99px;
+    }
+
+    .spec-section-card {
+      background: #ffffff;
+      border: 1px solid #e6ebf2;
+      border-radius: 14px;
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+    }
+
+    .spec-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spec-section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+    }
+
+    .spec-section-label svg {
+      width: 13px;
+      height: 13px;
+      color: #ea580c;
+      flex-shrink: 0;
+    }
+
+    .spec-section-hint {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #ea580c;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Segmented 3-up Network & Refresh Tiles */
+    .spec-seg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .spec-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 44px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #1e293b;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+    }
+
+    .spec-tile span.sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.02em;
+    }
+
+    .spec-tile:hover {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #9a3412;
+      transform: translateY(-1px);
+    }
+
+    .spec-tile:active {
+      transform: scale(0.96);
+    }
+
+    .spec-tile.active {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22), inset 0 -2px 0 #ea580c;
+    }
+
+    .spec-tile.active span.sub {
+      color: #fdba74;
+    }
+
+    /* Compact Chip Grids (Brand / RAM / Camera / Budget) */
+    .spec-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spec-chip-grid.cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .spec-chip-grid.cols-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .spec-chip-grid.cols-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .spec-pill-btn {
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 650;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+    }
+
+    .spec-pill-btn.compact {
+      padding: 0 2px;
+      font-size: 11px;
+    }
+
+    .spec-pill-btn:hover {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #c2410c;
+      transform: translateY(-1px);
+    }
+
+    .spec-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .spec-pill-btn.active {
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+      border-color: #ea580c;
+      color: #ffffff;
+      box-shadow: 0 4px 11px rgba(234, 88, 12, 0.3);
+    }
+
+    /* Price Range Slider */
+    .spec-range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .spec-range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .spec-range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #ea580c;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.38);
+      cursor: grab;
+      transition: transform 140ms ease;
+    }
+
+    .spec-range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+
+    .spec-range-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #ea580c;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.38);
+      cursor: grab;
+    }
+
+    .spec-price-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .spec-price-box {
+      display: flex;
+      align-items: stretch;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid #d7dee8;
+      background: #f8fafc;
+      overflow: hidden;
+      transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+    }
+
+    .spec-price-box:focus-within {
+      background: #ffffff;
+      border-color: #ea580c;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+    }
+
+    .spec-price-prefix {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 8px;
+      background: #eef2f7;
+      border-right: 1px solid #dde4ed;
+      color: #64748b;
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .spec-price-input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      padding: 0 8px;
+      color: #0f172a;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    /* Recessed Modern Selects */
+    .spec-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 32px 0 11px;
+      border-radius: 10px;
+      border: 1px solid #dce3ec;
+      background-color: #f8fafc;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23ea580c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 14px 14px;
+      color: #0f172a;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .spec-select:hover {
+      background-color: #ffffff;
+      border-color: #94a3b8;
+    }
+
+    .spec-select:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #ea580c;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+    }
+
+    .spec-filter-foot {
+      padding: 12px 14px 14px;
+      border-top: 1px solid #e6ebf2;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .spec-show-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #ea580c 135%);
+      color: #ffffff;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+      transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+    }
+
+    .spec-show-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(234, 88, 12, 0.28);
+    }
+
+    .spec-show-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .spec-filter-open-btn {
+      display: none;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid #0f172a;
+      background: #0f172a;
+      color: #ffffff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      transition: background 140ms ease, transform 120ms ease;
+    }
+
+    .spec-filter-open-btn:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .spec-filter-open-btn svg {
+      width: 15px;
+      height: 15px;
+      color: #fb923c;
+      flex-shrink: 0;
+    }
+
+    .spec-mobile-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .spec-mobile-badge[hidden] {
+      display: none;
+    }
+
+    .active-filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .active-filter-chips[hidden] {
+      display: none;
+    }
+
+    .active-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px 0 12px;
+      border-radius: 99px;
+      background: #0f172a;
+      border: 1px solid #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+
+    .active-chip:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+      transform: translateY(-1px);
+    }
+
+    .active-chip-clear {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ea580c;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 4px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+
+    .active-chip-clear:hover {
+      background: #ffedd5;
+    }
+
+    @media (max-width: 1079px) {
+      .catalog-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 20px;
+      }
+      .spec-filter-open-btn {
+        display: inline-flex;
+      }
+      .spec-filter-close {
+        display: inline-flex;
+      }
+      .spec-filter-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 55;
+        width: min(344px, 92vw);
+        max-height: 100dvh;
+        border-radius: 0 22px 22px 0;
+        box-shadow: 0 28px 68px rgba(15, 23, 42, 0.34);
+        transform: translateX(-104%);
+        transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .spec-filter-panel.open {
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .catalog-layout {
+        padding: 0 12px;
+      }
+      .catalog-layout .catalog-grid {
+        border-radius: 14px;
+      }
+    }
+
+    .card-micro-specs {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .catalog-card {
       position: relative;
       background: #ffffff;
-      padding: 36px 24px 34px;
+      padding: 34px 22px 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       width: 100%;
-      transition: background 180ms ease;
+      transition: background 180ms ease, box-shadow 200ms ease, transform 200ms ease;
     }
 
     .catalog-card:hover {
-      background: #fafbfc;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: inset 0 2px 0 #ea580c, 0 12px 28px rgba(15, 23, 42, 0.05);
+      z-index: 1;
     }
 
     .catalog-card:focus-visible {
@@ -1798,17 +2528,22 @@
     .branch-map-btn .map-hint-tag {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
       margin-left: 6px;
-      padding: 1px 7px;
-      border-radius: 5px;
+      padding: 3px 5px;
+      border-radius: 6px;
       background: #fff7ed;
       border: 1px solid #fed7aa;
       color: #c2410c;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
       vertical-align: middle;
+      line-height: 0;
+    }
+    .branch-map-btn .map-hint-tag svg {
+      width: 13px;
+      height: 13px;
+      margin: 0;
+      display: block;
+      color: inherit;
     }
     .branch-map-btn:hover .map-hint-tag {
       background: #ffedd5;
@@ -1838,8 +2573,12 @@
     }
 
     /* Store Location & Directions Google Maps Modal */
+    #map-modal {
+      z-index: 60;
+    }
     .map-modal-card {
       width: min(100%, 780px);
+      max-height: min(92vh, 780px);
       padding: 22px 24px 20px;
       display: flex;
       flex-direction: column;
@@ -1960,6 +2699,109 @@
       height: 100%;
       border: 0;
       display: block;
+      opacity: 0;
+      transition: opacity 320ms ease;
+    }
+    .map-frame-wrap iframe.is-loaded {
+      opacity: 1;
+    }
+    .map-loading-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      background-color: #f1f5f9;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 36px 36px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 280ms ease, visibility 280ms ease;
+      pointer-events: none;
+    }
+    .map-loading-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0) 20%,
+        rgba(255, 255, 255, 0.62) 50%,
+        rgba(255, 255, 255, 0) 80%
+      );
+      transform: translateX(-100%);
+      animation: mapShimmer 1.6s ease-in-out infinite;
+    }
+    .map-loading-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .map-loader-pin-wrap {
+      position: relative;
+      z-index: 1;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+    }
+    .map-loader-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 2px solid rgba(234, 88, 12, 0.35);
+      background: rgba(234, 88, 12, 0.08);
+      animation: mapPulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .map-loader-pin {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      color: #ea580c;
+      filter: drop-shadow(0 6px 10px rgba(234, 88, 12, 0.25));
+      animation: mapPinFloat 1.5s ease-in-out infinite;
+    }
+    .map-loader-text {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 6px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    @keyframes mapShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes mapPulse {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    @keyframes mapPinFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .map-loading-overlay::before,
+      .map-loader-ring,
+      .map-loader-pin {
+        animation: none;
+      }
+      .map-frame-wrap iframe,
+      .map-loading-overlay {
+        transition-duration: 0.01ms;
+      }
     }
     .map-fallback {
       position: absolute;
@@ -3601,6 +4443,8 @@
       align-items: center;
       justify-content: center;
       line-height: 1;
+      transform-origin: center;
+      will-change: transform;
     }
     .catalog-cart-btn .cart-badge[hidden] {
       display: none;
@@ -3760,33 +4604,68 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transform-origin: center;
+      will-change: transform;
     }
     .floating-cart-total {
       color: #fed7aa;
       font-size: 12.5px;
       font-weight: 600;
     }
+    #menu-cart-count {
+      display: inline-block;
+      transform-origin: center;
+      will-change: transform;
+    }
 
     @keyframes cartBadgeBounce {
-      0% { transform: scale(1); }
-      30% { transform: scale(1.38); }
-      55% { transform: scale(0.9); }
-      78% { transform: scale(1.14); }
-      100% { transform: scale(1); }
+      0%   { transform: scale(0.78) translateY(1px); }
+      18%  { transform: scale(1.44) translateY(-3px); }
+      34%  { transform: scale(0.86) translateY(1px); }
+      50%  { transform: scale(1.18) translateY(-1.5px); }
+      66%  { transform: scale(0.94) translateY(0.5px); }
+      82%  { transform: scale(1.06) translateY(-0.5px); }
+      92%  { transform: scale(0.99) translateY(0); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    @keyframes cartBadgeRing {
+      0%   { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.5); }
+      60%  { box-shadow: 0 0 0 7px rgba(234, 88, 12, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
+    }
+    @keyframes cartBtnSpring {
+      0%   { transform: scale(1) translateY(0); }
+      20%  { transform: scale(1.06) translateY(-2px); }
+      40%  { transform: scale(0.97) translateY(1px); }
+      62%  { transform: scale(1.025) translateY(-0.5px); }
+      82%  { transform: scale(0.995) translateY(0); }
+      100% { transform: scale(1) translateY(0); }
     }
     @keyframes floatingCartBounce {
-      0% { transform: translateY(0) scale(1); }
-      28% { transform: translateY(-4px) scale(1.09); }
-      54% { transform: translateY(0) scale(0.96); }
-      76% { transform: translateY(-1px) scale(1.03); }
+      0%   { transform: translateY(0) scale(1); }
+      20%  { transform: translateY(-5px) scale(1.08); }
+      38%  { transform: translateY(1px) scale(0.96); }
+      56%  { transform: translateY(-2.5px) scale(1.03); }
+      74%  { transform: translateY(0.5px) scale(0.99); }
+      88%  { transform: translateY(-0.5px) scale(1.01); }
       100% { transform: translateY(0) scale(1); }
     }
-    .cart-badge.cart-bounce,
+    .hero-cart-btn .cart-badge.cart-bounce,
+    #menu-cart-count.cart-bounce {
+      animation: cartBadgeBounce 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .catalog-cart-btn .cart-badge.cart-bounce,
     .floating-cart-count.cart-bounce {
-      animation: cartBadgeBounce 460ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation:
+        cartBadgeBounce 680ms cubic-bezier(0.22, 1, 0.36, 1),
+        cartBadgeRing 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-cart-btn.cart-bounce,
+    .catalog-cart-btn.cart-bounce {
+      animation: cartBtnSpring 560ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .floating-cart-btn.visible.cart-bounce {
-      animation: floatingCartBounce 480ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: floatingCartBounce 640ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Toast feedback */
@@ -4456,6 +5335,9 @@
         transition: none !important;
       }
       .cart-badge.cart-bounce,
+      #menu-cart-count.cart-bounce,
+      .hero-cart-btn.cart-bounce,
+      .catalog-cart-btn.cart-bounce,
       .floating-cart-count.cart-bounce,
       .floating-cart-btn.visible.cart-bounce {
         animation: none !important;
@@ -5811,7 +6693,7 @@
       <div class="hud-card hud-gauge-wrap">
         <div class="hud-label" style="width:100%">
           <span>Frame Rate</span>
-          <span>120 Hz</span>
+          <span id="hud-refresh-label">120 Hz 1.5K</span>
         </div>
         <svg class="hud-arc" viewBox="0 0 180 108" fill="none">
           <path d="M22 94 A68 68 0 0 1 158 94" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round" />
@@ -5823,10 +6705,10 @@
 
       <div class="hud-card">
         <div class="hud-label">
-          <span>CPU Clock</span>
-          <span id="hud-temp-val">33.8 °C</span>
+          <span id="hud-chip-label">CPU · D7200-Ultra</span>
+          <span id="hud-temp-val">32.4 °C</span>
         </div>
-        <div class="hud-value"><span id="hud-cpu-val">1.80</span><span class="hud-unit">GHz</span></div>
+        <div class="hud-value"><span id="hud-cpu-val">1.00</span><span class="hud-unit">GHz</span></div>
         <svg class="hud-spark" viewBox="0 0 200 36" preserveAspectRatio="none" fill="none">
           <polyline id="hud-spark-line" points="0,32 200,32" stroke="#ffe100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -5836,7 +6718,7 @@
     <aside class="hud-side hud-right" id="hud-right" aria-hidden="true" hidden>
       <div class="hud-card hud-gauge-wrap">
         <div class="hud-label" style="width:100%">
-          <span>Read Speed</span>
+          <span id="hud-storage-label">UFS 3.1 Read</span>
           <span class="hud-stage-text" id="hud-stage-label">Ready</span>
         </div>
         <svg class="hud-arc" viewBox="0 0 180 108" fill="none">
@@ -5850,11 +6732,15 @@
       <div class="hud-card">
         <div class="hud-label">
           <span>Frame Time</span>
-          <span id="hud-ping-val">4 ms ping</span>
+          <span id="hud-ping-val">12 ms · 5G</span>
         </div>
         <div class="hud-value"><span id="hud-ft-val">--</span><span class="hud-unit">ms</span></div>
         <div class="hud-bar-track">
           <div class="hud-bar-fill" id="hud-load-bar"></div>
+        </div>
+        <div class="hud-finish-row">
+          <span>GPU</span>
+          <strong id="hud-gpu-name">Mali-G610 MC4</strong>
         </div>
         <div class="hud-finish-row">
           <span>Device</span>
@@ -5874,11 +6760,11 @@
         <strong id="hud-c-fps">0</strong>
       </div>
       <div class="hud-compact-item">
-        <span>CPU</span>
-        <strong id="hud-c-cpu">1.80 GHz</strong>
+        <span id="hud-c-cpu-label">CPU</span>
+        <strong id="hud-c-cpu">1.00 GHz</strong>
       </div>
       <div class="hud-compact-item">
-        <span>Read</span>
+        <span id="hud-c-io-label">UFS 3.1</span>
         <strong id="hud-c-io">0 MB/s</strong>
       </div>
     </div>
@@ -5888,6 +6774,13 @@
       <div class="panel-head">
         <h2 id="specs-title">Xiaomi · Redmi Note 13 Pro+ 5G</h2>
         <div class="panel-actions">
+          <button type="button" class="race-sound-btn" id="race-sound-btn" aria-pressed="true" aria-label="Toggle Racing Mode sound" title="Sound On" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
           <button type="button" class="race-run-btn" id="race-run-btn" hidden>Start Test</button>
           <button type="button" class="race-toggle-btn" id="race-toggle-btn" aria-pressed="false" aria-label="Toggle Racing Mode">
             <span class="race-switch" aria-hidden="true"></span>
@@ -5969,18 +6862,8 @@
             <path d="M10 11.5V2.8a8.7 8.7 0 1 1-6.6 3z" />
           </svg>
           <dl>
-            <dt>Peak FPS</dt>
+            <dt id="tm-fps-label">Peak FPS</dt>
             <dd id="tm-fps">0 fps</dd>
-          </dl>
-        </li>
-        <li class="spec">
-          <svg class="spec-icon" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="10" cy="11" r="8" />
-            <path d="M10 6.5V11l3 2" />
-          </svg>
-          <dl>
-            <dt>Frame Time</dt>
-            <dd id="tm-ft">-- ms</dd>
           </dl>
         </li>
         <li class="spec">
@@ -5989,8 +6872,19 @@
             <path d="M8 2.5v3M12 2.5v3M8 16.5v3M12 16.5v3M1.5 9h3M1.5 13h3M15.5 9h3M15.5 13h3" />
           </svg>
           <dl>
-            <dt>CPU Clock</dt>
-            <dd id="tm-cpu">1.80 GHz</dd>
+            <dt id="tm-cpu-label">D7200-Ultra</dt>
+            <dd id="tm-cpu">1.00 GHz</dd>
+          </dl>
+        </li>
+        <li class="spec">
+          <svg class="spec-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="11" cy="5.5" rx="7" ry="2.8" />
+            <path d="M4 5.5v11c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-11" />
+            <path d="M4 11c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8" />
+          </svg>
+          <dl>
+            <dt id="tm-io-label">UFS 3.1 Read</dt>
+            <dd id="tm-io">0 MB/s</dd>
           </dl>
         </li>
         <li class="spec">
@@ -5998,8 +6892,8 @@
             <path d="M7.2 2h7.3l-2.4 6.6h5.2L6.8 20.4l2.1-7.8H3.3z" />
           </svg>
           <dl>
-            <dt>Read Speed</dt>
-            <dd id="tm-io">0 MB/s</dd>
+            <dt>Charging</dt>
+            <dd id="tm-charge">120W HyperCharge</dd>
           </dl>
         </li>
         <li class="spec">
@@ -6008,7 +6902,7 @@
           </svg>
           <dl>
             <dt>Thermals</dt>
-            <dd id="tm-temp">33.8 °C</dd>
+            <dd id="tm-temp">32.4 °C</dd>
           </dl>
         </li>
         <li class="spec">
@@ -6016,8 +6910,8 @@
             <path d="M2 12h4l2.5-6 3 12 2.5-6H18" />
           </svg>
           <dl>
-            <dt>Latency</dt>
-            <dd id="tm-ping">4 ms</dd>
+            <dt id="tm-ping-label">5G Latency</dt>
+            <dd id="tm-ping">12 ms</dd>
           </dl>
         </li>
       </ul>
@@ -6068,6 +6962,15 @@
         </button>
       </div>
       <div class="catalog-toolbar-right">
+        <button type="button" class="spec-filter-open-btn" id="spec-filter-open-btn" aria-expanded="false" aria-controls="spec-filter-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="7" y1="12" x2="17" y2="12" />
+            <line x1="10" y1="18" x2="14" y2="18" />
+          </svg>
+          <span>Filter</span>
+          <span class="spec-mobile-badge" id="spec-mobile-badge" hidden>0</span>
+        </button>
         <span class="catalog-count" id="catalog-count" aria-live="polite"></span>
         <button type="button" class="catalog-cart-btn" id="catalog-cart-btn" aria-label="Open shopping cart">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -6080,7 +6983,276 @@
         </button>
       </div>
     </div>
-    <div class="catalog-grid" id="catalog-grid"></div>
+
+    <div class="spec-filter-backdrop" id="spec-filter-backdrop" aria-hidden="true"></div>
+    <div class="catalog-layout">
+      <aside class="spec-filter-panel" id="spec-filter-panel" aria-label="Advanced phone specification filters">
+        <div class="spec-filter-head">
+          <div class="spec-filter-title-wrap">
+            <span class="spec-filter-emblem" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <circle cx="9" cy="6" r="2" fill="currentColor" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <circle cx="15" cy="12" r="2" fill="currentColor" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+                <circle cx="11" cy="18" r="2" fill="currentColor" />
+              </svg>
+            </span>
+            <div class="spec-filter-title-stack">
+              <div class="spec-filter-title-row">
+                <span class="spec-filter-title">Smart Filter</span>
+                <span class="spec-filter-count-badge" id="spec-filter-count-badge" hidden>0</span>
+              </div>
+              <span class="spec-filter-subtitle">Find by exact hardware specs</span>
+            </div>
+          </div>
+          <div class="spec-filter-head-actions">
+            <button type="button" class="spec-filter-reset-link" id="spec-filter-reset-btn" hidden>Reset</button>
+            <button type="button" class="spec-filter-close" id="spec-filter-close-btn" aria-label="Close filters">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="spec-filter-body">
+          <!-- Connectivity -->
+          <div class="spec-section-card">
+            <div class="spec-section-head">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                  <line x1="12" y1="20" x2="12.01" y2="20" />
+                </svg>
+                Connectivity
+              </span>
+            </div>
+            <div class="spec-seg-grid" role="group" aria-label="Network filters">
+              <button type="button" class="spec-tile" data-quick-net="5G">5G<span class="sub">Ultra Fast</span></button>
+              <button type="button" class="spec-tile" data-quick-net="4G">4G<span class="sub">LTE Dual</span></button>
+              <button type="button" class="spec-tile" data-quick-net="Wi-Fi">Wi-Fi<span class="sub">Tab / Mac</span></button>
+            </div>
+          </div>
+
+          <!-- Refresh Rate -->
+          <div class="spec-section-card">
+            <div class="spec-section-head">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+                Refresh Rate
+              </span>
+            </div>
+            <div class="spec-seg-grid" role="group" aria-label="Refresh rate filters">
+              <button type="button" class="spec-tile" data-quick-hz="90">90 Hz<span class="sub">Smooth</span></button>
+              <button type="button" class="spec-tile" data-quick-hz="120">120 Hz<span class="sub">Pro</span></button>
+              <button type="button" class="spec-tile" data-quick-hz="144">144 Hz<span class="sub">Gaming</span></button>
+            </div>
+          </div>
+
+          <!-- Brand Chips -->
+          <div class="spec-section-card">
+            <div class="spec-section-head">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                  <line x1="7" y1="7" x2="7.01" y2="7" />
+                </svg>
+                Brand
+              </span>
+            </div>
+            <div class="spec-chip-grid" id="sf-brand-chips" role="group" aria-label="Brand filter chips"></div>
+          </div>
+
+          <!-- Budget / MMK Price Slider -->
+          <div class="spec-section-card">
+            <div class="spec-section-head">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                Budget (MMK)
+              </span>
+              <span class="spec-section-hint" id="sf-price-hint">Any Price</span>
+            </div>
+            <div class="spec-chip-grid" id="sf-budget-chips" role="group" aria-label="Quick MMK budget ranges">
+              <button type="button" class="spec-pill-btn" data-price-preset="0-600000">&lt; 6 Lakh</button>
+              <button type="button" class="spec-pill-btn" data-price-preset="600000-1000000">6–10L</button>
+              <button type="button" class="spec-pill-btn" data-price-preset="1000000-2500000">10–25L</button>
+              <button type="button" class="spec-pill-btn" data-price-preset="2500000-5000000">25–50L</button>
+              <button type="button" class="spec-pill-btn" data-price-preset="5000000-">50L+</button>
+            </div>
+            <div class="spec-range-wrap">
+              <input type="range" class="spec-range-slider" id="sf-price-slider" min="400000" max="10000000" step="100000" value="10000000" aria-label="Maximum price slider in Kyat" />
+              <div class="spec-price-row">
+                <div class="spec-price-box">
+                  <span class="spec-price-prefix">From</span>
+                  <input type="number" min="0" step="50000" inputmode="numeric" class="spec-price-input" id="sf-price-min" placeholder="0" aria-label="Minimum price in Kyat" />
+                </div>
+                <div class="spec-price-box">
+                  <span class="spec-price-prefix">To</span>
+                  <input type="number" min="0" step="50000" inputmode="numeric" class="spec-price-input" id="sf-price-max" placeholder="Any" aria-label="Maximum price in Kyat" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RAM Capacity -->
+          <div class="spec-section-card">
+            <div class="spec-section-head">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                </svg>
+                RAM Memory
+              </span>
+            </div>
+            <div class="spec-chip-grid cols-5" id="sf-ram-chips" role="group" aria-label="RAM filter chips"></div>
+          </div>
+
+          <!-- ROM Storage -->
+          <div class="spec-section-card">
+            <div class="spec-section-head">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="8" ry="3" />
+                  <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                  <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                </svg>
+                ROM Storage
+              </span>
+            </div>
+            <div class="spec-chip-grid cols-4" id="sf-rom-chips" role="group" aria-label="ROM storage filter chips"></div>
+          </div>
+
+          <!-- Camera -->
+          <div class="spec-section-card">
+            <div class="spec-section-head">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+                Rear Camera
+              </span>
+            </div>
+            <div class="spec-chip-grid" id="sf-camera-chips" role="group" aria-label="Rear camera filter chips">
+              <button type="button" class="spec-pill-btn" data-cam-chip="200">200 MP</button>
+              <button type="button" class="spec-pill-btn" data-cam-chip="108">108 MP</button>
+              <button type="button" class="spec-pill-btn" data-cam-chip="50">50 MP</button>
+              <button type="button" class="spec-pill-btn" data-cam-chip="48">48 MP</button>
+              <button type="button" class="spec-pill-btn" data-cam-chip="12">12–13 MP</button>
+            </div>
+          </div>
+
+          <!-- Battery & Charging -->
+          <div class="spec-section-card">
+            <div class="spec-section-head">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="7" width="16" height="10" rx="2" />
+                  <line x1="22" y1="11" x2="22" y2="13" />
+                </svg>
+                Battery
+              </span>
+            </div>
+            <div class="spec-chip-grid cols-2" id="sf-battery-chips" role="group" aria-label="Battery filter chips">
+              <button type="button" class="spec-pill-btn" data-bat-chip="under5000">&lt; 5,000 mAh</button>
+              <button type="button" class="spec-pill-btn" data-bat-chip="5000-5499">5,000–5,499</button>
+              <button type="button" class="spec-pill-btn" data-bat-chip="5500-6499">5,500–6,499</button>
+              <button type="button" class="spec-pill-btn" data-bat-chip="6500plus">6,500+ mAh</button>
+            </div>
+            <div class="spec-section-head" style="margin-top:4px;">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                Charging Speed
+              </span>
+            </div>
+            <div class="spec-seg-grid" id="sf-charging-chips" role="group" aria-label="Charging filter chips">
+              <button type="button" class="spec-tile" data-chg-chip="standard">≤ 33W<span class="sub">Fast</span></button>
+              <button type="button" class="spec-tile" data-chg-chip="turbo">45–67W<span class="sub">Turbo</span></button>
+              <button type="button" class="spec-tile" data-chg-chip="ultra">80–120W<span class="sub">Ultra</span></button>
+            </div>
+          </div>
+
+          <!-- Display, Chipset & Sort -->
+          <div class="spec-section-card">
+            <div class="spec-section-head">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+                Display Size
+              </span>
+            </div>
+            <select class="spec-select" id="sf-display">
+              <option value="">Any Display Size</option>
+              <option value="compact">6.1" – 6.4" Compact</option>
+              <option value="standard">6.5" – 6.7" Standard</option>
+              <option value="large">6.74"+ Large Phones</option>
+              <option value="tablet">11" – 13" Tablets</option>
+              <option value="laptop">13"+ Laptops</option>
+            </select>
+
+            <div class="spec-section-head" style="margin-top:4px;">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" />
+                  <line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" />
+                </svg>
+                Chipset
+              </span>
+            </div>
+            <select class="spec-select" id="sf-chipset">
+              <option value="">Any Chipset</option>
+            </select>
+
+            <div class="spec-section-head" style="margin-top:4px;">
+              <span class="spec-section-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="9" x2="20" y2="9" />
+                  <line x1="4" y1="15" x2="14" y2="15" />
+                </svg>
+                Sort Results
+              </span>
+            </div>
+            <select class="spec-select" id="sf-sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="battery-desc">Battery: High to Low</option>
+              <option value="ram-desc">RAM: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="spec-filter-foot">
+          <button type="button" class="spec-show-btn" id="spec-show-btn">
+            <span>Show All Phones</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="catalog-main">
+        <div class="active-filter-chips" id="active-filter-chips" hidden aria-live="polite"></div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </div>
 
     <!-- Dedicated Official Accessories Section -->
     <div class="acc-section" id="accessories-section" aria-labelledby="acc-section-title">
@@ -6272,7 +7444,7 @@
                 <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <span>No.40, Kyar Kwet Thit Road <span class="map-hint-tag">Map &amp; Route</span></span>
+              <span>No.40, Kyar Kwet Thit Road <span class="map-hint-tag" aria-hidden="true" title="Open Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" /><line x1="8" y1="2" x2="8" y2="18" /><line x1="16" y1="6" x2="16" y2="22" /></svg></span></span>
             </button>
           </div>
           <div class="footer-branch-line">
@@ -6295,7 +7467,7 @@
                 <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့ <span class="map-hint-tag">Map &amp; Route</span></span>
+              <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့ <span class="map-hint-tag" aria-hidden="true" title="Open Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" /><line x1="8" y1="2" x2="8" y2="18" /><line x1="16" y1="6" x2="16" y2="22" /></svg></span></span>
             </button>
           </div>
           <div class="footer-branch-line">
@@ -6551,7 +7723,7 @@
               <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            <span>No.40, Kyar Kwet Thit Road <span class="map-hint-tag">Map</span></span>
+            <span>No.40, Kyar Kwet Thit Road <span class="map-hint-tag" aria-hidden="true" title="Open Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" /><line x1="8" y1="2" x2="8" y2="18" /><line x1="16" y1="6" x2="16" y2="22" /></svg></span></span>
           </button>
           <span aria-hidden="true">·</span>
           <a class="store-meta-phone" href="tel:09974080444">
@@ -6569,7 +7741,7 @@
               <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့ <span class="map-hint-tag">Map</span></span>
+            <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့ <span class="map-hint-tag" aria-hidden="true" title="Open Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" /><line x1="8" y1="2" x2="8" y2="18" /><line x1="16" y1="6" x2="16" y2="22" /></svg></span></span>
           </button>
           <span>(Closes 7 PM)</span>
         </span>
@@ -6839,7 +8011,24 @@
           chargingShort: "120W HyperCharge",
           charging: "120W HyperCharge",
           build: "IP68 · 3D Curved Glass",
-          network: "5G Dual SIM · HyperOS"
+          network: "5G Dual SIM · HyperOS",
+          telemetry: {
+            chipShort: "D7200-Ultra",
+            gpuShort: "Mali-G610 MC4",
+            refreshHz: 120,
+            refreshLabel: "120 Hz 1.5K",
+            baseGhz: 1.00,
+            peakGhz: 2.80,
+            storageType: "UFS 3.1",
+            ioMax: 2100,
+            ioScale: 2400,
+            tempIdle: 32.4,
+            tempPeak: 39.6,
+            networkShort: "5G",
+            pingBase: 12,
+            chargingLabel: "120W HyperCharge",
+            rootHz: 293.66
+          }
         },
         {
           catalogId: "note13-pro-5g",
@@ -6867,7 +8056,24 @@
           chargingShort: "67W Turbo",
           charging: "67W Turbo Charging",
           build: "IP54 · Gorilla Glass Victus",
-          network: "5G Dual SIM · HyperOS"
+          network: "5G Dual SIM · HyperOS",
+          telemetry: {
+            chipShort: "SD 7s Gen 2",
+            gpuShort: "Adreno 710",
+            refreshHz: 120,
+            refreshLabel: "120 Hz 1.5K",
+            baseGhz: 0.96,
+            peakGhz: 2.40,
+            storageType: "UFS 2.2",
+            ioMax: 1020,
+            ioScale: 2400,
+            tempIdle: 32.0,
+            tempPeak: 38.8,
+            networkShort: "5G",
+            pingBase: 14,
+            chargingLabel: "67W Turbo",
+            rootHz: 261.63
+          }
         },
         {
           catalogId: "note13-pro",
@@ -6895,7 +8101,24 @@
           chargingShort: "67W Turbo",
           charging: "67W Turbo Charging",
           build: "IP54 · Gorilla Glass 5",
-          network: "4G LTE Dual SIM · HyperOS"
+          network: "4G LTE Dual SIM · HyperOS",
+          telemetry: {
+            chipShort: "Helio G99-U",
+            gpuShort: "Mali-G57 MC2",
+            refreshHz: 120,
+            refreshLabel: "120 Hz FHD+",
+            baseGhz: 0.90,
+            peakGhz: 2.20,
+            storageType: "UFS 2.2",
+            ioMax: 980,
+            ioScale: 2400,
+            tempIdle: 31.6,
+            tempPeak: 38.2,
+            networkShort: "4G LTE",
+            pingBase: 28,
+            chargingLabel: "67W Turbo",
+            rootHz: 220.00
+          }
         },
         {
           catalogId: "note13-5g",
@@ -6923,7 +8146,24 @@
           chargingShort: "33W Fast",
           charging: "33W Fast Charging",
           build: "IP54 · Gorilla Glass 5",
-          network: "5G Dual SIM · HyperOS"
+          network: "5G Dual SIM · HyperOS",
+          telemetry: {
+            chipShort: "Dimensity 6080",
+            gpuShort: "Mali-G57 MC2",
+            refreshHz: 120,
+            refreshLabel: "120 Hz FHD+",
+            baseGhz: 0.92,
+            peakGhz: 2.40,
+            storageType: "UFS 2.2",
+            ioMax: 950,
+            ioScale: 2400,
+            tempIdle: 31.2,
+            tempPeak: 37.4,
+            networkShort: "5G",
+            pingBase: 18,
+            chargingLabel: "33W Fast",
+            rootHz: 246.94
+          }
         }
       ];
 
@@ -6992,10 +8232,14 @@
       var telemetryList = document.getElementById("telemetry-list");
       var raceToggleBtn = document.getElementById("race-toggle-btn");
       var raceRunBtn = document.getElementById("race-run-btn");
+      var raceSoundBtn = document.getElementById("race-sound-btn");
       var panelProgress = document.getElementById("panel-progress");
       var hudLeft = document.getElementById("hud-left");
       var hudRight = document.getElementById("hud-right");
       var hudCompact = document.getElementById("hud-compact");
+      var hudRefreshLabel = document.getElementById("hud-refresh-label");
+      var hudChipLabel = document.getElementById("hud-chip-label");
+      var hudStorageLabel = document.getElementById("hud-storage-label");
       var hudFpsArc = document.getElementById("hud-fps-arc");
       var hudFpsVal = document.getElementById("hud-fps-val");
       var hudCpuVal = document.getElementById("hud-cpu-val");
@@ -7007,17 +8251,26 @@
       var hudFtVal = document.getElementById("hud-ft-val");
       var hudPingVal = document.getElementById("hud-ping-val");
       var hudLoadBar = document.getElementById("hud-load-bar");
+      var hudGpuName = document.getElementById("hud-gpu-name");
       var hudFinishName = document.getElementById("hud-finish-name");
       var hudCStage = document.getElementById("hud-c-stage");
       var hudCFps = document.getElementById("hud-c-fps");
+      var hudCCpuLabel = document.getElementById("hud-c-cpu-label");
       var hudCCpu = document.getElementById("hud-c-cpu");
+      var hudCIoLabel = document.getElementById("hud-c-io-label");
       var hudCIo = document.getElementById("hud-c-io");
+      var tmFpsLabel = document.getElementById("tm-fps-label");
       var tmFps = document.getElementById("tm-fps");
-      var tmFt = document.getElementById("tm-ft");
+      var tmCpuLabel = document.getElementById("tm-cpu-label");
       var tmCpu = document.getElementById("tm-cpu");
+      var tmIoLabel = document.getElementById("tm-io-label");
       var tmIo = document.getElementById("tm-io");
+      var tmCharge = document.getElementById("tm-charge");
       var tmTemp = document.getElementById("tm-temp");
+      var tmPingLabel = document.getElementById("tm-ping-label");
       var tmPing = document.getElementById("tm-ping");
+      var raceSoundEnabled = true;
+      var raceAmbience = null;
 
       /* --- Helpers --- */
       function clamp(v, lo, hi) {
@@ -8064,36 +9317,205 @@
         } catch (e) {}
       }
 
-      function playEngineRoar() {
+      function getSlideTelemetry(slide) {
+        return (slide && slide.telemetry) ? slide.telemetry : {
+          chipShort: "Octa-core",
+          gpuShort: "Integrated GPU",
+          refreshHz: 120,
+          refreshLabel: "120 Hz AMOLED",
+          baseGhz: 1.00,
+          peakGhz: 2.40,
+          storageType: "UFS 2.2",
+          ioMax: 1000,
+          ioScale: 2400,
+          tempIdle: 32.0,
+          tempPeak: 38.5,
+          networkShort: "5G",
+          pingBase: 16,
+          chargingLabel: "Fast Charging",
+          rootHz: 261.63
+        };
+      }
+
+      function stopRaceAmbience() {
+        if (!raceAmbience) return;
+        var nodes = raceAmbience;
+        raceAmbience = null;
+        try {
+          var ctx = getAudioContext();
+          if (ctx) {
+            var now = ctx.currentTime;
+            nodes.masterGain.gain.cancelScheduledValues(now);
+            nodes.masterGain.gain.setTargetAtTime(0.0001, now, 0.14);
+          }
+          setTimeout(function () {
+            try { nodes.oscA.stop(); } catch (e) {}
+            try { nodes.oscB.stop(); } catch (e) {}
+            try { nodes.lfo.stop(); } catch (e) {}
+          }, 520);
+        } catch (e) {}
+      }
+
+      function startRaceAmbience(slide) {
+        if (!raceSoundEnabled) return;
         try {
           var ctx = getAudioContext();
           if (!ctx) return;
+          var tel = getSlideTelemetry(slide);
+          var root = tel.rootHz || 261.63;
+          if (raceAmbience) {
+            updateRaceAmbience(slide, raceRunning ? 0.65 : 0.15);
+            return;
+          }
           var now = ctx.currentTime;
-
-          var osc = ctx.createOscillator();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(80, now);
-          osc.frequency.exponentialRampToValueAtTime(180, now + 0.35);
-          osc.frequency.exponentialRampToValueAtTime(110, now + 0.7);
-
+          var oscA = ctx.createOscillator();
+          var oscB = ctx.createOscillator();
+          var lfo = ctx.createOscillator();
+          var lfoGain = ctx.createGain();
           var filter = ctx.createBiquadFilter();
+          var masterGain = ctx.createGain();
+
+          oscA.type = "sine";
+          oscA.frequency.setValueAtTime(root * 0.5, now);
+          oscB.type = "triangle";
+          oscB.frequency.setValueAtTime(root * 0.75, now);
+
+          lfo.type = "sine";
+          lfo.frequency.setValueAtTime(0.32, now);
+          lfoGain.gain.setValueAtTime(70, now);
+
           filter.type = "lowpass";
-          filter.frequency.setValueAtTime(320, now);
-          filter.frequency.exponentialRampToValueAtTime(950, now + 0.35);
-          filter.frequency.exponentialRampToValueAtTime(400, now + 0.7);
+          filter.frequency.setValueAtTime(290, now);
+          filter.Q.setValueAtTime(1.8, now);
 
-          var gain = ctx.createGain();
-          gain.gain.setValueAtTime(0.01, now);
-          gain.gain.linearRampToValueAtTime(0.32, now + 0.15);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+          masterGain.gain.setValueAtTime(0.0001, now);
+          masterGain.gain.linearRampToValueAtTime(0.042, now + 0.45);
 
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(ctx.destination);
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+          oscA.connect(filter);
+          oscB.connect(filter);
+          filter.connect(masterGain);
+          masterGain.connect(ctx.destination);
 
-          osc.start(now);
-          osc.stop(now + 0.75);
+          oscA.start(now);
+          oscB.start(now);
+          lfo.start(now);
+
+          raceAmbience = {
+            oscA: oscA,
+            oscB: oscB,
+            lfo: lfo,
+            filter: filter,
+            masterGain: masterGain
+          };
         } catch (e) {}
+      }
+
+      function updateRaceAmbience(slide, intensity) {
+        if (!raceAmbience || !raceSoundEnabled) return;
+        try {
+          var ctx = getAudioContext();
+          if (!ctx) return;
+          var tel = getSlideTelemetry(slide);
+          var root = tel.rootHz || 261.63;
+          var lvl = clamp(intensity || 0, 0, 1);
+          var now = ctx.currentTime;
+          raceAmbience.oscA.frequency.setTargetAtTime(root * 0.5 * (1 + lvl * 0.08), now, 0.18);
+          raceAmbience.oscB.frequency.setTargetAtTime(root * 0.75 * (1 + lvl * 0.12), now, 0.18);
+          raceAmbience.filter.frequency.setTargetAtTime(280 + lvl * 560, now, 0.18);
+          raceAmbience.masterGain.gain.setTargetAtTime(0.036 + lvl * 0.026, now, 0.18);
+        } catch (e) {}
+      }
+
+      function playTechStartupChime(slide) {
+        if (!raceSoundEnabled) return;
+        try {
+          var ctx = getAudioContext();
+          if (!ctx) return;
+          var tel = getSlideTelemetry(slide);
+          var root = tel.rootHz || 261.63;
+          var now = ctx.currentTime;
+          var freqs = [root, root * 1.25, root * 1.5, root * 2];
+
+          for (var i = 0; i < freqs.length; i++) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            var t0 = now + i * 0.055;
+            osc.type = i % 2 === 0 ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(freqs[i], t0);
+            osc.frequency.exponentialRampToValueAtTime(freqs[i] * 1.015, t0 + 0.36);
+
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(0.065 / (1 + i * 0.25), t0 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.48);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.5);
+          }
+
+          /* Soft digital shimmer sweep */
+          var sweep = ctx.createOscillator();
+          var sweepGain = ctx.createGain();
+          var sweepFilter = ctx.createBiquadFilter();
+          sweep.type = "sine";
+          sweep.frequency.setValueAtTime(root * 0.5, now);
+          sweep.frequency.exponentialRampToValueAtTime(root * 2.5, now + 0.38);
+          sweepFilter.type = "bandpass";
+          sweepFilter.frequency.setValueAtTime(root * 2, now);
+          sweepFilter.Q.setValueAtTime(2.5, now);
+          sweepGain.gain.setValueAtTime(0.0001, now);
+          sweepGain.gain.linearRampToValueAtTime(0.045, now + 0.12);
+          sweepGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.46);
+          sweep.connect(sweepFilter);
+          sweepFilter.connect(sweepGain);
+          sweepGain.connect(ctx.destination);
+          sweep.start(now);
+          sweep.stop(now + 0.48);
+        } catch (e) {}
+      }
+
+      function playTestCompleteChime(slide) {
+        if (!raceSoundEnabled) return;
+        try {
+          var ctx = getAudioContext();
+          if (!ctx) return;
+          var tel = getSlideTelemetry(slide);
+          var root = tel.rootHz || 261.63;
+          var now = ctx.currentTime;
+          var notes = [root * 1.5, root * 2, root * 2.5];
+          for (var i = 0; i < notes.length; i++) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            var t0 = now + i * 0.075;
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(notes[i], t0);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(0.08, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.44);
+          }
+        } catch (e) {}
+      }
+
+      function playEngineRoar() {
+        var idx = mod(Math.round(pos), SLIDES.length);
+        playTechStartupChime(SLIDES[idx]);
+      }
+
+      function syncRaceSoundBtn() {
+        if (!raceSoundBtn) return;
+        raceSoundBtn.classList.toggle("muted", !raceSoundEnabled);
+        raceSoundBtn.setAttribute("aria-pressed", raceSoundEnabled ? "true" : "false");
+        raceSoundBtn.setAttribute("title", raceSoundEnabled ? "Sound On (click to mute)" : "Sound Off (click to unmute)");
+        raceSoundBtn.innerHTML = raceSoundEnabled
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
       }
 
       function stepBy(dir) {
@@ -8369,23 +9791,28 @@
         return Math.round(n).toLocaleString("en-US");
       }
 
-      function renderSparkline() {
+      function renderSparkline(slide) {
         if (!sparkData.length) {
           hudSparkLine.setAttribute("points", "0,32 200,32");
           return;
         }
+        var tel = getSlideTelemetry(slide || SLIDES[mod(Math.round(pos), SLIDES.length)]);
+        var minG = Math.max(0.5, tel.baseGhz - 0.15);
+        var maxG = Math.max(minG + 0.5, tel.peakGhz + 0.15);
         var pts = [];
         var len = sparkData.length;
         for (var i = 0; i < len; i++) {
           var x = len > 1 ? (i / (len - 1)) * 200 : 200;
-          var norm = clamp((sparkData[i] - 1.5) / 2.7, 0, 1);
+          var norm = clamp((sparkData[i] - minG) / (maxG - minG), 0, 1);
           var y = 33 - norm * 29;
           pts.push(x.toFixed(1) + "," + y.toFixed(1));
         }
         hudSparkLine.setAttribute("points", pts.join(" "));
       }
 
-      function applyTelemetryUI(fps, ft, cpu, io, temp, ping, progress, stageText) {
+      function applyTelemetryUI(fps, ft, cpu, io, temp, ping, progress, stageText, slide) {
+        var curSlide = slide || SLIDES[mod(Math.round(pos), SLIDES.length)];
+        var tel = getSlideTelemetry(curSlide);
         var fpsRound = Math.round(fps);
         var ioRound = formatInt(io);
         var cpuStr = cpu.toFixed(2);
@@ -8393,16 +9820,29 @@
         var ftStr = ft > 0 ? ft.toFixed(1) : "--";
         var pingStr = Math.round(ping) + " ms";
 
+        if (hudRefreshLabel) hudRefreshLabel.textContent = tel.refreshLabel;
+        if (hudChipLabel) hudChipLabel.textContent = "CPU · " + tel.chipShort;
+        if (hudStorageLabel) hudStorageLabel.textContent = tel.storageType + " Read";
+        if (hudGpuName) hudGpuName.textContent = tel.gpuShort;
+        if (hudCCpuLabel) hudCCpuLabel.textContent = tel.chipShort;
+        if (hudCIoLabel) hudCIoLabel.textContent = tel.storageType;
+        if (tmFpsLabel) tmFpsLabel.textContent = tel.refreshLabel;
+        if (tmCpuLabel) tmCpuLabel.textContent = tel.chipShort;
+        if (tmIoLabel) tmIoLabel.textContent = tel.storageType + " Read";
+        if (tmCharge) tmCharge.textContent = tel.chargingLabel;
+        if (tmPingLabel) tmPingLabel.textContent = tel.networkShort + " Latency";
+
         hudFpsVal.textContent = String(fpsRound);
-        hudFpsArc.style.strokeDashoffset = String(ARC_LEN * (1 - clamp(fps / 120, 0, 1)));
+        hudFpsArc.style.strokeDashoffset = String(ARC_LEN * (1 - clamp(fps / tel.refreshHz, 0, 1)));
         hudCpuVal.textContent = cpuStr;
         hudTempVal.textContent = tempStr;
         hudIoVal.textContent = ioRound;
-        hudIoArc.style.strokeDashoffset = String(ARC_LEN * (1 - clamp(io / 3600, 0, 1)));
+        hudIoArc.style.strokeDashoffset = String(ARC_LEN * (1 - clamp(io / tel.ioScale, 0, 1)));
         hudStageLabel.textContent = stageText;
         hudFtVal.textContent = ftStr;
-        hudPingVal.textContent = pingStr + " ping";
-        hudLoadBar.style.width = (clamp((cpu - 1.8) / 2.24, 0, 1) * 100).toFixed(1) + "%";
+        hudPingVal.textContent = pingStr + " · " + tel.networkShort;
+        var cpuSpan = Math.max(0.2, tel.peakGhz - tel.baseGhz);
+        hudLoadBar.style.width = (clamp((cpu - tel.baseGhz) / cpuSpan, 0, 1) * 100).toFixed(1) + "%";
 
         hudCStage.textContent = stageText;
         hudCFps.textContent = String(fpsRound);
@@ -8410,7 +9850,6 @@
         hudCIo.textContent = ioRound + " MB/s";
 
         tmFps.textContent = fpsRound + " fps";
-        tmFt.textContent = ft > 0 ? ft.toFixed(1) + " ms" : "-- ms";
         tmCpu.textContent = cpuStr + " GHz";
         tmIo.textContent = ioRound + " MB/s";
         tmTemp.textContent = tempStr;
@@ -8421,19 +9860,25 @@
 
       function updateTelemetryDeviceName() {
         var idx = mod(Math.round(pos), SLIDES.length);
-        var name = SLIDES[idx].name;
-        hudFinishName.textContent = name;
+        var slide = SLIDES[idx];
+        var tel = getSlideTelemetry(slide);
+        if (racingMode) {
+          specsTitle.textContent = slide.brand + " · " + slide.model + " · Telemetry";
+          updateRaceAmbience(slide, raceRunning ? 0.6 : 0.14);
+        }
+        hudFinishName.textContent = slide.name;
         if (!raceRunning) {
           var saved = lastResults[idx];
           if (saved) {
             sparkData = saved.spark.slice();
-            renderSparkline();
-            applyTelemetryUI(saved.fps, saved.ft, saved.cpu, saved.io, saved.temp, saved.ping, 1, "Complete");
+            renderSparkline(slide);
+            applyTelemetryUI(saved.fps, saved.ft, saved.cpu, saved.io, saved.temp, saved.ping, 1, "Complete", slide);
             raceRunBtn.textContent = "Run Again";
           } else {
-            sparkData = [1.8, 1.82, 1.8, 1.84, 1.81, 1.83];
-            renderSparkline();
-            applyTelemetryUI(0, 0, 1.80, 0, 33.8, 4, 0, "Ready");
+            var b = tel.baseGhz;
+            sparkData = [b, b + 0.02, b, b + 0.04, b + 0.01, b + 0.03];
+            renderSparkline(slide);
+            applyTelemetryUI(0, 0, tel.baseGhz, 0, tel.tempIdle, tel.pingBase, 0, "Ready", slide);
             raceRunBtn.textContent = "Start Test";
           }
         }
@@ -8452,27 +9897,40 @@
         if (!racingMode || raceRunning) return;
         stopSpeedTest();
         var idx = mod(Math.round(pos), SLIDES.length);
-        var finishName = SLIDES[idx].name;
-        var seed = (idx + 1) * 0.13 + Math.random() * 0.08;
-        var targetCpu = 4.00 + (seed % 0.06);
-        var targetFps = 120;
-        var targetIo = Math.round(3390 + (seed * 900) % 160);
-        var targetTemp = 40.8 + (seed * 5) % 1.4;
-        var targetPing = 3 + (idx % 2);
+        var slide = SLIDES[idx];
+        var tel = getSlideTelemetry(slide);
+        var finishName = slide.name;
+        var targetCpu = tel.peakGhz;
+        var targetFps = tel.refreshHz;
+        var targetFt = Number((1000 / targetFps).toFixed(1));
+        var targetIo = tel.ioMax;
+        var targetTemp = tel.tempPeak;
+        var targetPing = tel.pingBase;
 
-        statusEl.textContent = "Running speed test on " + finishName;
+        statusEl.textContent = "Running performance test on " + finishName;
         raceRunning = true;
         raceRunBtn.disabled = true;
         raceRunBtn.textContent = "Testing...";
-        sparkData = [1.8];
+        sparkData = [tel.baseGhz];
 
         if (prefersReduced) {
-          sparkData = [1.8, 2.7, 3.6, 4.02, 3.98, 4.04, 3.85, 3.4, 3.2];
-          renderSparkline();
-          applyTelemetryUI(targetFps, 8.3, targetCpu, targetIo, targetTemp, targetPing, 1, "Complete");
+          var span = tel.peakGhz - tel.baseGhz;
+          sparkData = [
+            tel.baseGhz,
+            tel.baseGhz + span * 0.45,
+            tel.baseGhz + span * 0.85,
+            tel.peakGhz,
+            tel.peakGhz - 0.04,
+            tel.peakGhz,
+            tel.peakGhz - 0.14,
+            tel.peakGhz - 0.28,
+            tel.peakGhz - 0.34
+          ];
+          renderSparkline(slide);
+          applyTelemetryUI(targetFps, targetFt, targetCpu, targetIo, targetTemp, targetPing, 1, "Complete", slide);
           lastResults[idx] = {
             fps: targetFps,
-            ft: 8.3,
+            ft: targetFt,
             cpu: targetCpu,
             io: targetIo,
             temp: targetTemp,
@@ -8482,12 +9940,13 @@
           raceRunning = false;
           raceRunBtn.disabled = false;
           raceRunBtn.textContent = "Run Again";
-          statusEl.textContent = "Speed test complete on " + finishName;
+          statusEl.textContent = "Performance test complete on " + finishName;
           return;
         }
 
         raceStart = performance.now();
-        playEngineRoar();
+        startRaceAmbience(slide);
+        playTechStartupChime(slide);
         var lastSparkPush = 0;
 
         function tickRace(now) {
@@ -8499,56 +9958,62 @@
           var p = clamp(elapsed / RACE_DURATION, 0, 1);
 
           var stageLabel = "CPU Burst";
-          var cpu = 1.80;
+          var cpu = tel.baseGhz;
           var fps = 0;
           var ft = 0;
           var io = 0;
-          var temp = 33.8 + p * (targetTemp - 33.8);
-          var ping = targetPing + (1 - p) * 7;
+          var temp = tel.tempIdle + p * (targetTemp - tel.tempIdle);
+          var ping = targetPing + (1 - p) * 6;
+          var audioIntensity = 0.25;
 
           if (elapsed < 1800) {
             /* Stage 1: CPU Burst */
-            stageLabel = "CPU Burst";
+            stageLabel = tel.chipShort;
             var t1 = elapsed / 1800;
             var e1 = 1 - Math.pow(1 - t1, 3);
-            cpu = 1.80 + (targetCpu - 1.80) * e1 + Math.sin(elapsed * 0.025) * 0.06;
-            fps = 48 * e1;
+            cpu = tel.baseGhz + (targetCpu - tel.baseGhz) * e1 + Math.sin(elapsed * 0.024) * 0.035;
+            fps = (targetFps * 0.4) * e1;
             ft = fps > 10 ? 1000 / Math.max(fps, 1) : 0;
-            io = 420 * e1;
+            io = (targetIo * 0.22) * e1;
+            audioIntensity = 0.35 + e1 * 0.35;
           } else if (elapsed < 3800) {
-            /* Stage 2: GPU 120Hz */
-            stageLabel = "GPU 120Hz";
+            /* Stage 2: GPU & Display Hz */
+            stageLabel = tel.refreshHz + "Hz GPU";
             var t2 = (elapsed - 1800) / 2000;
             var e2 = 1 - Math.pow(1 - t2, 2.4);
-            cpu = targetCpu - 0.14 + Math.sin(elapsed * 0.03) * 0.08;
-            fps = 48 + (targetFps - 48) * e2;
+            cpu = targetCpu - 0.08 + Math.sin(elapsed * 0.028) * 0.05;
+            fps = (targetFps * 0.4) + (targetFps * 0.6) * e2;
             ft = 1000 / Math.max(fps, 1);
-            io = 420 + 780 * e2;
+            io = targetIo * (0.22 + 0.38 * e2);
+            audioIntensity = 0.72 + Math.sin(t2 * Math.PI) * 0.2;
           } else {
             /* Stage 3: Storage I/O */
-            stageLabel = "Storage I/O";
+            stageLabel = tel.storageType + " I/O";
             var t3 = clamp((elapsed - 3800) / 1600, 0, 1);
             var e3 = 1 - Math.pow(1 - t3, 3);
-            cpu = targetCpu - 0.45 * t3 + Math.sin(elapsed * 0.02) * 0.05;
+            cpu = targetCpu - 0.22 * t3 + Math.sin(elapsed * 0.02) * 0.03;
             fps = targetFps - (1 - Math.sin(t3 * Math.PI)) * 0.2;
             ft = 1000 / Math.max(fps, 1);
-            io = 1200 + (targetIo - 1200) * e3;
+            io = targetIo * (0.6 + 0.4 * e3);
+            audioIntensity = 0.68 - t3 * 0.42;
           }
+
+          updateRaceAmbience(slide, audioIntensity);
 
           if (elapsed - lastSparkPush >= 90) {
             lastSparkPush = elapsed;
             sparkData.push(cpu);
             if (sparkData.length > 26) sparkData.shift();
-            renderSparkline();
+            renderSparkline(slide);
           }
 
-          applyTelemetryUI(fps, ft, cpu, io, temp, ping, p, stageLabel);
+          applyTelemetryUI(fps, ft, cpu, io, temp, ping, p, stageLabel, slide);
 
           if (p >= 1) {
-            applyTelemetryUI(targetFps, 8.3, targetCpu, targetIo, targetTemp, targetPing, 1, "Complete");
+            applyTelemetryUI(targetFps, targetFt, targetCpu, targetIo, targetTemp, targetPing, 1, "Complete", slide);
             lastResults[idx] = {
               fps: targetFps,
-              ft: 8.3,
+              ft: targetFt,
               cpu: targetCpu,
               io: targetIo,
               temp: targetTemp,
@@ -8559,7 +10024,9 @@
             raceRaf = 0;
             raceRunBtn.disabled = false;
             raceRunBtn.textContent = "Run Again";
-            statusEl.textContent = "Speed test complete on " + finishName + ": " + targetFps + " fps, " + formatInt(targetIo) + " MB/s";
+            updateRaceAmbience(slide, 0.14);
+            playTestCompleteChime(slide);
+            statusEl.textContent = "Performance test complete on " + finishName + ": " + tel.chipShort + " " + targetCpu.toFixed(2) + " GHz, " + tel.storageType + " " + formatInt(targetIo) + " MB/s";
             return;
           }
 
@@ -8577,26 +10044,27 @@
         specsList.hidden = racingMode;
         telemetryList.hidden = !racingMode;
         raceRunBtn.hidden = !racingMode;
+        if (raceSoundBtn) raceSoundBtn.hidden = !racingMode;
         hudLeft.hidden = !racingMode;
         hudRight.hidden = !racingMode;
         hudCompact.hidden = !racingMode;
-        if (racingMode) {
-          specsTitle.textContent = "Speed Telemetry";
-        } else {
-          syncHeroSpecs(true);
-        }
 
         var menuRacing = document.getElementById("menu-racing");
         if (menuRacing) menuRacing.textContent = racingMode ? "Exit Racing Mode" : "Racing Mode";
 
         if (racingMode) {
           clearAutoplay();
+          syncRaceSoundBtn();
           updateTelemetryDeviceName();
-          playEngineRoar();
-          statusEl.textContent = "Racing Mode enabled";
+          var curSlide = SLIDES[mod(Math.round(pos), SLIDES.length)];
+          startRaceAmbience(curSlide);
+          playTechStartupChime(curSlide);
+          statusEl.textContent = "Racing Mode enabled for " + curSlide.name;
         } else {
           stopSpeedTest();
+          stopRaceAmbience();
           panelProgress.style.width = "0%";
+          syncHeroSpecs(true);
           statusEl.textContent = "Racing Mode disabled";
           scheduleAutoplay(AUTOPLAY_WAIT);
         }
@@ -8611,6 +10079,20 @@
       raceRunBtn.addEventListener("click", function () {
         runSpeedTest();
       });
+
+      if (raceSoundBtn) {
+        raceSoundBtn.addEventListener("click", function () {
+          raceSoundEnabled = !raceSoundEnabled;
+          syncRaceSoundBtn();
+          if (raceSoundEnabled && racingMode) {
+            var curSlide = SLIDES[mod(Math.round(pos), SLIDES.length)];
+            startRaceAmbience(curSlide);
+            playTechStartupChime(curSlide);
+          } else {
+            stopRaceAmbience();
+          }
+        });
+      }
 
       /* --- Drag and swipe --- */
       function onPointerDown(e) {
@@ -11507,6 +12989,670 @@
         return count;
       }
 
+      /* --- Advanced Spec Filter Helpers --- */
+      var specFilterPanel = document.getElementById("spec-filter-panel");
+      var specFilterBackdrop = document.getElementById("spec-filter-backdrop");
+      var specFilterOpenBtn = document.getElementById("spec-filter-open-btn");
+      var specFilterCloseBtn = document.getElementById("spec-filter-close-btn");
+      var specFilterResetBtn = document.getElementById("spec-filter-reset-btn");
+      var specFilterCountBadge = document.getElementById("spec-filter-count-badge");
+      var specMobileBadge = document.getElementById("spec-mobile-badge");
+      var specShowBtn = document.getElementById("spec-show-btn");
+      var activeFilterChipsEl = document.getElementById("active-filter-chips");
+
+      var sfBrandChips = document.getElementById("sf-brand-chips");
+      var sfRamChips = document.getElementById("sf-ram-chips");
+      var sfRomChips = document.getElementById("sf-rom-chips");
+      var sfDisplay = document.getElementById("sf-display");
+      var sfChipset = document.getElementById("sf-chipset");
+      var sfPriceSlider = document.getElementById("sf-price-slider");
+      var sfPriceHint = document.getElementById("sf-price-hint");
+      var sfPriceMin = document.getElementById("sf-price-min");
+      var sfPriceMax = document.getElementById("sf-price-max");
+      var sfSort = document.getElementById("sf-sort");
+      var SLIDER_MAX_PRICE = 10000000;
+
+      var specFilters = {
+        networks: [],
+        hz: [],
+        brand: "",
+        display: "",
+        ram: "",
+        rom: "",
+        chipset: "",
+        camera: "",
+        battery: "",
+        charging: "",
+        priceMin: "",
+        priceMax: "",
+        sort: "featured"
+      };
+
+      function parsePriceNum(priceStr) {
+        var n = parseInt(String(priceStr || "").replace(/[^0-9]/g, ""), 10);
+        return isNaN(n) ? 0 : n;
+      }
+
+      function parseItemDisplaySize(item) {
+        var m = String(item.display || "").match(/(\d+(?:\.\d+)?)\s*"/);
+        return m ? parseFloat(m[1]) : 0;
+      }
+
+      function parseItemHz(item) {
+        var m = String(item.display || "").match(/(\d+)\s*Hz/i);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
+      function parseItemRams(item) {
+        var txt = String(item.memory || "").split("·")[0];
+        var matches = txt.match(/\b(\d+)\b/g) || [];
+        var out = [];
+        for (var i = 0; i < matches.length; i++) {
+          var v = parseInt(matches[i], 10);
+          if (v >= 2 && v <= 32 && out.indexOf(v) === -1) out.push(v);
+        }
+        return out;
+      }
+
+      function parseItemMaxRam(item) {
+        var rams = parseItemRams(item);
+        return rams.length ? Math.max.apply(null, rams) : 0;
+      }
+
+      function parseItemRoms(item) {
+        var txt = String(item.memory || "");
+        var out = [];
+        var tbRe = /(\d+)\s*TB\b/gi;
+        var tm;
+        while ((tm = tbRe.exec(txt)) !== null) {
+          var tv = parseInt(tm[1], 10) * 1024;
+          if (tv >= 1024 && out.indexOf(tv) === -1) out.push(tv);
+        }
+        var matches = txt.match(/\b(\d+)\b/g) || [];
+        for (var i = 0; i < matches.length; i++) {
+          var v = parseInt(matches[i], 10);
+          if (v >= 32 && v <= 2048 && out.indexOf(v) === -1) out.push(v);
+        }
+        return out;
+      }
+
+      function formatRomLabel(v) {
+        var n = parseInt(v, 10);
+        if (isNaN(n) || n <= 0) return "";
+        return n >= 1024 ? (Math.round((n / 1024) * 10) / 10) + "TB" : n + "GB";
+      }
+
+      function parseItemBattery(item) {
+        var m = String(item.battery || "").match(/(\d{3,5})\s*mAh/i);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
+      function parseItemRearMp(item) {
+        var m = String(item.camera || "").match(/(\d+)\s*MP/i);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
+      function parseItemChargeW(item) {
+        var m = String(item.charging || "").match(/(\d+)\s*W/i);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
+      function getItemNetworkTags(item) {
+        var net = String(item.network || "").toUpperCase();
+        var tags = [];
+        if (net.indexOf("5G") !== -1) tags.push("5G");
+        if (net.indexOf("4G") !== -1 || net.indexOf("LTE") !== -1) tags.push("4G");
+        if (net.indexOf("WI-FI") !== -1 || net.indexOf("WIFI") !== -1) tags.push("Wi-Fi");
+        return tags;
+      }
+
+      function getChipFamily(cpu) {
+        var c = String(cpu || "").toLowerCase();
+        if (c.indexOf("apple") !== -1 || /^a\d\d/.test(c) || /^m\d/.test(c)) return "Apple Silicon";
+        if (c.indexOf("snapdragon") !== -1) return "Snapdragon";
+        if (c.indexOf("dimensity") !== -1) return "MediaTek Dimensity";
+        if (c.indexOf("helio") !== -1) return "MediaTek Helio";
+        if (c.indexOf("exynos") !== -1) return "Samsung Exynos";
+        if (c.indexOf("unisoc") !== -1) return "Unisoc";
+        return "Other Chipsets";
+      }
+
+      function populateSpecFilterOptions() {
+        if (!sfChipset) return;
+        var brands = [];
+        var rams = [];
+        var roms = [];
+        var cpusByFamily = {};
+
+        for (var i = 0; i < CATALOG_ITEMS.length; i++) {
+          var it = CATALOG_ITEMS[i];
+          if (it.brand && brands.indexOf(it.brand) === -1) brands.push(it.brand);
+          var rArr = parseItemRams(it);
+          for (var r = 0; r < rArr.length; r++) {
+            if (rams.indexOf(rArr[r]) === -1) rams.push(rArr[r]);
+          }
+          var romArr = parseItemRoms(it);
+          for (var rm = 0; rm < romArr.length; rm++) {
+            if (roms.indexOf(romArr[rm]) === -1) roms.push(romArr[rm]);
+          }
+          if (it.cpu) {
+            var fam = getChipFamily(it.cpu);
+            if (!cpusByFamily[fam]) cpusByFamily[fam] = [];
+            if (cpusByFamily[fam].indexOf(it.cpu) === -1) cpusByFamily[fam].push(it.cpu);
+          }
+        }
+
+        brands.sort();
+        if (sfBrandChips) {
+          sfBrandChips.textContent = "";
+          brands.forEach(function (b) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "spec-pill-btn";
+            btn.setAttribute("data-brand-chip", b);
+            btn.textContent = b;
+            sfBrandChips.appendChild(btn);
+          });
+        }
+
+        rams.sort(function (a, b) { return a - b; });
+        if (sfRamChips) {
+          sfRamChips.textContent = "";
+          rams.forEach(function (rv) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "spec-pill-btn compact";
+            btn.setAttribute("data-ram-chip", String(rv));
+            btn.textContent = rv + "GB";
+            sfRamChips.appendChild(btn);
+          });
+        }
+
+        roms.sort(function (a, b) { return a - b; });
+        if (sfRomChips) {
+          sfRomChips.textContent = "";
+          roms.forEach(function (rmv) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "spec-pill-btn compact";
+            btn.setAttribute("data-rom-chip", String(rmv));
+            btn.textContent = formatRomLabel(rmv);
+            sfRomChips.appendChild(btn);
+          });
+        }
+
+        var famOrder = ["Apple Silicon", "Snapdragon", "MediaTek Dimensity", "MediaTek Helio", "Samsung Exynos", "Unisoc", "Other Chipsets"];
+        sfChipset.innerHTML = '<option value="">Any Chipset</option>';
+        famOrder.forEach(function (fam) {
+          var list = cpusByFamily[fam];
+          if (!list || !list.length) return;
+          list.sort();
+          var grp = document.createElement("optgroup");
+          grp.label = fam;
+          var allOpt = document.createElement("option");
+          allOpt.value = "family:" + fam;
+          allOpt.textContent = "All " + fam;
+          grp.appendChild(allOpt);
+          list.forEach(function (cName) {
+            var o = document.createElement("option");
+            o.value = cName;
+            o.textContent = cName;
+            grp.appendChild(o);
+          });
+          sfChipset.appendChild(grp);
+        });
+      }
+
+      function countActiveSpecFilters() {
+        var c = 0;
+        c += specFilters.networks.length;
+        c += specFilters.hz.length;
+        if (specFilters.brand) c++;
+        if (specFilters.display) c++;
+        if (specFilters.ram) c++;
+        if (specFilters.rom) c++;
+        if (specFilters.chipset) c++;
+        if (specFilters.camera) c++;
+        if (specFilters.battery) c++;
+        if (specFilters.charging) c++;
+        if (specFilters.priceMin !== "") c++;
+        if (specFilters.priceMax !== "") c++;
+        return c;
+      }
+
+      function itemMatchesSpecFilters(item) {
+        if (specFilters.networks.length) {
+          var tags = getItemNetworkTags(item);
+          var netHit = false;
+          for (var n = 0; n < specFilters.networks.length; n++) {
+            if (tags.indexOf(specFilters.networks[n]) !== -1) { netHit = true; break; }
+          }
+          if (!netHit) return false;
+        }
+        if (specFilters.hz.length) {
+          var ihz = parseItemHz(item);
+          if (specFilters.hz.indexOf(String(ihz)) === -1) return false;
+        }
+        if (specFilters.brand && item.brand !== specFilters.brand) return false;
+        if (specFilters.display) {
+          var sz = parseItemDisplaySize(item);
+          if (specFilters.display === "compact" && !(sz >= 5.5 && sz < 6.5)) return false;
+          if (specFilters.display === "standard" && !(sz >= 6.5 && sz <= 6.72)) return false;
+          if (specFilters.display === "large" && !(sz > 6.72 && sz < 9)) return false;
+          if (specFilters.display === "tablet" && !(sz >= 9 && sz <= 13.0)) return false;
+          if (specFilters.display === "laptop" && !(sz > 13.0)) return false;
+        }
+        if (specFilters.ram) {
+          var wantedRam = parseInt(specFilters.ram, 10);
+          if (parseItemRams(item).indexOf(wantedRam) === -1) return false;
+        }
+        if (specFilters.rom) {
+          var wantedRom = parseInt(specFilters.rom, 10);
+          if (parseItemRoms(item).indexOf(wantedRom) === -1) return false;
+        }
+        if (specFilters.chipset) {
+          if (specFilters.chipset.indexOf("family:") === 0) {
+            var fam = specFilters.chipset.slice(7);
+            if (getChipFamily(item.cpu) !== fam) return false;
+          } else if (item.cpu !== specFilters.chipset) {
+            return false;
+          }
+        }
+        if (specFilters.camera) {
+          var mp = parseItemRearMp(item);
+          if (specFilters.camera === "12" && !(mp >= 12 && mp <= 16)) return false;
+          else if (specFilters.camera !== "12" && mp !== parseInt(specFilters.camera, 10)) return false;
+        }
+        if (specFilters.battery) {
+          var bat = parseItemBattery(item);
+          if (specFilters.battery === "under5000" && !(bat > 0 && bat < 5000)) return false;
+          if (specFilters.battery === "5000-5499" && !(bat >= 5000 && bat <= 5499)) return false;
+          if (specFilters.battery === "5500-6499" && !(bat >= 5500 && bat <= 6499)) return false;
+          if (specFilters.battery === "6500plus" && !(bat >= 6500)) return false;
+        }
+        if (specFilters.charging) {
+          var cw = parseItemChargeW(item);
+          if (specFilters.charging === "standard" && !(cw > 0 && cw <= 33)) return false;
+          if (specFilters.charging === "turbo" && !(cw >= 45 && cw <= 67)) return false;
+          if (specFilters.charging === "ultra" && !(cw >= 80)) return false;
+        }
+        var pNum = parsePriceNum(item.priceMmks);
+        if (specFilters.priceMin !== "") {
+          var pMin = parseInt(specFilters.priceMin, 10);
+          if (!isNaN(pMin) && pMin > 0 && pNum < pMin) return false;
+        }
+        if (specFilters.priceMax !== "") {
+          var pMax = parseInt(specFilters.priceMax, 10);
+          if (!isNaN(pMax) && pMax > 0 && pNum > pMax) return false;
+        }
+        return true;
+      }
+
+      function syncPriceSliderTrack() {
+        if (!sfPriceSlider) return;
+        var val = parseInt(sfPriceSlider.value, 10) || SLIDER_MAX_PRICE;
+        var min = parseInt(sfPriceSlider.min, 10) || 400000;
+        var pct = Math.max(0, Math.min(100, ((val - min) / (SLIDER_MAX_PRICE - min)) * 100));
+        sfPriceSlider.style.background = "linear-gradient(to right, #ea580c 0%, #fb923c " + pct.toFixed(1) + "%, #e2e8f0 " + pct.toFixed(1) + "%, #e2e8f0 100%)";
+      }
+
+      function formatLakhLabel(n) {
+        if (!n || n <= 0) return "";
+        var lakh = n / 100000;
+        return (Math.round(lakh * 10) / 10) + "L";
+      }
+
+      function syncSpecFilterUI(shownCount) {
+        var activeCount = countActiveSpecFilters();
+        if (specFilterCountBadge) {
+          specFilterCountBadge.textContent = String(activeCount);
+          specFilterCountBadge.hidden = activeCount === 0;
+        }
+        if (specMobileBadge) {
+          specMobileBadge.textContent = String(activeCount);
+          specMobileBadge.hidden = activeCount === 0;
+        }
+        if (specFilterResetBtn) specFilterResetBtn.hidden = activeCount === 0 && specFilters.sort === "featured";
+        if (specShowBtn) {
+          var labelSpan = specShowBtn.querySelector("span");
+          var txt = (activeCount === 0 && !activeCatalogQuery.trim() && activeCatalogFilter === "all")
+            ? "Show All Phones (" + CATALOG_ITEMS.length + ")"
+            : "Show " + shownCount + (shownCount === 1 ? " Device" : " Devices");
+          if (labelSpan) labelSpan.textContent = txt;
+          else specShowBtn.textContent = txt;
+        }
+        if (specFilterPanel) {
+          var toggleGroup = function (selector, activeValOrArr, isMulti) {
+            var els = specFilterPanel.querySelectorAll(selector);
+            for (var x = 0; x < els.length; x++) {
+              var attrName = selector.slice(1, -1);
+              var v = els[x].getAttribute(attrName);
+              var isOn = isMulti ? activeValOrArr.indexOf(v) !== -1 : activeValOrArr === v;
+              els[x].classList.toggle("active", isOn);
+              els[x].setAttribute("aria-pressed", isOn ? "true" : "false");
+            }
+          };
+          toggleGroup("[data-quick-net]", specFilters.networks, true);
+          toggleGroup("[data-quick-hz]", specFilters.hz, true);
+          toggleGroup("[data-brand-chip]", specFilters.brand, false);
+          toggleGroup("[data-ram-chip]", specFilters.ram, false);
+          toggleGroup("[data-rom-chip]", specFilters.rom, false);
+          toggleGroup("[data-cam-chip]", specFilters.camera, false);
+          toggleGroup("[data-bat-chip]", specFilters.battery, false);
+          toggleGroup("[data-chg-chip]", specFilters.charging, false);
+
+          var presetKey = specFilters.priceMin + "-" + specFilters.priceMax;
+          var pBtns = specFilterPanel.querySelectorAll("[data-price-preset]");
+          for (var p = 0; p < pBtns.length; p++) {
+            var pv = pBtns[p].getAttribute("data-price-preset");
+            var pOn = pv === presetKey && (specFilters.priceMin !== "" || specFilters.priceMax !== "");
+            pBtns[p].classList.toggle("active", pOn);
+            pBtns[p].setAttribute("aria-pressed", pOn ? "true" : "false");
+          }
+        }
+        if (sfPriceSlider) {
+          var maxN = specFilters.priceMax !== "" ? parseInt(specFilters.priceMax, 10) : SLIDER_MAX_PRICE;
+          sfPriceSlider.value = String(isNaN(maxN) || maxN <= 0 ? SLIDER_MAX_PRICE : Math.min(SLIDER_MAX_PRICE, Math.max(400000, maxN)));
+          syncPriceSliderTrack();
+        }
+        if (sfPriceHint) {
+          if (specFilters.priceMin !== "" || specFilters.priceMax !== "") {
+            var loL = specFilters.priceMin !== "" ? formatLakhLabel(parseInt(specFilters.priceMin, 10)) : "0";
+            var hiL = specFilters.priceMax !== "" ? formatLakhLabel(parseInt(specFilters.priceMax, 10)) : "Any";
+            sfPriceHint.textContent = (loL || "0") + " – " + (hiL || "Any");
+          } else {
+            sfPriceHint.textContent = "Any Price";
+          }
+        }
+        if (sfDisplay && sfDisplay.value !== specFilters.display) sfDisplay.value = specFilters.display;
+        if (sfChipset && sfChipset.value !== specFilters.chipset) sfChipset.value = specFilters.chipset;
+        if (sfSort && sfSort.value !== specFilters.sort) sfSort.value = specFilters.sort;
+
+        renderActiveFilterChips();
+      }
+
+      function renderActiveFilterChips() {
+        if (!activeFilterChipsEl) return;
+        activeFilterChipsEl.textContent = "";
+        var pills = [];
+        specFilters.networks.forEach(function (v) {
+          pills.push({ label: v, remove: function () { specFilters.networks = specFilters.networks.filter(function (x) { return x !== v; }); } });
+        });
+        specFilters.hz.forEach(function (v) {
+          pills.push({ label: v + "Hz", remove: function () { specFilters.hz = specFilters.hz.filter(function (x) { return x !== v; }); } });
+        });
+        if (specFilters.brand) pills.push({ label: specFilters.brand, remove: function () { specFilters.brand = ""; } });
+        if (specFilters.display) {
+          var dispMap = { compact: '6.1"-6.4"', standard: '6.5"-6.7"', large: '6.74"+', tablet: 'Tablet', laptop: 'Laptop' };
+          pills.push({ label: "Display: " + (dispMap[specFilters.display] || specFilters.display), remove: function () { specFilters.display = ""; } });
+        }
+        if (specFilters.ram) pills.push({ label: specFilters.ram + " GB RAM", remove: function () { specFilters.ram = ""; } });
+        if (specFilters.rom) pills.push({ label: formatRomLabel(specFilters.rom) + " ROM", remove: function () { specFilters.rom = ""; } });
+        if (specFilters.chipset) {
+          var cLabel = specFilters.chipset.indexOf("family:") === 0 ? specFilters.chipset.slice(7) : specFilters.chipset;
+          pills.push({ label: cLabel, remove: function () { specFilters.chipset = ""; } });
+        }
+        if (specFilters.camera) pills.push({ label: (specFilters.camera === "12" ? "12–13" : specFilters.camera) + " MP Cam", remove: function () { specFilters.camera = ""; } });
+        if (specFilters.battery) {
+          var batMap = { under5000: "< 5,000 mAh", "5000-5499": "5,000–5,499 mAh", "5500-6499": "5,500–6,499 mAh", "6500plus": "6,500+ mAh" };
+          pills.push({ label: batMap[specFilters.battery] || specFilters.battery, remove: function () { specFilters.battery = ""; } });
+        }
+        if (specFilters.charging) {
+          var chgMap = { standard: "≤ 33W", turbo: "45–67W", ultra: "80–120W" };
+          pills.push({ label: "Charging: " + (chgMap[specFilters.charging] || specFilters.charging), remove: function () { specFilters.charging = ""; } });
+        }
+        if (specFilters.priceMin !== "" || specFilters.priceMax !== "") {
+          var pText = (specFilters.priceMin !== "" ? Number(specFilters.priceMin).toLocaleString("en-US") : "0")
+            + " – "
+            + (specFilters.priceMax !== "" ? Number(specFilters.priceMax).toLocaleString("en-US") : "Any")
+            + " MMK";
+          pills.push({ label: pText, remove: function () {
+            specFilters.priceMin = ""; specFilters.priceMax = "";
+            if (sfPriceMin) sfPriceMin.value = "";
+            if (sfPriceMax) sfPriceMax.value = "";
+          } });
+        }
+
+        if (!pills.length) {
+          activeFilterChipsEl.hidden = true;
+          return;
+        }
+        activeFilterChipsEl.hidden = false;
+        pills.forEach(function (pl) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "active-chip";
+          b.textContent = pl.label + " ×";
+          b.setAttribute("aria-label", "Remove filter " + pl.label);
+          b.addEventListener("click", function () {
+            pl.remove();
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+          });
+          activeFilterChipsEl.appendChild(b);
+        });
+        var clr = document.createElement("button");
+        clr.type = "button";
+        clr.className = "active-chip-clear";
+        clr.textContent = "Clear all";
+        clr.addEventListener("click", resetAllSpecFilters);
+        activeFilterChipsEl.appendChild(clr);
+      }
+
+      function resetAllSpecFilters() {
+        specFilters.networks = [];
+        specFilters.hz = [];
+        specFilters.brand = "";
+        specFilters.display = "";
+        specFilters.ram = "";
+        specFilters.rom = "";
+        specFilters.chipset = "";
+        specFilters.camera = "";
+        specFilters.battery = "";
+        specFilters.charging = "";
+        specFilters.priceMin = "";
+        specFilters.priceMax = "";
+        specFilters.sort = "featured";
+        if (sfPriceMin) sfPriceMin.value = "";
+        if (sfPriceMax) sfPriceMax.value = "";
+        activeCatalogFilter = "all";
+        var tabs = catalogFilters.querySelectorAll(".filter-tab");
+        for (var t = 0; t < tabs.length; t++) {
+          var isAll = tabs[t].dataset.filter === "all";
+          tabs[t].classList.toggle("active", isAll);
+          tabs[t].setAttribute("aria-selected", isAll ? "true" : "false");
+        }
+        renderCatalog("all", activeCatalogQuery);
+      }
+
+      function setSpecDrawerOpen(open) {
+        if (!specFilterPanel || !specFilterBackdrop) return;
+        specFilterPanel.classList.toggle("open", Boolean(open));
+        specFilterBackdrop.classList.toggle("open", Boolean(open));
+        if (specFilterOpenBtn) specFilterOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          document.body.style.overflow = "hidden";
+          document.body.style.overflowX = "hidden";
+        } else {
+          var otherOpen = document.querySelector(".modal-backdrop:not([hidden])");
+          if (!otherOpen) {
+            document.body.style.overflow = "";
+            document.body.style.overflowX = "hidden";
+          }
+        }
+      }
+
+      populateSpecFilterOptions();
+
+      if (specFilterOpenBtn) {
+        specFilterOpenBtn.addEventListener("click", function () {
+          setSpecDrawerOpen(true);
+        });
+      }
+      if (specFilterCloseBtn) {
+        specFilterCloseBtn.addEventListener("click", function () {
+          setSpecDrawerOpen(false);
+        });
+      }
+      if (specFilterBackdrop) {
+        specFilterBackdrop.addEventListener("click", function () {
+          setSpecDrawerOpen(false);
+        });
+      }
+      if (specFilterResetBtn) {
+        specFilterResetBtn.addEventListener("click", resetAllSpecFilters);
+      }
+      if (specShowBtn) {
+        specShowBtn.addEventListener("click", function () {
+          setSpecDrawerOpen(false);
+          if (activeCatalogFilter === "accessories") {
+            activeCatalogFilter = "all";
+            renderCatalog("all", activeCatalogQuery);
+          }
+          catalogGrid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      }
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && specFilterPanel && specFilterPanel.classList.contains("open")) {
+          setSpecDrawerOpen(false);
+        }
+      });
+
+      if (specFilterPanel) {
+        specFilterPanel.addEventListener("click", function (ev) {
+          var t = ev.target;
+          if (!t || !t.closest) return;
+          var nb = t.closest("[data-quick-net]");
+          if (nb) {
+            var nv = nb.getAttribute("data-quick-net");
+            var idx = specFilters.networks.indexOf(nv);
+            if (idx === -1) specFilters.networks.push(nv);
+            else specFilters.networks.splice(idx, 1);
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+            return;
+          }
+          var hb = t.closest("[data-quick-hz]");
+          if (hb) {
+            var hv = hb.getAttribute("data-quick-hz");
+            var hIdx = specFilters.hz.indexOf(hv);
+            if (hIdx === -1) specFilters.hz.push(hv);
+            else specFilters.hz.splice(hIdx, 1);
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+            return;
+          }
+          var bb = t.closest("[data-brand-chip]");
+          if (bb) {
+            var bv = bb.getAttribute("data-brand-chip");
+            specFilters.brand = specFilters.brand === bv ? "" : bv;
+            activeCatalogFilter = "all";
+            var tabs = catalogFilters.querySelectorAll(".filter-tab");
+            for (var ti = 0; ti < tabs.length; ti++) {
+              var isAll = tabs[ti].dataset.filter === "all";
+              tabs[ti].classList.toggle("active", isAll);
+              tabs[ti].setAttribute("aria-selected", isAll ? "true" : "false");
+            }
+            renderCatalog("all", activeCatalogQuery);
+            return;
+          }
+          var rb = t.closest("[data-ram-chip]");
+          if (rb) {
+            var rv = rb.getAttribute("data-ram-chip");
+            specFilters.ram = specFilters.ram === rv ? "" : rv;
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+            return;
+          }
+          var rmb = t.closest("[data-rom-chip]");
+          if (rmb) {
+            var rmv = rmb.getAttribute("data-rom-chip");
+            specFilters.rom = specFilters.rom === rmv ? "" : rmv;
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+            return;
+          }
+          var cb = t.closest("[data-cam-chip]");
+          if (cb) {
+            var cv = cb.getAttribute("data-cam-chip");
+            specFilters.camera = specFilters.camera === cv ? "" : cv;
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+            return;
+          }
+          var batb = t.closest("[data-bat-chip]");
+          if (batb) {
+            var batv = batb.getAttribute("data-bat-chip");
+            specFilters.battery = specFilters.battery === batv ? "" : batv;
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+            return;
+          }
+          var chgb = t.closest("[data-chg-chip]");
+          if (chgb) {
+            var chgv = chgb.getAttribute("data-chg-chip");
+            specFilters.charging = specFilters.charging === chgv ? "" : chgv;
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+            return;
+          }
+          var pb = t.closest("[data-price-preset]");
+          if (pb) {
+            var pv = pb.getAttribute("data-price-preset");
+            var curKey = specFilters.priceMin + "-" + specFilters.priceMax;
+            if (pv === curKey) {
+              specFilters.priceMin = "";
+              specFilters.priceMax = "";
+            } else {
+              var parts = pv.split("-");
+              specFilters.priceMin = parts[0] || "";
+              specFilters.priceMax = parts[1] || "";
+            }
+            if (sfPriceMin) sfPriceMin.value = specFilters.priceMin;
+            if (sfPriceMax) sfPriceMax.value = specFilters.priceMax;
+            if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+            renderCatalog(activeCatalogFilter, activeCatalogQuery);
+          }
+        });
+      }
+
+      function bindSpecSelect(el, key) {
+        if (!el) return;
+        el.addEventListener("change", function () {
+          specFilters[key] = el.value;
+          if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+          renderCatalog(activeCatalogFilter, activeCatalogQuery);
+        });
+      }
+      bindSpecSelect(sfDisplay, "display");
+      bindSpecSelect(sfChipset, "chipset");
+      bindSpecSelect(sfSort, "sort");
+
+      if (sfPriceSlider) {
+        syncPriceSliderTrack();
+        sfPriceSlider.addEventListener("input", function () {
+          var v = parseInt(sfPriceSlider.value, 10);
+          specFilters.priceMax = (!isNaN(v) && v < SLIDER_MAX_PRICE) ? String(v) : "";
+          if (sfPriceMax) sfPriceMax.value = specFilters.priceMax;
+          if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+          syncPriceSliderTrack();
+          renderCatalog(activeCatalogFilter, activeCatalogQuery);
+        });
+      }
+      if (sfPriceMin) {
+        sfPriceMin.addEventListener("input", function () {
+          specFilters.priceMin = sfPriceMin.value.trim();
+          if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+          renderCatalog(activeCatalogFilter, activeCatalogQuery);
+        });
+      }
+      if (sfPriceMax) {
+        sfPriceMax.addEventListener("input", function () {
+          specFilters.priceMax = sfPriceMax.value.trim();
+          if (activeCatalogFilter === "accessories") activeCatalogFilter = "all";
+          renderCatalog(activeCatalogFilter, activeCatalogQuery);
+        });
+      }
+
       function renderCatalog(filter, query) {
         if (filter != null) activeCatalogFilter = filter;
         if (query != null) activeCatalogQuery = query;
@@ -11536,13 +13682,31 @@
           var accCount = renderAccessories(activeAccCategory, activeCatalogQuery);
           catalogCountEl.textContent = "Showing " + accCount + " of " + ACCESSORY_ITEMS.length + " official accessories";
           catalogSearchClear.hidden = !activeCatalogQuery.length;
+          syncSpecFilterUI(0);
           return;
         }
 
+        var matched = [];
         for (var i = 0; i < CATALOG_ITEMS.length; i++) {
-          var item = CATALOG_ITEMS[i];
-          if (activeCatalogFilter !== "all" && item.series !== activeCatalogFilter) continue;
-          if (!itemMatchesQuery(item, activeCatalogQuery)) continue;
+          var candidate = CATALOG_ITEMS[i];
+          if (activeCatalogFilter !== "all" && candidate.series !== activeCatalogFilter) continue;
+          if (!itemMatchesQuery(candidate, activeCatalogQuery)) continue;
+          if (!itemMatchesSpecFilters(candidate)) continue;
+          matched.push(candidate);
+        }
+
+        if (specFilters.sort === "price-asc") {
+          matched.sort(function (a, b) { return parsePriceNum(a.priceMmks) - parsePriceNum(b.priceMmks); });
+        } else if (specFilters.sort === "price-desc") {
+          matched.sort(function (a, b) { return parsePriceNum(b.priceMmks) - parsePriceNum(a.priceMmks); });
+        } else if (specFilters.sort === "battery-desc") {
+          matched.sort(function (a, b) { return parseItemBattery(b) - parseItemBattery(a); });
+        } else if (specFilters.sort === "ram-desc") {
+          matched.sort(function (a, b) { return parseItemMaxRam(b) - parseItemMaxRam(a); });
+        }
+
+        for (var mIdx = 0; mIdx < matched.length; mIdx++) {
+          var item = matched[mIdx];
           shown++;
 
           var card = document.createElement("article");
@@ -11557,6 +13721,17 @@
           var price = document.createElement("span");
           price.className = "card-price";
           price.textContent = item.priceMmks || "1,150,000 MMK";
+
+          var microParts = [];
+          var netList = getItemNetworkTags(item);
+          if (netList.length) microParts.push(netList[0]);
+          var hzNum = parseItemHz(item);
+          if (hzNum) microParts.push(hzNum + "Hz");
+          var batNum = parseItemBattery(item);
+          if (batNum) microParts.push(batNum.toLocaleString("en-US") + " mAh");
+          var microSpecs = document.createElement("span");
+          microSpecs.className = "card-micro-specs";
+          microSpecs.textContent = microParts.join(" · ");
 
           var actionsRow = document.createElement("div");
           actionsRow.className = "card-actions";
@@ -11596,6 +13771,7 @@
             card.appendChild(createCardRatingButton("phone", item.id, item.name));
           }
           card.appendChild(price);
+          if (microSpecs.textContent) card.appendChild(microSpecs);
           card.appendChild(actionsRow);
           card.appendChild(media);
 
@@ -11623,24 +13799,17 @@
           strong.textContent = "No phones found";
           var desc = document.createElement("p");
           desc.textContent = activeCatalogQuery.trim()
-            ? 'No models match "' + activeCatalogQuery.trim() + '". See official accessories below or try another search.'
-            : "No models in this series right now.";
+            ? 'No models match "' + activeCatalogQuery.trim() + '" with the selected filters.'
+            : "No models match the selected filters right now. Try adjusting or resetting your filters.";
           var resetBtn = document.createElement("button");
           resetBtn.type = "button";
           resetBtn.className = "catalog-empty-btn";
           resetBtn.textContent = "Show all models";
           resetBtn.addEventListener("click", function () {
-            activeCatalogFilter = "all";
             activeCatalogQuery = "";
             catalogSearchInput.value = "";
             catalogSearchClear.hidden = true;
-            var tabs = catalogFilters.querySelectorAll(".filter-tab");
-            for (var t = 0; t < tabs.length; t++) {
-              var isAll = tabs[t].dataset.filter === "all";
-              tabs[t].classList.toggle("active", isAll);
-              tabs[t].setAttribute("aria-selected", isAll ? "true" : "false");
-            }
-            renderCatalog("all", "");
+            resetAllSpecFilters();
             renderAccessories("all", "");
           });
           empty.appendChild(strong);
@@ -11652,12 +13821,13 @@
         catalogGrid.appendChild(frag);
 
         var accShown = renderAccessories(activeAccCategory, activeCatalogQuery);
-        if (activeCatalogFilter === "all") {
+        if (activeCatalogFilter === "all" && countActiveSpecFilters() === 0) {
           catalogCountEl.textContent = "Showing " + shown + " models · " + accShown + " official accessories";
         } else {
           catalogCountEl.textContent = "Showing " + shown + " of " + CATALOG_ITEMS.length + " models";
         }
         catalogSearchClear.hidden = !activeCatalogQuery.length;
+        syncSpecFilterUI(shown);
       }
 
       catalogGrid.addEventListener("click", function (e) {
@@ -11766,6 +13936,7 @@
           tabs[i].setAttribute("aria-selected", isAct ? "true" : "false");
         }
         var filter = tab.dataset.filter || "all";
+        specFilters.brand = "";
         renderCatalog(filter, activeCatalogQuery);
         if (filter === "accessories") {
           accessoriesSection.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -12301,17 +14472,20 @@
         el.classList.add("cart-bounce");
       }
 
-      [heroCartBadge, catalogCartBadge, floatingCartCount, floatingCartBtn].forEach(function (el) {
+      [heroCartBadge, catalogCartBadge, menuCartCount, floatingCartCount, heroCartBtn, catalogCartBtn, floatingCartBtn].forEach(function (el) {
         if (!el) return;
-        el.addEventListener("animationend", function () {
-          el.classList.remove("cart-bounce");
+        el.addEventListener("animationend", function (ev) {
+          if (ev.target === el) el.classList.remove("cart-bounce");
         });
       });
 
       function triggerCartBounce() {
         triggerBounceEl(heroCartBadge);
         triggerBounceEl(catalogCartBadge);
+        triggerBounceEl(menuCartCount);
         triggerBounceEl(floatingCartCount);
+        triggerBounceEl(heroCartBtn);
+        triggerBounceEl(catalogCartBtn);
         if (floatingCartBtn && floatingCartBtn.classList.contains("visible")) {
           triggerBounceEl(floatingCartBtn);
         }
@@ -14762,6 +16936,12 @@
           tTabs[k].classList.toggle("active", isT);
         }
 
+        if (mapLoadTimer) {
+          clearTimeout(mapLoadTimer);
+          mapLoadTimer = null;
+        }
+        var token = ++mapRenderToken;
+
         mapFrameWrap.textContent = "";
 
         if (!apiKey) {
@@ -14775,6 +16955,32 @@
           return;
         }
 
+        var loader = document.createElement("div");
+        loader.className = "map-loading-overlay";
+        loader.setAttribute("role", "status");
+        loader.setAttribute("aria-live", "polite");
+        var pinWrap = document.createElement("div");
+        pinWrap.className = "map-loader-pin-wrap";
+        var ring = document.createElement("span");
+        ring.className = "map-loader-ring";
+        ring.setAttribute("aria-hidden", "true");
+        pinWrap.appendChild(ring);
+        var pinSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        pinSvg.setAttribute("viewBox", "0 0 24 24");
+        pinSvg.setAttribute("fill", "currentColor");
+        pinSvg.setAttribute("aria-hidden", "true");
+        pinSvg.setAttribute("class", "map-loader-pin");
+        var pinPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        pinPath.setAttribute("d", "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z");
+        pinSvg.appendChild(pinPath);
+        pinWrap.appendChild(pinSvg);
+        var loaderText = document.createElement("span");
+        loaderText.className = "map-loader-text";
+        loaderText.textContent = activeMapMode === "directions" ? "Loading route map..." : "Loading store location...";
+        loader.appendChild(pinWrap);
+        loader.appendChild(loaderText);
+        mapFrameWrap.appendChild(loader);
+
         var baseUrl;
         var params;
         if (activeMapMode === "directions") {
@@ -14786,8 +16992,7 @@
             mode: activeTravelMode,
             units: "metric",
             language: "en",
-            region: "MM",
-            solution_id: "gmp_mcp_codeassist_v1_aistudio"
+            region: "MM"
           });
           setStatus(currentOrigin
             ? "Showing " + activeTravelMode + " route from your starting location."
@@ -14799,10 +17004,21 @@
             q: branch.query,
             zoom: "16",
             language: "en",
-            region: "MM",
-            solution_id: "gmp_mcp_codeassist_v1_aistudio"
+            region: "MM"
           });
           setStatus("Tap Directions to view route guidance or Open in Google Maps for turn-by-turn navigation.");
+        }
+
+        var settled = false;
+        function revealMap() {
+          if (settled || token !== mapRenderToken) return;
+          settled = true;
+          if (mapLoadTimer) {
+            clearTimeout(mapLoadTimer);
+            mapLoadTimer = null;
+          }
+          iframe.classList.add("is-loaded");
+          loader.classList.add("is-hidden");
         }
 
         var iframe = document.createElement("iframe");
@@ -14810,28 +17026,60 @@
         iframe.height = "380";
         iframe.style.border = "0";
         iframe.setAttribute("frameborder", "0");
-        iframe.setAttribute("loading", "lazy");
+        iframe.setAttribute("loading", "eager");
         iframe.setAttribute("allowfullscreen", "");
         iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
         iframe.setAttribute("title", branch.name + " Google Map");
-        iframe.src = baseUrl + "?" + params.toString();
-        iframe.addEventListener("error", function () {
-          setStatus("Could not load embedded map. Use Open in Google Maps below.");
+        iframe.addEventListener("load", function () {
+          setTimeout(revealMap, 120);
         });
+        iframe.addEventListener("error", function () {
+          revealMap();
+          if (token === mapRenderToken) {
+            setStatus("Could not load embedded map. Use Open in Google Maps below.");
+          }
+        });
+        iframe.src = baseUrl + "?" + params.toString();
         mapFrameWrap.appendChild(iframe);
+
+        mapLoadTimer = setTimeout(revealMap, 10000);
       }
+
+      var mapLoadTimer = null;
+      var mapRenderToken = 0;
+      var mapCloseTimer = null;
 
       function openMapModal(branchKey, mode) {
         if (!mapModal) return;
+        if (mapCloseTimer) {
+          clearTimeout(mapCloseTimer);
+          mapCloseTimer = null;
+        }
         activeBranchKey = BRANCHES[branchKey] ? branchKey : "branch1";
         activeMapMode = mode === "directions" ? "directions" : "place";
         mapModal.hidden = false;
+        void mapModal.offsetWidth;
+        mapModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        document.body.style.overflowX = "hidden";
         renderMapEmbed();
       }
 
       function closeMapModal() {
         if (!mapModal) return;
-        mapModal.hidden = true;
+        mapModal.classList.remove("open");
+        if (mapCloseTimer) clearTimeout(mapCloseTimer);
+        mapCloseTimer = setTimeout(function () {
+          if (!mapModal.classList.contains("open")) {
+            mapModal.hidden = true;
+          }
+          var otherOpen = document.querySelector(".modal-backdrop:not([hidden])");
+          if (!otherOpen) {
+            document.body.style.overflow = "";
+            document.body.style.overflowX = "hidden";
+          }
+          mapCloseTimer = null;
+        }, 180);
       }
 
       document.addEventListener("click", function (ev) {
@@ -14883,35 +17131,79 @@
         });
       }
 
+      var gpsDefaultLabel = mapGpsBtn ? mapGpsBtn.textContent : "Use My Location";
+
+      function setGpsBusy(busy) {
+        if (!mapGpsBtn) return;
+        mapGpsBtn.disabled = busy;
+        mapGpsBtn.textContent = busy ? "Locating..." : gpsDefaultLabel;
+        mapGpsBtn.style.opacity = busy ? "0.65" : "";
+        mapGpsBtn.style.cursor = busy ? "wait" : "";
+      }
+
+      function applyGpsPosition(pos) {
+        var lat = pos.coords.latitude.toFixed(6);
+        var lng = pos.coords.longitude.toFixed(6);
+        var acc = Math.round(pos.coords.accuracy || 0);
+        currentOrigin = lat + "," + lng;
+        if (mapOriginInput) mapOriginInput.value = currentOrigin;
+        activeMapMode = "directions";
+        setGpsBusy(false);
+        renderMapEmbed();
+        setStatus(
+          "Showing " + activeTravelMode + " route from your current location"
+          + (acc > 0 ? " (~" + acc + " m accuracy)." : ".")
+        );
+      }
+
+      function handleGpsError(err, retried) {
+        var code = err && typeof err.code === "number" ? err.code : 0;
+        var msg = err && err.message ? String(err.message).toLowerCase() : "";
+        if (!retried && (code === 2 || code === 3)) {
+          setStatus("Refining your location...");
+          navigator.geolocation.getCurrentPosition(
+            applyGpsPosition,
+            function (fallbackErr) { handleGpsError(fallbackErr, true); },
+            { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }
+          );
+          return;
+        }
+        setGpsBusy(false);
+        if (code === 1 && (msg.indexOf("permissions policy") !== -1 || msg.indexOf("disabled in this document") !== -1)) {
+          setStatus("This preview blocks GPS access. Open the app in a new tab, type your starting point, or tap Open in Google Maps.");
+        } else if (code === 1) {
+          setStatus("Location permission is blocked. Allow location access in browser settings, type your starting point, or tap Open in Google Maps.");
+        } else if (code === 2) {
+          setStatus("Unable to detect your location right now. Check GPS/Wi-Fi, type your starting point, or tap Open in Google Maps.");
+        } else if (code === 3) {
+          setStatus("Location request timed out. Tap Use My Location to retry or type your starting point.");
+        } else {
+          setStatus("Could not get your location. Type your starting point or tap Open in Google Maps.");
+        }
+      }
+
       if (mapGpsBtn) {
         mapGpsBtn.addEventListener("click", function () {
           if (!navigator.geolocation) {
             setStatus("Geolocation is not supported on this device. Please type your starting location.");
             return;
           }
-          setStatus("Requesting your current location...");
+          setGpsBusy(true);
+          setStatus("Finding your current location...");
           navigator.geolocation.getCurrentPosition(
-            function (pos) {
-              var lat = pos.coords.latitude.toFixed(6);
-              var lng = pos.coords.longitude.toFixed(6);
-              currentOrigin = lat + "," + lng;
-              if (mapOriginInput) mapOriginInput.value = currentOrigin;
-              activeMapMode = "directions";
-              renderMapEmbed();
-            },
-            function () {
-              setStatus("Location access denied. Type your starting point or tap Open in Google Maps.");
-            },
-            { enableHighAccuracy: true, timeout: 10000 }
+            applyGpsPosition,
+            function (err) { handleGpsError(err, false); },
+            { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
           );
         });
       }
 
       document.addEventListener("keydown", function (ev) {
         if (ev.key === "Escape" && mapModal && !mapModal.hidden) {
+          ev.stopPropagation();
           closeMapModal();
         }
-      });
+      }, true);
     })();
   </script>
 </body>
