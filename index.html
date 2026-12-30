@@ -9,6 +9,7 @@
   <meta property="og:description" content="Winn Mobile Yangon flagship smartphones in four satin finishes: magenta satin, deep sapphire, cocoa copper and violet pearl." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="gmp-api-key" content="%VITE_GOOGLE_MAPS_API_KEY%" />
   <link rel="icon" type="image/png" href="/assets/aistudio/winn_logo_transparent.png" />
   <link rel="preload" href="https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2" as="font" type="font/woff2" crossorigin />
   <script>document.documentElement.classList.add('js');</script>
@@ -101,6 +102,12 @@
       overflow: hidden;
       isolation: isolate;
       background: var(--magenta);
+    }
+
+    @media (min-width: 580px) and (max-width: 1024px) {
+      .hero {
+        height: min(100svh, 760px);
+      }
     }
 
     /* Layer 0: dot grid + official model ad backdrop */
@@ -443,7 +450,7 @@
       height: 40%;
     }
 
-    /* Layer 4: spec panel */
+    /* Layer 4: spec panel (frosted glass) */
     .panel {
       position: absolute;
       left: 50%;
@@ -452,9 +459,23 @@
       z-index: 4;
       width: min(calc(100% - 48px), max(calc(1313 * var(--u)), 880px));
       padding: calc(16 * var(--u)) calc(29 * var(--u)) calc(13.5 * var(--u)) calc(32 * var(--u));
-      border-radius: max(12px, calc(17 * var(--u)));
-      background: var(--panel);
+      border-radius: max(14px, calc(18 * var(--u)));
+      background: linear-gradient(135deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .42) 52%, rgba(240, 245, 255, .54) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, .65);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .86),
+        inset 0 -1px 0 rgba(255, 255, 255, .28),
+        0 18px 42px rgba(15, 20, 35, .16),
+        0 3px 10px rgba(15, 20, 35, .07);
       color: var(--ink);
+    }
+
+    @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+      .panel {
+        background: rgba(248, 250, 252, .94);
+      }
     }
 
     .panel-head {
@@ -467,28 +488,38 @@
 
     .panel-head h2 {
       font-size: max(13px, calc(18 * var(--u)));
-      font-weight: 435;
+      font-weight: 500;
       line-height: 1;
       letter-spacing: -.013em;
       white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
     }
 
     .specs-btn {
       width: max(100px, calc(135 * var(--u)));
       height: max(24px, calc(30 * var(--u)));
       border-radius: 99px;
-      background: var(--white);
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, .9);
       color: var(--ink);
-      box-shadow: 0 2px 8px rgba(20, 20, 30, .07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 12px rgba(15, 20, 35, .08);
       font-size: max(11px, calc(12.5 * var(--u)));
-      font-weight: 530;
+      font-weight: 560;
       letter-spacing: .006em;
       white-space: nowrap;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      transition: background 160ms ease, box-shadow 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .specs-btn:hover {
+      background: rgba(255, 255, 255, .95);
+      box-shadow: inset 0 1px 0 #ffffff, 0 6px 16px rgba(15, 20, 35, .12);
     }
 
     .specs-btn:active {
@@ -524,7 +555,7 @@
       top: 0;
       bottom: 0;
       width: 1px;
-      background: var(--divider);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .1) 0%, rgba(29, 34, 43, .16) 50%, rgba(255, 255, 255, .1) 100%);
     }
 
     .spec:first-child {
@@ -547,20 +578,21 @@
 
     .spec dt {
       font-size: max(11px, calc(12.9 * var(--u)));
-      font-weight: 400;
+      font-weight: 450;
       letter-spacing: -.02em;
-      color: var(--muted);
+      color: rgba(29, 34, 43, .72);
       white-space: nowrap;
     }
 
     .spec dd {
       margin-top: calc(7.5 * var(--u));
       font-size: max(11.5px, calc(14.5 * var(--u)));
-      font-weight: 560;
+      font-weight: 580;
       letter-spacing: .008em;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
       white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
     }
 
     /* Panel: short tier */
@@ -621,15 +653,15 @@
     .hero.tall.narrow .spec dt { font-size: 11px; letter-spacing: 0; }
 
     /* Panel: tall + tablet */
-    .hero.tall.tablet .panel { bottom: 24px; width: min(calc(100% - 40px), 960px); padding: 24px 26px 28px; border-radius: 22px; }
-    .hero.tall.tablet .panel-head { height: 42px; }
-    .hero.tall.tablet .panel-head h2 { font-size: 23px; }
-    .hero.tall.tablet .specs-btn { width: 146px; height: 42px; font-size: 14.5px; }
-    .hero.tall.tablet .specs { margin-top: 24px; row-gap: 28px; }
-    .hero.tall.tablet .spec { grid-template-columns: 22px max-content; column-gap: 12px; padding-left: 20px; }
+    .hero.tall.tablet .panel { bottom: 18px; width: min(calc(100% - 36px), 920px); padding: 16px 20px 18px; border-radius: 18px; }
+    .hero.tall.tablet .panel-head { height: 34px; gap: 12px; }
+    .hero.tall.tablet .panel-head h2 { font-size: 17.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .hero.tall.tablet .specs-btn { width: auto; min-width: 122px; padding: 0 14px; height: 34px; font-size: 12.5px; }
+    .hero.tall.tablet .specs { margin-top: 14px; row-gap: 12px; }
+    .hero.tall.tablet .spec { grid-template-columns: 18px minmax(0, 1fr); column-gap: 9px; padding-left: 16px; min-width: 0; }
     .hero.tall.tablet.cols-3 .spec:nth-child(3n+1) { padding-left: 2px; }
-    .hero.tall.tablet .spec dt { font-size: 15px; }
-    .hero.tall.tablet .spec dd { margin-top: 5px; font-size: 18px; }
+    .hero.tall.tablet .spec dt { font-size: 12px; }
+    .hero.tall.tablet .spec dd { margin-top: 3px; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
 
     /* Modals (Specs & Contact) */
     .modal-backdrop {
@@ -834,7 +866,11 @@
       height: max(24px, calc(30 * var(--u)));
       padding: 0 max(10px, calc(13 * var(--u)));
       border-radius: 99px;
-      background: rgba(29, 34, 43, .08);
+      background: rgba(255, 255, 255, .44);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, .64);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 2px 8px rgba(15, 20, 35, .06);
       color: var(--ink);
       font-size: max(11px, calc(12.2 * var(--u)));
       font-weight: 540;
@@ -844,11 +880,13 @@
       align-items: center;
       gap: 7px;
       flex-shrink: 0;
-      transition: background 160ms ease, color 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .race-toggle-btn:hover {
-      background: rgba(29, 34, 43, .13);
+      background: rgba(255, 255, 255, .66);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 4px 12px rgba(15, 20, 35, .09);
     }
 
     .race-toggle-btn:active {
@@ -976,12 +1014,18 @@
 
     /* Racing Mode dark glass panel skin */
     .hero.racing .panel {
-      background: rgba(14, 17, 24, .88);
+      background: linear-gradient(135deg, rgba(20, 24, 34, .76) 0%, rgba(12, 15, 22, .84) 100%);
       color: #f4f6fa;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 22px 48px rgba(0, 0, 0, .42);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(255, 255, 255, .18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 -1px 0 rgba(255, 255, 255, .04), 0 22px 48px rgba(0, 0, 0, .45);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       overflow: hidden;
+    }
+
+    .hero.racing .panel-head h2,
+    .hero.racing .spec dd {
+      text-shadow: none;
     }
 
     .hero.racing .panel :focus-visible {
@@ -989,7 +1033,7 @@
     }
 
     .hero.racing .spec::before {
-      background: rgba(255, 255, 255, .12);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .02) 0%, rgba(255, 255, 255, .16) 50%, rgba(255, 255, 255, .02) 100%);
     }
 
     .hero.racing .spec-icon {
@@ -997,7 +1041,7 @@
     }
 
     .hero.racing .spec dt {
-      color: rgba(244, 246, 250, .62);
+      color: rgba(244, 246, 250, .66);
     }
 
     .hero.racing .spec dd {
@@ -1005,19 +1049,28 @@
     }
 
     .hero.racing .specs-btn {
-      background: rgba(255, 255, 255, .1);
+      background: rgba(255, 255, 255, .12);
+      border-color: rgba(255, 255, 255, .2);
       color: #fff;
-      box-shadow: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
     }
 
     .hero.racing .specs-btn:hover {
-      background: rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .2);
+      border-color: rgba(255, 255, 255, .28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
     }
 
     .hero.racing .race-toggle-btn {
       background: rgba(255, 225, 0, .14);
+      border-color: rgba(255, 225, 0, .38);
       color: var(--arrow);
-      box-shadow: inset 0 0 0 1px rgba(255, 225, 0, .35);
+      box-shadow: inset 0 1px 0 rgba(255, 225, 0, .2);
+    }
+
+    .hero.racing .race-toggle-btn:hover {
+      background: rgba(255, 225, 0, .2);
+      border-color: rgba(255, 225, 0, .48);
     }
 
     .hero.racing .race-switch {
@@ -1265,9 +1318,9 @@
 
     .hero.tall.tablet .race-toggle-btn,
     .hero.tall.tablet .race-run-btn {
-      height: 42px;
-      padding: 0 16px;
-      font-size: 14px;
+      height: 34px;
+      padding: 0 13px;
+      font-size: 12.5px;
     }
 
     .hero.tall.narrow .race-label-full {
@@ -1313,9 +1366,10 @@
     }
 
     .catalog-head {
-      max-width: 1440px;
+      width: 100%;
+      max-width: none;
       margin: 0 auto 28px;
-      padding: 0 32px;
+      padding: 0 clamp(20px, 3vw, 56px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1337,39 +1391,66 @@
     }
 
     .catalog-filters {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 10px;
-      background: #f2f3f6;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      background: transparent;
     }
 
     .filter-tab {
-      height: 34px;
+      height: 36px;
       padding: 0 14px;
-      border-radius: 7px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
       font-size: 13px;
       font-weight: 500;
-      color: var(--muted);
+      color: #334155;
       white-space: nowrap;
-      transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 20, 30, .05);
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
     }
 
     .filter-tab:hover {
+      background: #f1f5f9;
+      border-color: #64748b;
       color: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(15, 20, 30, .09);
+    }
+
+    .filter-tab:active {
+      transform: translateY(0) scale(0.97);
+      box-shadow: 0 1px 2px rgba(15, 20, 30, .06);
+    }
+
+    .filter-tab:focus-visible {
+      outline: 2px solid #ea580c;
+      outline-offset: 2px;
     }
 
     .filter-tab.active {
-      background: #ffffff;
-      color: var(--ink);
-      box-shadow: 0 1px 4px rgba(15, 20, 30, .08);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(15, 20, 30, .18);
+    }
+
+    .filter-tab.active:hover {
+      background: #1f2633;
+      border-color: #1f2633;
+      color: #ffffff;
     }
 
     .catalog-toolbar {
-      max-width: 1440px;
+      width: 100%;
+      max-width: none;
       margin: 0 auto 20px;
-      padding: 0 32px;
+      padding: 0 clamp(20px, 3vw, 56px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1496,14 +1577,33 @@
     }
 
     .catalog-grid {
-      max-width: 1440px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: none;
+      margin: 0;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1px;
       background: #eceef2;
       border-top: 1px solid #eceef2;
       border-bottom: 1px solid #eceef2;
+    }
+
+    @media (min-width: 1680px) {
+      .catalog-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 2160px) {
+      .catalog-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 2720px) {
+      .catalog-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
     }
 
     .catalog-card {
@@ -1598,9 +1698,10 @@
     }
 
     .catalog-footer {
-      max-width: 1440px;
+      width: 100%;
+      max-width: none;
       margin: 44px auto 0;
-      padding: 24px 32px 0;
+      padding: 24px clamp(20px, 3vw, 56px) 0;
       border-top: 1px solid #e4e7ec;
       display: flex;
       flex-direction: column;
@@ -1668,6 +1769,261 @@
       height: 14px;
       margin-top: 0;
       color: #ea580c;
+    }
+
+    .branch-map-btn {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.45;
+      transition: color 150ms ease;
+    }
+    .branch-map-btn:hover {
+      color: #ea580c;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .branch-map-btn:focus-visible {
+      outline: 2px solid #ea580c;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .branch-map-btn .map-hint-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #c2410c;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .branch-map-btn:hover .map-hint-tag {
+      background: #ffedd5;
+      border-color: #fb923c;
+    }
+
+    /* Quota Banner (Google Maps Demo Key) */
+    .gmp-quota-banner {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #78350f;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    }
+    .gmp-quota-banner[hidden] {
+      display: none !important;
+    }
+    .gmp-quota-banner a {
+      color: #451a03;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Store Location & Directions Google Maps Modal */
+    .map-modal-card {
+      width: min(100%, 780px);
+      padding: 22px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .map-branch-tabs,
+    .map-mode-tabs,
+    .map-travel-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .map-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .map-tab-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .map-tab-btn:hover {
+      background: #f1f5f9;
+      border-color: #64748b;
+      color: var(--ink);
+    }
+    .map-tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .map-dir-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .map-dir-bar[hidden] {
+      display: none !important;
+    }
+    .map-origin-input {
+      flex: 1 1 200px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+    }
+    .map-origin-input:focus {
+      outline: 2px solid #ea580c;
+      outline-offset: 1px;
+      border-color: #ea580c;
+    }
+    .map-action-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .map-action-btn:hover {
+      background: #f1f5f9;
+      border-color: #64748b;
+    }
+    .map-action-btn.primary {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+    .map-action-btn.primary:hover {
+      background: #c2410c;
+      border-color: #c2410c;
+    }
+    .map-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      min-height: 260px;
+      border-radius: 12px;
+      border: 1px solid #dde3ec;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .map-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      color: #475569;
+      font-size: 13px;
+    }
+    .map-status-note {
+      font-size: 12px;
+      color: #64748b;
+      min-height: 16px;
+    }
+    .map-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .map-branch-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+    .map-branch-info strong {
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .map-open-link {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background 150ms ease;
+    }
+    .map-open-link:hover {
+      background: #ea580c;
+    }
+    @media (max-width: 600px) {
+      .map-modal-card {
+        padding: 16px;
+      }
+      .map-frame-wrap {
+        height: 300px;
+      }
     }
 
     .footer-bottom-row {
@@ -2433,9 +2789,10 @@
 
     /* --- Official Accessories Catalog & Modal Styles --- */
     .acc-section {
-      max-width: 1440px;
+      width: 100%;
+      max-width: none;
       margin: 48px auto 0;
-      padding: 44px 32px 12px;
+      padding: 44px clamp(20px, 3vw, 56px) 12px;
       border-top: 1px solid #e8ebf0;
     }
 
@@ -2481,34 +2838,57 @@
     .acc-filters {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
-      background: #f1f3f7;
-      padding: 4px;
-      border-radius: 9px;
+      background: transparent;
+      padding: 0;
     }
 
     .acc-filter-tab {
-      padding: 7px 14px;
-      border-radius: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
       font-size: 12.5px;
       font-weight: 500;
-      background: transparent;
-      color: #556070;
-      border: none;
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
       cursor: pointer;
-      transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+      box-shadow: 0 1px 2px rgba(15, 20, 30, .05);
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
     }
 
     .acc-filter-tab:hover {
+      background: #f1f5f9;
+      border-color: #64748b;
       color: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(15, 20, 30, .09);
+    }
+
+    .acc-filter-tab:active {
+      transform: translateY(0) scale(0.97);
+      box-shadow: 0 1px 2px rgba(15, 20, 30, .06);
+    }
+
+    .acc-filter-tab:focus-visible {
+      outline: 2px solid #ea580c;
+      outline-offset: 2px;
     }
 
     .acc-filter-tab.active {
-      background: #ffffff;
-      color: var(--ink);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
       font-weight: 600;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, .07);
+      box-shadow: 0 3px 10px rgba(15, 20, 30, .18);
+    }
+
+    .acc-filter-tab.active:hover {
+      background: #1f2633;
+      border-color: #1f2633;
+      color: #ffffff;
     }
 
     .acc-grid {
@@ -2843,6 +3223,18 @@
       line-height: 1.4;
     }
 
+    @media (min-width: 1680px) {
+      .acc-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 2160px) {
+      .acc-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 1080px) {
       .acc-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3013,11 +3405,13 @@
       flex-shrink: 0;
     }
     .hero-cart-btn .cart-badge {
+      display: inline-block;
       font-size: 11px;
       font-weight: 700;
       color: #ea580c;
       min-width: 14px;
       text-align: center;
+      transform-origin: center;
     }
     .hero-cart-btn .cart-badge[hidden] {
       display: none;
@@ -3132,32 +3526,32 @@
       padding: 0 6px;
     }
     .hero.tall.tablet .nav {
-      gap: 12px;
-      height: 76px;
-      padding: 0 24px;
+      gap: 10px;
+      height: 64px;
+      padding: 0 22px;
     }
     .hero.tall.tablet .menu-btn {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
     }
     .hero.tall.tablet .menu-popover {
-      left: 24px;
-      top: 70px;
+      left: 22px;
+      top: 60px;
     }
     .hero.tall.tablet .logo {
-      font-size: 22px;
+      font-size: 20px;
       letter-spacing: 0.14em;
     }
     .hero.tall.tablet .hero-cart-btn {
-      height: 42px;
-      min-width: 44px;
-      padding: 0 13px;
-      font-size: 13px;
+      height: 38px;
+      min-width: 42px;
+      padding: 0 12px;
+      font-size: 12.5px;
     }
     .hero.tall.tablet .contact {
-      height: 42px;
-      padding: 0 16px;
-      font-size: 13.5px;
+      height: 38px;
+      padding: 0 15px;
+      font-size: 13px;
     }
 
     .catalog-toolbar-right {
@@ -3371,6 +3765,28 @@
       color: #fed7aa;
       font-size: 12.5px;
       font-weight: 600;
+    }
+
+    @keyframes cartBadgeBounce {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.38); }
+      55% { transform: scale(0.9); }
+      78% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+    @keyframes floatingCartBounce {
+      0% { transform: translateY(0) scale(1); }
+      28% { transform: translateY(-4px) scale(1.09); }
+      54% { transform: translateY(0) scale(0.96); }
+      76% { transform: translateY(-1px) scale(1.03); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .cart-badge.cart-bounce,
+    .floating-cart-count.cart-bounce {
+      animation: cartBadgeBounce 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .floating-cart-btn.visible.cart-bounce {
+      animation: floatingCartBounce 480ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Toast feedback */
@@ -4039,6 +4455,11 @@
       .cart-toast {
         transition: none !important;
       }
+      .cart-badge.cart-bounce,
+      .floating-cart-count.cart-bounce,
+      .floating-cart-btn.visible.cart-bounce {
+        animation: none !important;
+      }
     }
 
     /* --- Customer Reviews & Star Ratings --- */
@@ -4132,9 +4553,10 @@
     }
 
     .rev-section {
-      max-width: 1260px;
+      width: 100%;
+      max-width: none;
       margin: 0 auto;
-      padding: 64px 28px 52px;
+      padding: 64px clamp(20px, 3vw, 56px) 52px;
       border-top: 1px solid #e6e9ef;
     }
     .rev-head {
@@ -4200,97 +4622,292 @@
       border-color: #cbd2dc;
     }
 
-    /* Summary & Distribution */
+    /* Summary & Market-Rate Trend Chart */
     .rev-overview {
       display: grid;
-      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-      gap: 28px;
-      padding: 24px 26px;
-      border: 1px solid #e5e8ee;
+      grid-template-columns: minmax(230px, 275px) minmax(0, 1fr);
+      gap: 20px 24px;
+      padding: 22px 24px 20px;
+      border: 1px solid #dde3ec;
       border-radius: 16px;
-      background: #f8fafc;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: 0 8px 24px rgba(15, 20, 32, .05);
       margin-bottom: 24px;
-      align-items: center;
+      align-items: stretch;
     }
     .rev-score-col {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
-      padding-right: 24px;
+      gap: 12px;
+      padding-right: 22px;
       border-right: 1px solid #e2e8f0;
     }
+    .rev-market-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    .rev-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
     .rev-big-score {
-      font-size: 52px;
+      font-size: 48px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: -.04em;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
+    .rev-score-max {
+      font-size: 15px;
+      font-weight: 600;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+    .rev-market-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .01em;
+    }
+    .rev-market-delta.up {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .rev-market-delta.down {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    .rev-market-delta.flat {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
     .rev-score-meta {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #475569;
       font-weight: 500;
+      margin-top: 3px;
     }
     .rev-score-branch {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #64748b;
+    }
+    .rev-market-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .rev-mstat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rev-mstat-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #94a3b8;
+    }
+    .rev-mstat-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .rev-mstat-val.up {
+      color: #059669;
+    }
+    .rev-mstat-val.down {
+      color: #dc2626;
+    }
+
+    .rev-chart-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 8px;
+    }
+    .rev-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .rev-chart-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: .01em;
+    }
+    .rev-chart-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .rev-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .rev-legend-line {
+      width: 12px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: #10b981;
+      display: inline-block;
+    }
+    .rev-legend-line.down {
+      background: #ef4444;
+    }
+    .rev-legend-bar {
+      width: 7px;
+      height: 9px;
+      border-radius: 2px;
+      background: rgba(16, 185, 129, .32);
+      border: 1px solid rgba(16, 185, 129, .55);
+      display: inline-block;
+    }
+    .rev-market-chart {
+      width: 100%;
+      min-height: 170px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 14px 16px 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rev-market-chart svg {
+      width: 100%;
+      height: auto;
+      min-height: 150px;
+      max-height: 200px;
+      display: block;
+    }
+    .rev-chart-empty {
+      font-size: 12.5px;
+      color: #94a3b8;
+      text-align: center;
+      padding: 36px 12px;
     }
 
     .rev-dist {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
     }
     .rev-dist-row {
-      display: grid;
-      grid-template-columns: 42px minmax(0, 1fr) 74px;
-      gap: 12px;
-      align-items: center;
-      padding: 4px 8px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 20, 30, .04);
       cursor: pointer;
       text-align: left;
       font: inherit;
-      transition: background 140ms ease, border-color 140ms ease;
+      transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
     }
     .rev-dist-row:hover {
-      background: #eef2f6;
+      background: #f1f5f9;
+      border-color: #64748b;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(15, 20, 30, .08);
+    }
+    .rev-dist-row:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .rev-dist-row:focus-visible {
+      outline: 2px solid #ea580c;
+      outline-offset: 2px;
     }
     .rev-dist-row.active {
-      background: #fff7ed;
-      border-color: #fdba74;
+      background: #0f1420;
+      border-color: #0f1420;
+      box-shadow: 0 4px 12px rgba(15, 20, 32, .18);
+    }
+    .rev-dist-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
     }
     .rev-dist-label {
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
     }
+    .rev-dist-row.active .rev-dist-label {
+      color: #ffffff;
+    }
     .rev-dist-track {
-      height: 8px;
+      display: block;
+      width: 100%;
+      height: 7px;
       border-radius: 99px;
       background: #e2e8f0;
       overflow: hidden;
     }
+    .rev-dist-row.active .rev-dist-track {
+      background: rgba(255, 255, 255, .18);
+    }
     .rev-dist-fill {
+      display: block;
       height: 100%;
       border-radius: 99px;
-      background: #f59e0b;
-      transition: width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+      background: #10b981;
+      transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1);
     }
+    .rev-dist-row[data-star="5"] .rev-dist-fill { background: #10b981; }
+    .rev-dist-row[data-star="4"] .rev-dist-fill { background: #22c55e; }
+    .rev-dist-row[data-star="3"] .rev-dist-fill { background: #f59e0b; }
+    .rev-dist-row[data-star="2"] .rev-dist-fill { background: #f97316; }
+    .rev-dist-row[data-star="1"] .rev-dist-fill { background: #ef4444; }
     .rev-dist-row.active .rev-dist-fill {
-      background: #ea580c;
+      background: #fbbf24;
     }
     .rev-dist-count {
-      font-size: 12px;
-      color: #64748b;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
       text-align: right;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+    }
+    .rev-dist-row.active .rev-dist-count {
+      color: #cbd5e1;
     }
 
     /* Review Composer */
@@ -4711,17 +5328,18 @@
     @media (max-width: 820px) {
       .rev-overview {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 16px;
+        padding: 18px;
       }
       .rev-score-col {
         border-right: none;
         border-bottom: 1px solid #e2e8f0;
         padding-right: 0;
-        padding-bottom: 16px;
-        flex-direction: row;
-        align-items: center;
-        gap: 16px;
-        flex-wrap: wrap;
+        padding-bottom: 14px;
+        gap: 10px;
+      }
+      .rev-dist {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .rev-grid {
         grid-template-columns: 1fr;
@@ -4737,8 +5355,8 @@
       .rev-form-grid {
         grid-template-columns: 1fr;
       }
-      .rev-dist-row {
-        grid-template-columns: 38px minmax(0, 1fr) 64px;
+      .rev-dist {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
       .rev-select {
@@ -5008,6 +5626,13 @@
   </style>
 </head>
 <body>
+  <div class="gmp-quota-banner" id="gmp-quota-banner" hidden role="alert">
+    <span>
+      Google Maps Platform quota reached. If you are the app owner, visit
+      <a href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors" target="_blank" rel="noopener noreferrer">maps developer site</a>
+      for instructions to update your account.
+    </span>
+  </div>
   <!-- Admin Top Bar -->
   <div class="admin-bar" id="admin-bar">
     <div class="admin-bar-info">
@@ -5498,14 +6123,42 @@
 
       <div class="rev-overview" id="rev-overview">
         <div class="rev-score-col">
-          <div class="rev-big-score" id="rev-avg-score">0.0</div>
           <div>
+            <div class="rev-market-kicker">Customer Rating Index</div>
+            <div class="rev-score-row">
+              <div class="rev-big-score" id="rev-avg-score">0.0</div>
+              <span class="rev-score-max">/ 5.0</span>
+              <span class="rev-market-delta flat" id="rev-market-delta">0.0%</span>
+            </div>
             <div class="stars-inline" id="rev-avg-stars" aria-label="Average rating"></div>
             <div class="rev-score-meta" id="rev-total-count">0 reviews</div>
             <div class="rev-score-branch">Kyar Kwet Thit &amp; Kyi Myint Daing</div>
           </div>
+          <div class="rev-market-stats" aria-label="Rating index stats">
+            <div class="rev-mstat">
+              <span class="rev-mstat-lbl">High</span>
+              <span class="rev-mstat-val" id="rev-stat-high">—</span>
+            </div>
+            <div class="rev-mstat">
+              <span class="rev-mstat-lbl">Low</span>
+              <span class="rev-mstat-val" id="rev-stat-low">—</span>
+            </div>
+            <div class="rev-mstat">
+              <span class="rev-mstat-lbl">Positive</span>
+              <span class="rev-mstat-val up" id="rev-stat-pos">—</span>
+            </div>
+          </div>
         </div>
-        <div class="rev-dist" id="rev-dist" aria-label="Rating breakdown"></div>
+        <div class="rev-chart-panel">
+          <div class="rev-chart-head">
+            <span class="rev-chart-title">Rating Trend</span>
+            <div class="rev-chart-legend" aria-hidden="true">
+              <span class="rev-legend-item"><span class="rev-legend-line" id="rev-legend-line"></span>Avg Rate</span>
+            </div>
+          </div>
+          <div class="rev-market-chart" id="rev-market-chart" aria-label="Rating trend chart"></div>
+        </div>
+        <div class="rev-dist" id="rev-dist" aria-label="Filter by star tier"></div>
       </div>
 
       <div class="rev-form-success" id="rev-form-success" hidden role="status" aria-live="polite">
@@ -5614,11 +6267,13 @@
         <div class="footer-branch-card">
           <div class="footer-branch-title">WiNn Mobile Yangon — Branch (1)</div>
           <div class="footer-branch-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>No.40, Kyar Kwet Thit Road</span>
+            <button type="button" class="branch-map-btn" data-open-map="branch1" aria-label="View Branch 1 on Google Maps with directions">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>No.40, Kyar Kwet Thit Road <span class="map-hint-tag">Map &amp; Route</span></span>
+            </button>
           </div>
           <div class="footer-branch-line">
             <a class="footer-phone-link" href="tel:09974080444">
@@ -5635,11 +6290,13 @@
         <div class="footer-branch-card">
           <div class="footer-branch-title">WiNn Mobile Yangon — Branch (2)</div>
           <div class="footer-branch-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့</span>
+            <button type="button" class="branch-map-btn" data-open-map="branch2" aria-label="View Branch 2 on Google Maps with directions">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့ <span class="map-hint-tag">Map &amp; Route</span></span>
+            </button>
           </div>
           <div class="footer-branch-line">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -5889,11 +6546,13 @@
       <div class="store-meta">
         <span><strong>WiNn Mobile Yangon — Branch (1)</strong></span>
         <span class="store-meta-line">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          <span>No.40, Kyar Kwet Thit Road</span>
+          <button type="button" class="branch-map-btn" data-open-map="branch1" aria-label="View Branch 1 on Google Maps with directions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>No.40, Kyar Kwet Thit Road <span class="map-hint-tag">Map</span></span>
+          </button>
           <span aria-hidden="true">·</span>
           <a class="store-meta-phone" href="tel:09974080444">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -5905,11 +6564,13 @@
         </span>
         <span style="margin-top:4px;"><strong>WiNn Mobile Yangon — Branch (2) Kyi Myint Daing</strong></span>
         <span class="store-meta-line">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့</span>
+          <button type="button" class="branch-map-btn" data-open-map="branch2" aria-label="View Branch 2 on Google Maps with directions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့ <span class="map-hint-tag">Map</span></span>
+          </button>
           <span>(Closes 7 PM)</span>
         </span>
         <span style="margin-top:4px; font-size:12px; opacity:0.8;">Open Daily · Delivery &amp; Official Service</span>
@@ -6591,7 +7252,7 @@
         var cols3 = (tier === "tall" && W >= 560) || (tier === "short" && W < 840);
         var narrow = tier === "tall" && W < 360;
         var roomy = tier === "tall" && W < 560 && H >= 720;
-        var tablet = tier === "tall" && W >= 580 && H >= 900;
+        var tablet = tier === "tall" && W >= 580 && H >= 640;
 
         hero.classList.toggle("wide", tier === "wide");
         hero.classList.toggle("short", tier === "short");
@@ -6608,7 +7269,7 @@
 
         var u = uWide;
         var ox = W / 2 - 720 * u;
-        var navClearTop = tier === "tall" ? (tablet ? 86 : 60) : (tier === "short" ? 48 : Math.max(66, 72 * u));
+        var navClearTop = tier === "tall" ? (tablet ? 70 : 60) : (tier === "short" ? 48 : Math.max(66, 72 * u));
         var availBand = Math.max(200, panelTop - 8 - navClearTop);
         var logoSize, logoGap, logoTop, phoneBandTop, phoneBandH;
 
@@ -6643,13 +7304,13 @@
           geom.nextX = W * 0.75;
           geom.arrowY = geom.centerY;
         } else {
-          var d = tablet ? 54 : (H >= 720 ? 44 : 38);
-          logoGap = tablet ? 14 : 10;
+          var d = tablet ? 46 : (H >= 720 ? 44 : 38);
+          logoGap = tablet ? 10 : 10;
           logoTop = navClearTop + 4;
-          logoSize = Math.min(availBand * 0.35, W * 0.56);
+          logoSize = tablet ? Math.min(availBand * 0.34, W * 0.36, 220) : Math.min(availBand * 0.35, W * 0.56);
           phoneBandTop = logoTop + logoSize + logoGap;
           phoneBandH = Math.max(140, panelTop - 8 - phoneBandTop);
-          geom.prodH = Math.min(phoneBandH / 1.07, W * 0.82);
+          geom.prodH = tablet ? Math.min(phoneBandH / 1.07, W * 0.54, 340) : Math.min(phoneBandH / 1.07, W * 0.82);
           geom.centerX = W / 2;
           geom.centerY = phoneBandTop + (phoneBandH - 0.05 * geom.prodH) * 0.5;
           geom.ground = geom.centerY + geom.prodH * 0.52;
@@ -11633,6 +12294,29 @@
         syncFloatingCartVisibility();
       }
 
+      function triggerBounceEl(el) {
+        if (!el || el.hidden) return;
+        el.classList.remove("cart-bounce");
+        void el.offsetWidth;
+        el.classList.add("cart-bounce");
+      }
+
+      [heroCartBadge, catalogCartBadge, floatingCartCount, floatingCartBtn].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener("animationend", function () {
+          el.classList.remove("cart-bounce");
+        });
+      });
+
+      function triggerCartBounce() {
+        triggerBounceEl(heroCartBadge);
+        triggerBounceEl(catalogCartBadge);
+        triggerBounceEl(floatingCartCount);
+        if (floatingCartBtn && floatingCartBtn.classList.contains("visible")) {
+          triggerBounceEl(floatingCartBtn);
+        }
+      }
+
       function showCartToast(message) {
         if (!cartToast || !cartToastText) return;
         cartToastText.textContent = message;
@@ -11677,6 +12361,7 @@
         clearConfirmPending = false;
         saveCart();
         syncCartBadges();
+        triggerCartBounce();
         if (cartDrawerEl && !cartDrawerEl.hidden && activeCartView === "items") {
           renderCartDrawer();
         }
@@ -11698,6 +12383,7 @@
         clearConfirmPending = false;
         saveCart();
         syncCartBadges();
+        triggerCartBounce();
         renderCartDrawer();
       }
 
@@ -11708,6 +12394,7 @@
         clearConfirmPending = false;
         saveCart();
         syncCartBadges();
+        triggerCartBounce();
         renderCartDrawer();
       }
 
@@ -11738,6 +12425,7 @@
             clearConfirmPending = false;
             saveCart();
             syncCartBadges();
+            triggerCartBounce();
             renderCartDrawer();
           });
           var cancelBtn = document.createElement("button");
@@ -13152,6 +13840,235 @@
         });
       }
 
+      var revMarketDeltaEl = document.getElementById("rev-market-delta");
+      var revStatHighEl = document.getElementById("rev-stat-high");
+      var revStatLowEl = document.getElementById("rev-stat-low");
+      var revStatPosEl = document.getElementById("rev-stat-pos");
+      var revMarketChartEl = document.getElementById("rev-market-chart");
+      var revLegendLineEl = document.getElementById("rev-legend-line");
+
+      function renderMarketChart(scoped, avg) {
+        if (!revMarketChartEl) return;
+        revMarketChartEl.textContent = "";
+        if (!scoped.length) {
+          var empty = document.createElement("div");
+          empty.className = "rev-chart-empty";
+          empty.textContent = "No rating history for this filter yet.";
+          revMarketChartEl.appendChild(empty);
+          if (revMarketDeltaEl) {
+            revMarketDeltaEl.className = "rev-market-delta flat";
+            revMarketDeltaEl.textContent = "0.0 (0.0%)";
+          }
+          if (revStatHighEl) revStatHighEl.textContent = "—";
+          if (revStatLowEl) revStatLowEl.textContent = "—";
+          if (revStatPosEl) revStatPosEl.textContent = "—";
+          return;
+        }
+
+        var chrono = scoped.slice().sort(function (a, b) {
+          return new Date(a.createdAt || a.updatedAt || 0).getTime() - new Date(b.createdAt || b.updatedAt || 0).getTime();
+        });
+
+        var minVal = 5, maxVal = 1, positiveCount = 0;
+        var minAvg = 5, maxAvg = 1;
+        var runSum = 0;
+        var points = [];
+        for (var i = 0; i < chrono.length; i++) {
+          var rv = Math.max(1, Math.min(5, Math.round(Number(chrono[i].rating) || 0)));
+          if (rv < minVal) minVal = rv;
+          if (rv > maxVal) maxVal = rv;
+          if (rv >= 4) positiveCount++;
+          runSum += rv;
+          var runAvg = runSum / (i + 1);
+          if (runAvg < minAvg) minAvg = runAvg;
+          if (runAvg > maxAvg) maxAvg = runAvg;
+          var dtObj = new Date(chrono[i].createdAt || chrono[i].updatedAt || 0);
+          var dateLbl = isNaN(dtObj.getTime()) ? ("#" + (i + 1)) : dtObj.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+          points.push({ score: rv, avg: runAvg, date: dateLbl, name: chrono[i].productName || "Review" });
+        }
+
+        // Measure recent momentum: compare earlier half vs recent half so recovery climbs read positive
+        var delta = 0, deltaPct = 0;
+        if (points.length >= 2) {
+          var mid = Math.max(1, Math.floor(points.length / 2));
+          var earlySum = 0, lateSum = 0;
+          for (var ei = 0; ei < mid; ei++) earlySum += points[ei].score;
+          for (var li2 = mid; li2 < points.length; li2++) lateSum += points[li2].score;
+          var earlyAvg = earlySum / mid;
+          var lateAvg = lateSum / (points.length - mid);
+          delta = lateAvg - earlyAvg;
+          deltaPct = earlyAvg > 0 ? (delta / earlyAvg) * 100 : 0;
+        }
+        var isDown = delta < -0.05;
+        var isUp = delta > 0.05;
+        var strokeColor = isDown ? "#ef4444" : "#10b981";
+        var fillStart = isDown ? "rgba(239, 68, 68, 0.16)" : "rgba(16, 185, 129, 0.16)";
+        var fillEnd = isDown ? "rgba(239, 68, 68, 0.00)" : "rgba(16, 185, 129, 0.00)";
+
+        if (revMarketDeltaEl) {
+          if (isDown) {
+            revMarketDeltaEl.className = "rev-market-delta down";
+            revMarketDeltaEl.textContent = "▼ " + delta.toFixed(2) + " (" + deltaPct.toFixed(1) + "%)";
+          } else if (isUp) {
+            revMarketDeltaEl.className = "rev-market-delta up";
+            revMarketDeltaEl.textContent = "▲ +" + delta.toFixed(2) + " (+" + deltaPct.toFixed(1) + "%)";
+          } else {
+            revMarketDeltaEl.className = "rev-market-delta flat";
+            revMarketDeltaEl.textContent = "● Steady " + avg.toFixed(1);
+          }
+        }
+        if (revLegendLineEl) {
+          revLegendLineEl.className = isDown ? "rev-legend-line down" : "rev-legend-line";
+        }
+        if (revStatHighEl) revStatHighEl.textContent = maxVal.toFixed(1);
+        if (revStatLowEl) revStatLowEl.textContent = minVal.toFixed(1);
+        if (revStatPosEl) {
+          var posPct = Math.round((positiveCount / scoped.length) * 100);
+          revStatPosEl.textContent = posPct + "%";
+          revStatPosEl.className = "rev-mstat-val " + (posPct >= 60 ? "up" : "down");
+        }
+
+        var ns = "http://www.w3.org/2000/svg";
+        var mk = function (tag, attrs) {
+          var el = document.createElementNS(ns, tag);
+          if (attrs) {
+            Object.keys(attrs).forEach(function (k) { el.setAttribute(k, String(attrs[k])); });
+          }
+          return el;
+        };
+
+        // Smart zoomed Y-axis so high ratings (e.g. 4.3–5.0) fill the frame clearly
+        var yMin = Math.max(1, Math.floor((minAvg - 0.35) * 2) / 2);
+        var yMax = 5.0;
+        if (yMax - yMin < 1.0) yMin = Math.max(1, yMax - 1.0);
+        var yPadTop = (yMax - yMin) * 0.14;
+        var yPadBot = (yMax - yMin) * 0.14;
+        var yLo = yMin - yPadBot;
+        var yHi = yMax + yPadTop;
+
+        var W = 880, H = 178;
+        var padL = 10, padR = 62, padT = 14, padB = 28;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var yOf = function (v) { return padT + plotH - ((v - yLo) / (yHi - yLo)) * plotH; };
+        var xOf = function (idx) {
+          return points.length === 1 ? (padL + plotW / 2) : (padL + (idx / (points.length - 1)) * plotW);
+        };
+
+        var svg = mk("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Rating trend line chart" });
+        var defs = mk("defs");
+        var gradId = "revAreaGrad_" + (isDown ? "down" : "up");
+        var lg = mk("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "0", y2: "1" });
+        lg.appendChild(mk("stop", { offset: "0%", "stop-color": fillStart }));
+        lg.appendChild(mk("stop", { offset: "100%", "stop-color": fillEnd }));
+        defs.appendChild(lg);
+        svg.appendChild(defs);
+
+        var curY = yOf(avg);
+
+        // Clean horizontal dashed gridlines (skip tick label if too close to live badge)
+        var step = (yMax - yMin) <= 1.5 ? 0.5 : 1.0;
+        for (var gv = yMin; gv <= yMax + 0.001; gv += step) {
+          var gVal = Math.round(gv * 10) / 10;
+          var gy = yOf(gVal);
+          svg.appendChild(mk("line", {
+            x1: padL, y1: gy.toFixed(1), x2: W - padR, y2: gy.toFixed(1),
+            stroke: "#eef2f6", "stroke-width": "1", "stroke-dasharray": "4,5"
+          }));
+          if (Math.abs(gy - curY) > 15) {
+            var tick = mk("text", {
+              x: W - padR + 12, y: (gy + 4).toFixed(1),
+              fill: "#94a3b8", "font-size": "11", "font-weight": "500",
+              "font-family": "Albert Sans, Arial, sans-serif"
+            });
+            tick.textContent = gVal.toFixed(1);
+            svg.appendChild(tick);
+          }
+        }
+
+        // Smooth cubic bezier curve for running average
+        var coords = points.map(function (p, idx) { return { x: xOf(idx), y: yOf(p.avg) }; });
+        if (coords.length >= 2) {
+          var lineD = "M " + coords[0].x.toFixed(1) + " " + coords[0].y.toFixed(1);
+          for (var ci = 0; ci < coords.length - 1; ci++) {
+            var p0 = coords[ci];
+            var p1 = coords[ci + 1];
+            var cx = ((p0.x + p1.x) / 2).toFixed(1);
+            lineD += " C " + cx + " " + p0.y.toFixed(1) + ", " + cx + " " + p1.y.toFixed(1) + ", " + p1.x.toFixed(1) + " " + p1.y.toFixed(1);
+          }
+          var baseBottom = (padT + plotH).toFixed(1);
+          var areaD = lineD + " L " + coords[coords.length - 1].x.toFixed(1) + " " + baseBottom + " L " + coords[0].x.toFixed(1) + " " + baseBottom + " Z";
+          svg.appendChild(mk("path", { d: areaD, fill: "url(#" + gradId + ")" }));
+          svg.appendChild(mk("path", {
+            d: lineD, fill: "none", stroke: strokeColor, "stroke-width": "2.8",
+            "stroke-linecap": "round", "stroke-linejoin": "round"
+          }));
+        }
+
+        // Subtle dashed live-rate reference line & non-overlapping right-axis badge
+        svg.appendChild(mk("line", {
+          x1: padL, y1: curY.toFixed(1), x2: W - padR, y2: curY.toFixed(1),
+          stroke: strokeColor, "stroke-width": "1", "stroke-dasharray": "4,5", opacity: "0.45"
+        }));
+        var tagRect = mk("rect", {
+          x: W - padR + 8, y: (curY - 11).toFixed(1), width: "44", height: "22", rx: "6",
+          fill: strokeColor
+        });
+        svg.appendChild(tagRect);
+        var tagTxt = mk("text", {
+          x: W - padR + 30, y: (curY + 4).toFixed(1),
+          fill: "#ffffff", "font-size": "11.5", "font-weight": "700", "text-anchor": "middle",
+          "font-family": "Albert Sans, Arial, sans-serif"
+        });
+        tagTxt.textContent = avg.toFixed(1);
+        svg.appendChild(tagTxt);
+
+        // Minimal hoverable points — subtle along path, prominent ring on current point
+        for (var ni = 0; ni < points.length; ni++) {
+          var np = points[ni];
+          var nx = coords[ni].x;
+          var ny = coords[ni].y;
+          var isLast = ni === points.length - 1;
+          if (isLast) {
+            svg.appendChild(mk("circle", {
+              cx: nx.toFixed(1), cy: ny.toFixed(1), r: "9",
+              fill: isDown ? "rgba(239,68,68,0.18)" : "rgba(16,185,129,0.18)"
+            }));
+          }
+          var dot = mk("circle", {
+            cx: nx.toFixed(1), cy: ny.toFixed(1), r: isLast ? "4.5" : "2.6",
+            fill: isLast ? strokeColor : "#ffffff",
+            stroke: isLast ? "#ffffff" : strokeColor,
+            "stroke-width": isLast ? "2" : "1.6",
+            opacity: isLast ? "1" : "0.8"
+          });
+          var dTitle = mk("title");
+          dTitle.textContent = np.date + " · " + np.name + " (" + np.score + "★) — Avg: " + np.avg.toFixed(2) + "★";
+          dot.appendChild(dTitle);
+          svg.appendChild(dot);
+        }
+
+        // Clean X-axis date labels (start, middle, end)
+        var labelIdxs = points.length <= 2 ? points.map(function (_, idx) { return idx; })
+          : [0, Math.floor((points.length - 1) / 2), points.length - 1];
+        var usedLabels = {};
+        for (var li = 0; li < labelIdxs.length; li++) {
+          var idx = labelIdxs[li];
+          var anchor = li === 0 ? "start" : (li === labelIdxs.length - 1 ? "end" : "middle");
+          if (usedLabels[idx]) continue;
+          usedLabels[idx] = true;
+          var xTxt = mk("text", {
+            x: xOf(idx).toFixed(1), y: (H - 8).toFixed(1),
+            fill: "#64748b", "font-size": "11", "font-weight": "500", "text-anchor": anchor,
+            "font-family": "Albert Sans, Arial, sans-serif"
+          });
+          xTxt.textContent = points[idx].date;
+          svg.appendChild(xTxt);
+        }
+
+        revMarketChartEl.appendChild(svg);
+      }
+
       function renderReviewsSection() {
         if (!revGrid || !revDistEl) return;
         var isAdmin = sessionStorage.getItem("winn_admin") === "true";
@@ -13175,6 +14092,8 @@
           revTotalCount.textContent = scoped.length === 1 ? "Based on 1 review" : "Based on " + scoped.length + " reviews";
         }
 
+        renderMarketChart(scoped, avg);
+
         revDistEl.textContent = "";
         for (var s = 5; s >= 1; s--) {
           (function (starNum) {
@@ -13183,12 +14102,23 @@
             var rowBtn = document.createElement("button");
             rowBtn.type = "button";
             rowBtn.className = "rev-dist-row" + (activeRevStar === starNum ? " active" : "");
+            rowBtn.setAttribute("data-star", String(starNum));
             rowBtn.setAttribute("aria-pressed", activeRevStar === starNum ? "true" : "false");
             rowBtn.setAttribute("aria-label", "Filter by " + starNum + " stars (" + c + " reviews)");
+
+            var top = document.createElement("span");
+            top.className = "rev-dist-top";
 
             var lbl = document.createElement("span");
             lbl.className = "rev-dist-label";
             lbl.textContent = starNum + " ★";
+
+            var cnt = document.createElement("span");
+            cnt.className = "rev-dist-count";
+            cnt.textContent = c + " · " + pct + "%";
+
+            top.appendChild(lbl);
+            top.appendChild(cnt);
 
             var track = document.createElement("span");
             track.className = "rev-dist-track";
@@ -13197,13 +14127,8 @@
             fill.style.width = pct + "%";
             track.appendChild(fill);
 
-            var cnt = document.createElement("span");
-            cnt.className = "rev-dist-count";
-            cnt.textContent = c + " (" + pct + "%)";
-
-            rowBtn.appendChild(lbl);
+            rowBtn.appendChild(top);
             rowBtn.appendChild(track);
-            rowBtn.appendChild(cnt);
             rowBtn.addEventListener("click", function () {
               activeRevStar = activeRevStar === starNum ? 0 : starNum;
               renderReviewsSection();
@@ -13662,6 +14587,331 @@
 
       /* 6000 ms failsafe */
       failsafeTimer = setTimeout(doReveal, 6000);
+    })();
+  </script>
+
+  <!-- Store Location & Google Maps Directions Modal -->
+  <div class="modal-backdrop" id="map-modal" hidden role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+    <div class="modal-card map-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="map-modal-title">WiNn Mobile Yangon · Map &amp; Directions</h3>
+          <p class="modal-sub" id="map-modal-sub">Google Maps location &amp; live route guidance</p>
+        </div>
+        <button type="button" class="modal-close" id="map-modal-close" aria-label="Close map modal">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="map-controls-row">
+        <div class="map-branch-tabs" role="tablist" aria-label="Choose store branch">
+          <button type="button" class="map-tab-btn active" data-map-branch="branch1" role="tab" aria-selected="true">Branch (1) · Kyar Kwet Thit</button>
+          <button type="button" class="map-tab-btn" data-map-branch="branch2" role="tab" aria-selected="false">Branch (2) · Kyi Myint Daing</button>
+        </div>
+        <div class="map-mode-tabs" role="tablist" aria-label="Map view mode">
+          <button type="button" class="map-tab-btn active" data-map-mode="place" role="tab" aria-selected="true">Location</button>
+          <button type="button" class="map-tab-btn" data-map-mode="directions" role="tab" aria-selected="false">Directions</button>
+        </div>
+      </div>
+
+      <div class="map-dir-bar" id="map-dir-bar" hidden>
+        <input type="text" class="map-origin-input" id="map-origin-input" placeholder="Starting location (e.g. Sule Pagoda, Yangon)" aria-label="Starting location for directions" />
+        <button type="button" class="map-action-btn" id="map-gps-btn" title="Use your current GPS location">Use My Location</button>
+        <button type="button" class="map-action-btn primary" id="map-route-btn">Show Route</button>
+        <div class="map-travel-tabs" role="group" aria-label="Travel mode">
+          <button type="button" class="map-tab-btn active" data-travel-mode="driving">Driving</button>
+          <button type="button" class="map-tab-btn" data-travel-mode="walking">Walking</button>
+          <button type="button" class="map-tab-btn" data-travel-mode="transit">Transit</button>
+        </div>
+      </div>
+
+      <div class="map-frame-wrap" id="map-frame-wrap"></div>
+      <div class="map-status-note" id="map-status-note" aria-live="polite"></div>
+
+      <div class="map-footer-row">
+        <div class="map-branch-info">
+          <strong id="map-branch-name">WiNn Mobile Yangon — Branch (1)</strong>
+          <span id="map-branch-addr">No.40, Kyar Kwet Thit Road · Closes 8 PM</span>
+        </div>
+        <a class="map-open-link" id="map-open-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11" />
+          </svg>
+          <span>Open in Google Maps</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* Demo Key Quota Defense (Maps JS / Auth / OverQuotaMapError) */
+      var quotaBanner = document.getElementById("gmp-quota-banner");
+      window.addEventListener("gmp-quota-exceeded", function () {
+        if (quotaBanner) quotaBanner.hidden = false;
+      });
+      var prevAuthFailure = window.gm_authFailure;
+      window.gm_authFailure = function () {
+        if (typeof prevAuthFailure === "function") prevAuthFailure();
+        window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+      };
+      var origConsoleError = console.error;
+      console.error = function () {
+        origConsoleError.apply(console, arguments);
+        var msg = "";
+        for (var i = 0; i < arguments.length; i++) {
+          msg += " " + String(arguments[i]);
+        }
+        if (msg.indexOf("OverQuotaMapError") !== -1 || msg.indexOf("QuotaExceededError") !== -1) {
+          window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+        }
+      };
+
+      var BRANCHES = {
+        branch1: {
+          name: "WiNn Mobile Yangon — Branch (1)",
+          addressDisplay: "No.40, Kyar Kwet Thit Road",
+          hours: "Closes 8 PM",
+          phone: "09 974 080444",
+          query: "No.40, Kyar Kwet Thit Road, Yangon, Myanmar"
+        },
+        branch2: {
+          name: "WiNn Mobile Yangon — Branch (2)",
+          addressDisplay: "No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့",
+          hours: "Closes 7 PM",
+          phone: "",
+          query: "No.54 ဈေးကြီးလမ်း၊ ကြည့်မြင်တိုင်ညဈေးရှေ့, Yangon, Myanmar"
+        }
+      };
+
+      var mapModal = document.getElementById("map-modal");
+      var mapCloseBtn = document.getElementById("map-modal-close");
+      var mapDirBar = document.getElementById("map-dir-bar");
+      var mapOriginInput = document.getElementById("map-origin-input");
+      var mapGpsBtn = document.getElementById("map-gps-btn");
+      var mapRouteBtn = document.getElementById("map-route-btn");
+      var mapFrameWrap = document.getElementById("map-frame-wrap");
+      var mapStatusNote = document.getElementById("map-status-note");
+      var mapBranchName = document.getElementById("map-branch-name");
+      var mapBranchAddr = document.getElementById("map-branch-addr");
+      var mapOpenLink = document.getElementById("map-open-link");
+
+      var activeBranchKey = "branch1";
+      var activeMapMode = "place";
+      var activeTravelMode = "driving";
+      var currentOrigin = "";
+
+      function getMapsApiKey() {
+        var meta = document.querySelector('meta[name="gmp-api-key"]');
+        var raw = meta ? String(meta.getAttribute("content") || "").trim() : "";
+        if (!raw || raw.indexOf("VITE_GOOGLE_MAPS_API_KEY") !== -1) return "";
+        return raw;
+      }
+
+      function setStatus(msg) {
+        if (mapStatusNote) mapStatusNote.textContent = msg || "";
+      }
+
+      function buildExternalUrl(branch) {
+        var params = new URLSearchParams({ api: "1" });
+        if (activeMapMode === "directions") {
+          params.set("destination", branch.query);
+          params.set("travelmode", activeTravelMode);
+          if (currentOrigin) params.set("origin", currentOrigin);
+          return "https://www.google.com/maps/dir/?" + params.toString();
+        }
+        params.set("query", branch.query);
+        return "https://www.google.com/maps/search/?" + params.toString();
+      }
+
+      function renderMapEmbed() {
+        if (!mapFrameWrap) return;
+        var branch = BRANCHES[activeBranchKey] || BRANCHES.branch1;
+        var apiKey = getMapsApiKey();
+
+        if (mapBranchName) mapBranchName.textContent = branch.name;
+        if (mapBranchAddr) {
+          mapBranchAddr.textContent = branch.addressDisplay
+            + (branch.phone ? (" · " + branch.phone) : "")
+            + " · " + branch.hours;
+        }
+        if (mapOpenLink) {
+          mapOpenLink.href = buildExternalUrl(branch);
+        }
+        if (mapDirBar) {
+          mapDirBar.hidden = activeMapMode !== "directions";
+        }
+
+        var bTabs = mapModal ? mapModal.querySelectorAll("[data-map-branch]") : [];
+        for (var i = 0; i < bTabs.length; i++) {
+          var isB = bTabs[i].getAttribute("data-map-branch") === activeBranchKey;
+          bTabs[i].classList.toggle("active", isB);
+          bTabs[i].setAttribute("aria-selected", isB ? "true" : "false");
+        }
+        var mTabs = mapModal ? mapModal.querySelectorAll("[data-map-mode]") : [];
+        for (var j = 0; j < mTabs.length; j++) {
+          var isM = mTabs[j].getAttribute("data-map-mode") === activeMapMode;
+          mTabs[j].classList.toggle("active", isM);
+          mTabs[j].setAttribute("aria-selected", isM ? "true" : "false");
+        }
+        var tTabs = mapModal ? mapModal.querySelectorAll("[data-travel-mode]") : [];
+        for (var k = 0; k < tTabs.length; k++) {
+          var isT = tTabs[k].getAttribute("data-travel-mode") === activeTravelMode;
+          tTabs[k].classList.toggle("active", isT);
+        }
+
+        mapFrameWrap.textContent = "";
+
+        if (!apiKey) {
+          var fb = document.createElement("div");
+          fb.className = "map-fallback";
+          var p = document.createElement("p");
+          p.textContent = "Embedded map preview is unavailable right now. Tap Open in Google Maps below for exact directions.";
+          fb.appendChild(p);
+          mapFrameWrap.appendChild(fb);
+          setStatus("");
+          return;
+        }
+
+        var baseUrl;
+        var params;
+        if (activeMapMode === "directions") {
+          baseUrl = "https://www.google.com/maps/embed/v1/directions";
+          params = new URLSearchParams({
+            key: apiKey,
+            origin: currentOrigin || "Yangon, Myanmar",
+            destination: branch.query,
+            mode: activeTravelMode,
+            units: "metric",
+            language: "en",
+            region: "MM",
+            solution_id: "gmp_mcp_codeassist_v1_aistudio"
+          });
+          setStatus(currentOrigin
+            ? "Showing " + activeTravelMode + " route from your starting location."
+            : "Showing sample route from Yangon center. Enter your location or tap Use My Location for exact directions.");
+        } else {
+          baseUrl = "https://www.google.com/maps/embed/v1/place";
+          params = new URLSearchParams({
+            key: apiKey,
+            q: branch.query,
+            zoom: "16",
+            language: "en",
+            region: "MM",
+            solution_id: "gmp_mcp_codeassist_v1_aistudio"
+          });
+          setStatus("Tap Directions to view route guidance or Open in Google Maps for turn-by-turn navigation.");
+        }
+
+        var iframe = document.createElement("iframe");
+        iframe.width = "100%";
+        iframe.height = "380";
+        iframe.style.border = "0";
+        iframe.setAttribute("frameborder", "0");
+        iframe.setAttribute("loading", "lazy");
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        iframe.setAttribute("title", branch.name + " Google Map");
+        iframe.src = baseUrl + "?" + params.toString();
+        iframe.addEventListener("error", function () {
+          setStatus("Could not load embedded map. Use Open in Google Maps below.");
+        });
+        mapFrameWrap.appendChild(iframe);
+      }
+
+      function openMapModal(branchKey, mode) {
+        if (!mapModal) return;
+        activeBranchKey = BRANCHES[branchKey] ? branchKey : "branch1";
+        activeMapMode = mode === "directions" ? "directions" : "place";
+        mapModal.hidden = false;
+        renderMapEmbed();
+      }
+
+      function closeMapModal() {
+        if (!mapModal) return;
+        mapModal.hidden = true;
+      }
+
+      document.addEventListener("click", function (ev) {
+        var trigger = ev.target && ev.target.closest ? ev.target.closest("[data-open-map]") : null;
+        if (!trigger) return;
+        ev.preventDefault();
+        openMapModal(trigger.getAttribute("data-open-map"), "directions");
+      });
+
+      if (mapCloseBtn) {
+        mapCloseBtn.addEventListener("click", closeMapModal);
+      }
+      if (mapModal) {
+        mapModal.addEventListener("click", function (ev) {
+          if (ev.target === mapModal) closeMapModal();
+          var bTab = ev.target.closest ? ev.target.closest("[data-map-branch]") : null;
+          if (bTab) {
+            activeBranchKey = bTab.getAttribute("data-map-branch");
+            renderMapEmbed();
+            return;
+          }
+          var mTab = ev.target.closest ? ev.target.closest("[data-map-mode]") : null;
+          if (mTab) {
+            activeMapMode = mTab.getAttribute("data-map-mode");
+            renderMapEmbed();
+            return;
+          }
+          var tTab = ev.target.closest ? ev.target.closest("[data-travel-mode]") : null;
+          if (tTab) {
+            activeTravelMode = tTab.getAttribute("data-travel-mode");
+            renderMapEmbed();
+          }
+        });
+      }
+
+      if (mapRouteBtn && mapOriginInput) {
+        mapRouteBtn.addEventListener("click", function () {
+          currentOrigin = String(mapOriginInput.value || "").trim();
+          activeMapMode = "directions";
+          renderMapEmbed();
+        });
+        mapOriginInput.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            currentOrigin = String(mapOriginInput.value || "").trim();
+            activeMapMode = "directions";
+            renderMapEmbed();
+          }
+        });
+      }
+
+      if (mapGpsBtn) {
+        mapGpsBtn.addEventListener("click", function () {
+          if (!navigator.geolocation) {
+            setStatus("Geolocation is not supported on this device. Please type your starting location.");
+            return;
+          }
+          setStatus("Requesting your current location...");
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              var lat = pos.coords.latitude.toFixed(6);
+              var lng = pos.coords.longitude.toFixed(6);
+              currentOrigin = lat + "," + lng;
+              if (mapOriginInput) mapOriginInput.value = currentOrigin;
+              activeMapMode = "directions";
+              renderMapEmbed();
+            },
+            function () {
+              setStatus("Location access denied. Type your starting point or tap Open in Google Maps.");
+            },
+            { enableHighAccuracy: true, timeout: 10000 }
+          );
+        });
+      }
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && mapModal && !mapModal.hidden) {
+          closeMapModal();
+        }
+      });
     })();
   </script>
 </body>
